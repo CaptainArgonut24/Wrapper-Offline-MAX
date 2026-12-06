@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<link rel="icon" href="/favicon.ico" type="image/png"/>
+		<title>Settings</title>
+		<meta name="description" content="settings"/>
+		<link rel="stylesheet" type="text/css" href="/pages/css/global.css"/>
+		<script src="/pages/js/jquery.js"></script>
+		<script src="/pages/js/global.js"></script>
+		<script src="/pages/js/theme.js"></script>
+		<style>
+			[hidden] { display: none !important; }
+			html { min-height: 100%; }
+			body { margin: 0; min-height: 100vh; background: #ffffff; color: #2b3a4a; font-family: "Inter", "Segoe UI", Helvetica, Arial, sans-serif; }
+			:root { --s-ink:#1f2d3d; --s-ink2:#3d4b5c; --s-mute:#5d6b7b; --s-line:#c9ced6; --s-sel:#e9eef8; --s-hover:#f3f5fa; --s-card:#f7f9fc; --s-card-line:#dfe6ee; --s-btn:#2d5a9e; --s-btn-h:#254c86; --s-icon:#3d4b5c; --s-toggle:#c3cad4; }
+			html.dark { --s-ink:#f1f1f1; --s-ink2:#d7d7d7; --s-mute:#aaa; --s-line:#444; --s-sel:#333a4d; --s-hover:#2c2c2c; --s-card:#2b2b2b; --s-card-line:#444; --s-btn:#5b8bd6; --s-btn-h:#6f9be0; --s-icon:#d7d7d7; --s-toggle:#555; }
+			.layout { display: flex; align-items: stretch; flex: 1 1 0; min-height: 0; overflow: hidden; }
+
+			/* ----- left sidebar ----- */
+			.side { flex: 0 0 340px; box-sizing: border-box; padding: 18px 20px 30px; overflow-y: auto; }
+			.side_title { margin: 0 0 12px 30px; font-size: 16px; font-weight: 500; color: var(--s-ink); }
+			.stab { display: flex; align-items: center; gap: 18px; width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 14px 14px; font: inherit; font-size: 16px; color: var(--s-ink); text-align: left; background: transparent; border: 0; border-radius: 6px; cursor: pointer; letter-spacing: .2px; }
+			.stab svg { flex: 0 0 24px; width: 24px; height: 24px; fill: none; stroke: var(--s-icon); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+			.stab:hover { background: var(--s-hover); }
+			.stab.selected { background: var(--s-sel); }
+
+			/* ----- main column ----- */
+			.wrap { flex: 1 1 auto; min-width: 0; max-width: 1060px; height: auto; padding: 18px 40px 60px 40px; box-sizing: border-box; overflow-y: auto; }
+			.pane_title { margin: 0 0 14px; font-size: 44px; font-weight: 400; color: var(--s-ink); letter-spacing: .3px; }
+			.warn { margin: 0 0 22px; padding: 10px 14px; font-size: 13px; color: #7a4a00; background: #fff6e5; border: 1px solid #f3d9a4; border-radius: 6px; }
+			.sec_title { margin: 34px 0 0; padding: 0 0 8px; font-size: 24px; font-weight: 400; color: var(--s-ink); border-bottom: 1px solid var(--s-line); }
+			.sec_sub { margin: 10px 0 0; font-size: 13px; color: var(--s-mute); line-height: 1.5; }
+			.card { background: var(--s-card); border: 1px solid var(--s-card-line); border-radius: 10px; padding: 18px 20px; margin: 16px 0 0; }
+
+			/* ----- label / value / action rows ----- */
+			.srow { display: grid; grid-template-columns: 240px minmax(0, 1fr) auto; column-gap: 24px; align-items: start; padding: 18px 16px; }
+			.s_label { font-size: 16px; font-weight: 500; color: var(--s-ink); line-height: 1.35; }
+			.s_desc { font-size: 14px; color: var(--s-ink2); line-height: 1.55; }
+			.s_ctl { min-width: 60px; text-align: right; }
+			.s_ctl select { font: inherit; font-size: 14px; padding: 7px 9px; color: #2b3a4a; background: #fff; border: 1px solid #b9c1cc; border-radius: 6px; }
+			.setting[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; width: 42px; height: 24px; margin: 0; background: var(--s-toggle); border-radius: 12px; cursor: pointer; transition: background .15s; vertical-align: middle; }
+			.setting[type=checkbox]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+			.setting[type=checkbox]:checked { background: var(--s-btn); }
+			.setting[type=checkbox]:checked::after { left: 21px; }
+			.setting[type=checkbox]:focus-visible { outline: 2px solid #8fb2e6; outline-offset: 2px; }
+
+			/* ----- profile links ----- */
+			.link_grid { display: block; }
+			.link_item { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 24px; align-items: center; padding: 12px 16px; }
+			.link_item label { grid-column: 1; grid-row: 1 / span 3; font-size: 16px; font-weight: 500; color: var(--s-ink); margin: 0; }
+			.link_base { grid-column: 2; font-size: 12px; color: #7a8696; margin: 0 0 4px; overflow-wrap: anywhere; }
+			.link_item input { grid-column: 2; width: 100%; box-sizing: border-box; padding: 9px 11px; font: inherit; font-size: 14px; color: #222; background: #fff; border: 1px solid #b9c1cc; border-radius: 6px; }
+			.link_item input:focus { outline: 2px solid #8fb2e6; border-color: #2d5a9e; }
+			.link_item input.bad { border-color: #c0392b; background: #fff4f3; }
+			.link_err { grid-column: 2; margin: 4px 0 0; font-size: 12px; color: #c0392b; }
+
+			.actions { display: flex; align-items: center; gap: 14px; margin: 14px 16px 0; flex-wrap: wrap; }
+			.obtn { min-width: 130px; padding: 10px 22px; font: inherit; font-size: 15px; font-weight: 600; color: #fff; background: var(--s-btn); border: 0; border-radius: 6px; cursor: pointer; }
+			.obtn:hover { background: var(--s-btn-h); }
+			.opt_btn { padding: 10px 18px; font: inherit; font-size: 14px; font-weight: 600; color: var(--s-btn); background: #fff; border: 1px solid var(--s-btn); border-radius: 6px; cursor: pointer; }
+			.opt_btn:hover { background: #eef3fb; }
+			.msg { font-size: 13px; }
+			.msg.ok { color: #2c8a2c; }
+			.msg.err { color: #c0392b; }
+			.pad { padding: 14px 16px 0; }
+			.pad input[type=file] { font: inherit; font-size: 14px; }
+
+
+
+			@media (max-width: 860px) {
+				.layout { flex-direction: column; }
+				.side { flex: none; width: 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; }
+				.side_title { width: 100%; margin: 0 0 4px 4px; }
+				.stab { width: auto; margin: 0; padding: 10px 12px; font-size: 14px; gap: 10px; }
+				.wrap { padding: 14px 16px 40px; }
+				.pane_title { font-size: 32px; }
+				.srow, .link_item { grid-template-columns: 1fr; row-gap: 6px; }
+				.link_item label, .link_base, .link_item input, .link_err { grid-column: 1; grid-row: auto; }
+				.s_ctl { text-align: left; }
+			}
+		</style>
+	</head>
+
+	<body>
+		<%~ includeFile("./includes/header", { env: it.env, active: "settings" }) %>
+
+		<div class="layout">
+			<nav class="side" role="tablist" aria-label="Settings">
+				<h2 class="side_title">Settings</h2>
+				<button type="button" class="stab selected" data-page="links"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.2c1.2-2.2 3.2-3.2 5.5-3.2s4.3 1 5.5 3.2"/></svg><span>Profile links</span></button>
+				<button type="button" class="stab" data-page="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 18l5.5-5 4 3.5 3-2.5 4.5 4"/></svg><span>Header logo</span></button>
+				<button type="button" class="stab" data-page="behavior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Behavior</span></button>
+				<button type="button" class="stab" data-page="appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.3-1-1.5-1-2.7 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-7.8-9-7.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg><span>Appearance</span></button>
+			</nav>
+
+			<main class="wrap">
+				<div class="warn">Make sure you do not disclose your personal information like age, home address, email and phone number to anyone.</div>
+
+				<!-- ===================== PROFILE LINKS ===================== -->
+				<div class="pane" id="page_links">
+					<h1 class="pane_title">Profile settings</h1>
+					<section id="links_card">
+						<h2 class="sec_title">Profile Links</h2>
+						<p class="sec_sub">Add your profile addresses and press Update. Saved links appear on your Videos page. Only links to the real website are accepted.</p>
+						<div class="link_grid" id="link_rows"></div>
+						<div class="actions">
+							<button type="button" class="obtn" id="btn_links">Update</button>
+							<span id="msg_links" class="msg" role="status"></span>
+						</div>
+					</section>
+				</div>
+
+				<!-- ===================== HEADER LOGO ===================== -->
+				<div class="pane" id="page_logo" hidden>
+					<h1 class="pane_title">Header logo</h1>
+					<section id="logo_card">
+						<h2 class="sec_title">Choose a logo</h2>
+						<p class="sec_sub">Pick a logo for the top of every page. It is saved in this browser.</p>
+						<div id="logo_choices" class="pad" style="display:flex;flex-wrap:wrap;gap:14px"></div>
+						<h2 class="sec_title">Upload your own</h2>
+						<p class="sec_sub">PNG, JPG or SVG, max 1 MB. Any file name works. PNG and JPG must be exactly 1280 &times; 228 pixels (width &times; height); SVG just needs to be the same shape (1280:228).</p>
+						<div class="pad"><input type="file" id="logo_file" accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg"/></div>
+						<div class="actions">
+							<button type="button" class="obtn" id="btn_logo_reset">Reset to default</button>
+							<button type="button" class="opt_btn" id="btn_logo_remove">Remove my upload</button>
+							<span id="msg_logo" class="msg" role="status"></span>
+						</div>
+					</section>
+				</div>
+
+				<!-- ===================== ORIGINAL SETTINGS ===================== -->
+				<div id="options_card">
+				<div class="pane" id="page_behavior" hidden>
+					<h1 class="pane_title">Behavior</h1>
+					<h2 class="sec_title">Video Maker</h2>
+
+					<div class="srow">
+						<div class="s_label">Short Theme List</div>
+						<div class="s_desc">Controls how many themes appear in the theme list in the Video Maker.<br/><b>Off:</b> shows every theme the program has to offer.<br/><b>On:</b> shows a shorter list, so fewer themes clog up the list.</div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="TRUNCATED_THEMELIST"></div>
+					</div>
+
+					<div class="srow">
+						<div class="s_label">Show waveforms</div>
+						<div class="s_desc">By default, waveforms for audio are generated in the video editor.<br/>While useful, the editor freezes while it generates, which could be too annoying or slow for some.<br/>Turning this off will simply add a repeating pre-made pattern in place of true waveforms.</div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="SHOW_WAVEFORMS"></div>
+					</div>
+				</div>
+
+				<div class="pane" id="page_appearance" hidden>
+					<h1 class="pane_title">Appearance</h1>
+					<h2 class="sec_title">Site</h2>
+
+					<div class="srow">
+						<div class="s_label">Custom themes</div>
+						<div class="s_desc">Turn this on to pick a gradient or solid color theme, or set your own background image.<br/><i>Does not apply in the Video Maker or Character Creator.</i></div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="THEMES_ENABLED" data-local="true"></div>
+					</div>
+					<section class="card" id="theme_card" hidden></section>
+
+					<div class="srow">
+						<div class="s_label">Auto-hide navbar</div>
+						<div class="s_desc"><i>Applies on next restart.</i></div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="HIDE_NAVBAR"></div>
+					</div>
+					<h2 class="sec_title">Video Maker</h2>
+
+					<div class="srow">
+						<div class="s_label">GoAnimate watermark</div>
+						<div class="s_desc">The Video Player has 4 choices for GoAnimate watermarks.</div>
+						<div class="s_ctl"><select class="setting" id="DEFAULT_WATERMARK">
+								<option value="default">GoAnimate</option>
+								<option value="twoLines">Go Make Your Own</option>
+								<option value="g4s">GoAnimate For Schools</option>
+								<option value="freeTrial">Free Trial</option>
+							</select></div>
+					</div>
+
+					<div class="srow">
+						<div class="s_label">Aspect ratio</div>
+						<div class="s_desc">The Video Maker has 2 choices for aspect ratios, 14:9 and 16:9.<br/>By default it's set to 16:9, however you can choose to use 14:9 instead.</div>
+						<div class="s_ctl"><select class="setting" id="IS_WIDE">
+								<option value="0">14:9</option>
+								<option value="1">16:9</option>
+							</select></div>
+					</div>
+				</div>
+
+				</div>
+			</main>
+		</div>
+
+		<%~ includeFile("./includes/footer", { env: it.env }) %>
+	</body>
+
+	<script>
+		/* ---------- profile link list (shared rules; also used by the Videos page) ---------- */
+		var LINKS_KEY = "ft_links";
+		var PROFILE_SITES = [
+			{ id: "youtube", label: "Youtube", base: "https://www.youtube.com/", hosts: ["youtube.com", "youtu.be"] },
+			{ id: "twitter", label: "Twitter / X", base: "https://twitter.com/", hosts: ["twitter.com", "x.com"] },
+			{ id: "bluesky", label: "Bluesky", base: "https://bsky.app/profile/", hosts: ["bsky.app"] },
+			{ id: "tumblr", label: "Tumblr", base: "https://www.tumblr.com/", hosts: ["tumblr.com"], sub: true },
+			{ id: "reddit", label: "Reddit", base: "https://www.reddit.com/user/", hosts: ["reddit.com"] },
+			{ id: "instagram", label: "Instagram", base: "https://www.instagram.com/", hosts: ["instagram.com"] },
+			{ id: "facebook", label: "Facebook", base: "https://www.facebook.com/", hosts: ["facebook.com"] },
+			{ id: "steam", label: "Steam", base: "https://steamcommunity.com/", hosts: ["steamcommunity.com"] },
+			{ id: "github", label: "GitHub", base: "https://github.com/", hosts: ["github.com"] },
+			{ id: "twitch", label: "Twitch", base: "https://www.twitch.tv/", hosts: ["twitch.tv"] },
+			{ id: "tiktok", label: "TikTok", base: "https://www.tiktok.com/@", hosts: ["tiktok.com"] },
+			{ id: "deviantart", label: "DeviantArt", base: "https://www.deviantart.com/", hosts: ["deviantart.com"], sub: true },
+				{ id: "xbox", label: "Xbox Gamertag", base: "https://www.xbox.com/en-US/play/user/", hosts: ["xbox.com"] },
+				{ id: "roblox", label: "Roblox", base: "https://www.roblox.com/users/", hosts: ["roblox.com"] }
+		];
+
+		/* Returns { ok: true, url } (url is "" when empty) or { ok: false, error }.
+		   Only https links on each site's own domain are accepted. */
+		function cleanProfileLink(site, raw) {
+			var v = String(raw == null ? "" : raw).trim();
+			if (!v) return { ok: true, url: "" };
+			if (v.length > 200) return { ok: false, error: "That link is too long." };
+			if (!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = "https://" + v.replace(/^\/+/, "");
+			var u;
+			try { u = new URL(v); } catch (e) { return { ok: false, error: "That doesn't look like a link." }; }
+			if (u.protocol !== "https:" && u.protocol !== "http:") return { ok: false, error: "Only web links (https://) are allowed." };
+			if (u.username || u.password) return { ok: false, error: "Links can't contain a username or password." };
+			if (u.port) return { ok: false, error: "Links can't include a port number." };
+			var host = u.hostname.toLowerCase().replace(/\.$/, "");
+			var matched = "";
+			for (var i = 0; i < site.hosts.length; i++) {
+				var h = site.hosts[i];
+				if (host === h || host.slice(-(h.length + 1)) === "." + h) { matched = h; break; }
+			}
+			if (!matched) return { ok: false, error: "That isn't a " + site.label + " link. It should start with " + site.base };
+			var path = u.pathname.replace(/\/+$/, "");
+			var sub = host === matched ? "" : host.slice(0, host.length - matched.length - 1);
+			var hasSub = sub !== "" && sub !== "www";
+			if (!path && !(site.sub && hasSub)) return { ok: false, error: "Add your profile name after " + site.base };
+			u.protocol = "https:";
+			u.hash = "";
+			return { ok: true, url: u.href };
+		}
+
+		function readProfileLinks() {
+			var out = {}, raw = null;
+			try { raw = JSON.parse(localStorage.getItem(LINKS_KEY) || "null"); } catch (e) {}
+			if (!raw || typeof raw !== "object") return out;
+			PROFILE_SITES.forEach(function (s) {
+				if (typeof raw[s.id] !== "string") return;
+				var r = cleanProfileLink(s, raw[s.id]);
+				if (r.ok && r.url) out[s.id] = r.url;
+			});
+			return out;
+		}
+
+		function writeProfileLinks(obj) {
+			try { localStorage.setItem(LINKS_KEY, JSON.stringify(obj)); return true; } catch (e) { return false; }
+		}
+	</script>
+
+	<script>
+		/* ---------- profile links, custom CSS and tabs on this page ---------- */
+		(function () {
+			var CSS_KEY = "ft_css";
+			var CSS_ON_KEY = "ft_css_on";
+
+			function say(id, text, kind) {
+				var el = document.getElementById(id);
+				el.textContent = text || "";
+				el.className = "msg" + (kind ? " " + kind : "");
+			}
+
+			/* ----- profile links ----- */
+			var rowsEl = document.getElementById("link_rows");
+			var fields = {};
+			var errors = {};
+
+			PROFILE_SITES.forEach(function (s) {
+				var item = document.createElement("div");
+				item.className = "link_item";
+				var lab = document.createElement("label");
+				lab.htmlFor = "lk_" + s.id;
+				lab.textContent = s.label;
+				var base = document.createElement("div");
+				base.className = "link_base";
+				base.textContent = s.base;
+				var inp = document.createElement("input");
+				inp.type = "text";
+				inp.id = "lk_" + s.id;
+				inp.maxLength = 200;
+				inp.autocomplete = "off";
+				inp.spellcheck = false;
+				inp.placeholder = s.base;
+				var err = document.createElement("div");
+				err.className = "link_err";
+				err.hidden = true;
+				inp.addEventListener("input", function () {
+					inp.classList.remove("bad");
+					err.hidden = true;
+				});
+				item.appendChild(lab);
+				item.appendChild(base);
+				item.appendChild(inp);
+				item.appendChild(err);
+				rowsEl.appendChild(item);
+				fields[s.id] = inp;
+				errors[s.id] = err;
+			});
+
+			var saved = readProfileLinks();
+			PROFILE_SITES.forEach(function (s) { if (saved[s.id]) fields[s.id].value = saved[s.id]; });
+
+			document.getElementById("btn_links").addEventListener("click", function () {
+				var next = {};
+				var bad = 0;
+				var firstBad = null;
+				PROFILE_SITES.forEach(function (s) {
+					var r = cleanProfileLink(s, fields[s.id].value);
+					if (!r.ok) {
+						bad++;
+						fields[s.id].classList.add("bad");
+						errors[s.id].textContent = r.error;
+						errors[s.id].hidden = false;
+						if (!firstBad) firstBad = fields[s.id];
+					} else {
+						fields[s.id].classList.remove("bad");
+						errors[s.id].hidden = true;
+						if (r.url) next[s.id] = r.url;
+					}
+				});
+				if (bad) {
+					say("msg_links", "Nothing was saved. Please fix the " + (bad === 1 ? "link" : bad + " links") + " marked in red.", "err");
+					firstBad.focus();
+					return;
+				}
+				if (!writeProfileLinks(next)) {
+					say("msg_links", "Couldn't save. Your browser may be blocking storage.", "err");
+					return;
+				}
+				// read it back to make sure it really was stored
+				var back = readProfileLinks();
+				var same = Object.keys(next).length === Object.keys(back).length &&
+					Object.keys(next).every(function (k) { return back[k] === next[k]; });
+				if (!same) {
+					say("msg_links", "Couldn't confirm the save. Your browser may be blocking storage.", "err");
+					return;
+				}
+				PROFILE_SITES.forEach(function (s) { fields[s.id].value = next[s.id] || ""; });
+				var n = Object.keys(next).length;
+				say("msg_links", n
+					? "Saved. " + n + (n === 1 ? " link" : " links") + " saved in this browser."
+					: "Saved. You have no profile links.", "ok");
+			});
+
+			/* ----- tabs ----- */
+			var tabs = document.querySelectorAll(".stab");
+			function openTab(name) {
+				for (var i = 0; i < tabs.length; i++) {
+					var page = tabs[i].getAttribute("data-page");
+					tabs[i].classList.toggle("selected", page === name);
+					document.getElementById("page_" + page).hidden = page !== name;
+				}
+			}
+			for (var i = 0; i < tabs.length; i++) {
+				tabs[i].addEventListener("click", function () { openTab(this.getAttribute("data-page")); });
+			}
+			window.openSettingsTab = openTab;
+			// allow linking straight to a tab, e.g. /settings#library
+			var want = (location.hash || "").replace("#", "");
+			if (want && document.getElementById("page_" + want)) openTab(want);
+		})();
+	</script>
+
+	<script>
+		/* ---------- Header logo picker ---------- */
+		(function () {
+			var DEFAULT_LOGO = "/pages/img/logo.png";
+			var LOGO_DIR = "/pages/img/logos/";
+			/* ADD YOUR LOGOS HERE with their ORIGINAL file names (png, jpg or svg), no renaming needed:
+			   { label: "Name", src: "/pages/img/your-file.png" } */
+			var LOGOS = [
+				{ label: "Default", src: DEFAULT_LOGO },
+				/* Paste each logo's full image address (src) between the quotes.
+				   A site path like "/pages/img/logos/yourfile.png" or a full https:// link both work. */
+				{ label: "FanAnimate", src: "/pages/img/logo/fananimate.png" },
+				{ label: "Wrapper: Offline", src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Wrapper_Offline_logo.svg/1280px-Wrapper_Offline_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
+				{ label: "GoAnimate", src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/GoAnimate_logo_2013.svg/3840px-GoAnimate_logo_2013.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
+				{ label: "FlashThemes", src: "https://upload.wikimedia.org/wikipedia/commons/b/ba/FlashThemes_logo.webp?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" },
+				{ label: "Wrapper: Offline For Schools Remastered", src: "https://github.com/Wrapper12/Wrapper-Offline-For-Schools-Remastered/blob/master/wrapper/pages/img/list_logo.png?raw=true" },
+				{ label: "GoAnimate Wrapper", src: "https://raw.githubusercontent.com/OurAnimate/GoAnimate-Wrapper-1/refs/heads/master/html/logo.png" },
+				{ label: "GoAnimate For Schools Remastered", src: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/76f627a1-ee2b-43f9-a1ad-451653142636/ddyk10t-b143cb49-f35a-42c5-a788-d01fcfbf217e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi83NmY2MjdhMS1lZTJiLTQzZjktYTFhZC00NTE2NTMxNDI2MzYvZGR5azEwdC1iMTQzY2I0OS1mMzVhLTQyYzUtYTc4OC1kMDFmY2ZiZjIxN2UucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.YfWCzAj67y2STkfiVr2MNUKFdIYbEDsFiIVEx__Pfc4" },
+				{ label: "Wrapper Online Gold", src: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/49debd30-e41f-4e77-a3ff-980ea91e7efa/dhvm0ls-2cad809b-01a1-4bd7-a0ce-0b15263590ad.png/v1/fill/w_1280,h_253/wrapper_online_gold_logo_2021__by_codyanimate74_dhvm0ls-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjUzIiwicGF0aCI6Ii9mLzQ5ZGViZDMwLWU0MWYtNGU3Ny1hM2ZmLTk4MGVhOTFlN2VmYS9kaHZtMGxzLTJjYWQ4MDliLTAxYTEtNGJkNy1hMGNlLTBiMTUyNjM1OTBhZC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.VxpjRipYM9a4x4gBz5e-cd00oPM70hrNFzO_Q8MIX7c" },
+				{ label: "Vyond Studio", src: "https://upload.wikimedia.org/wikipedia/commons/5/50/Vyond_2018.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" }
+			];
+			var REQ_W = 1280, REQ_H = 228, MAX_BYTES = 1048576; /* change the required size here */
+			function custom() {
+				try { return localStorage.getItem("ft_logo_custom") || ""; } catch (e) { return ""; }
+			}
+			function allLogos() {
+				var c = custom();
+				return c ? LOGOS.concat([{ label: "Your upload", src: c }]) : LOGOS;
+			}
+			var box = document.getElementById("logo_choices");
+			var msg = document.getElementById("msg_logo");
+			function current() {
+				try { return localStorage.getItem("ft_logo") || DEFAULT_LOGO; } catch (e) { return DEFAULT_LOGO; }
+			}
+			function say(t, k) { msg.textContent = t; msg.className = "msg " + (k || ""); }
+			function apply(src) {
+				try {
+					if (src === DEFAULT_LOGO) localStorage.removeItem("ft_logo");
+					else localStorage.setItem("ft_logo", src);
+				} catch (e) { say("Couldn't save. Your browser may be blocking storage.", "err"); return; }
+				var el = document.getElementById("logo");
+				if (el) el.src = src;
+				render();
+				say(src === DEFAULT_LOGO ? "Reset to the default logo." : "Logo changed.", "ok");
+			}
+			function render() {
+				box.innerHTML = "";
+				var cur = current();
+				allLogos().forEach(function (l) {
+					var b = document.createElement("button");
+					b.type = "button";
+					b.title = l.label;
+					b.style.cssText = "padding:10px;background:#fff;border-radius:10px;cursor:pointer;border:2px solid " + (l.src === cur ? "#ff8400" : "#b9c6d3");
+					var im = document.createElement("img");
+					im.src = l.src; im.alt = l.label; im.style.cssText = "display:block;max-height:50px;max-width:220px";
+					var cap = document.createElement("div");
+					cap.textContent = l.label; cap.style.cssText = "font-size:12px;color:#555;margin-top:6px";
+					b.appendChild(im); b.appendChild(cap);
+					b.addEventListener("click", function () { apply(l.src); });
+					box.appendChild(b);
+				});
+			}
+			document.getElementById("btn_logo_reset").addEventListener("click", function () { apply(DEFAULT_LOGO); });
+
+			document.getElementById("btn_logo_remove").addEventListener("click", function () {
+				try {
+					if (localStorage.getItem("ft_logo") === custom()) localStorage.removeItem("ft_logo");
+					localStorage.removeItem("ft_logo_custom");
+				} catch (e) {}
+				var el = document.getElementById("logo");
+				if (el) el.src = current();
+				render();
+				say("Your upload was removed.", "ok");
+			});
+
+			var fileInput = document.getElementById("logo_file");
+			fileInput.addEventListener("change", function () {
+				var f = fileInput.files && fileInput.files[0];
+				fileInput.value = "";
+				if (!f) return;
+				var nm = f.name.toLowerCase();
+				var kind = (f.type === "image/svg+xml" || /\.svg$/.test(nm)) ? "svg"
+					: (f.type === "image/png" || /\.png$/.test(nm)) ? "png"
+					: (f.type === "image/jpeg" || /\.jpe?g$/.test(nm)) ? "jpg" : "";
+				if (!kind) { say("The logo must be a PNG, JPG or SVG file.", "err"); return; }
+				if (f.size > MAX_BYTES) { say("That file is too big. Max 1 MB.", "err"); return; }
+				var reader = new FileReader();
+				reader.onerror = function () { say("Couldn't read that file.", "err"); };
+				reader.onload = function () {
+					var url = String(reader.result);
+					/* browsers sometimes label files by extension only; force the right type */
+					var mime = kind === "svg" ? "image/svg+xml" : kind === "png" ? "image/png" : "image/jpeg";
+					url = "data:" + mime + ";base64," + url.slice(url.indexOf("base64,") + 7);
+					if (url.indexOf(";base64,") < 0) { say("Couldn't read that file.", "err"); return; }
+					var img = new Image();
+					img.onerror = function () { say("That isn't a valid " + kind.toUpperCase() + " image.", "err"); };
+					img.onload = function () {
+						var w = img.naturalWidth, h = img.naturalHeight;
+						if (kind === "svg") {
+							/* vector: only the shape matters, and only when the SVG declares a size */
+							if (w && h && Math.abs(w / h - REQ_W / REQ_H) > 0.02) {
+								say("Wrong shape: your SVG is " + w + " × " + h + ". It must be the same shape as " + REQ_W + " × " + REQ_H + ".", "err");
+								return;
+							}
+						} else if (w !== REQ_W || h !== REQ_H) {
+							say("Wrong size: yours is " + w + " × " + h + ". It must be " + REQ_W + " × " + REQ_H + ".", "err");
+							return;
+						}
+						try { localStorage.setItem("ft_logo_custom", url); }
+						catch (e) { say("Couldn't save. Your browser may be blocking storage.", "err"); return; }
+						apply(url);
+					};
+					img.src = url;
+				};
+				reader.readAsDataURL(f);
+			});
+			render();
+		})();
+	</script>
+
+	<script>
+		// original settings logic (Behavior / Appearance)
+		let list = [];
+		for (const elem of $(".setting")) list.push(elem.id);
+
+		$.getJSON("/api/settings/list", (d) => {
+			for (const [key, val] of Object.entries(d)) {
+				const index = list.indexOf(key);
+				if (index < 0) {
+					continue;
+				}
+				list.splice(index, 1);
+				show(key, val);
+			}
+			// get local settings
+			list.forEach((key) => {
+				show(key, localStorage.getItem(key) == "true");
+			});
+		});
+
+		/*
+		toggle
+		*/
+		$(".setting").on("change", (event) => {
+			const elem = $(event.target);
+			const setting = elem.attr("id");
+			const value = elem.prop("tagName") == "SELECT" ?
+				elem.val() : elem.prop("checked");
+
+			if (elem.attr("data-local") == "true") {
+				if (elem.attr("id") == "DARK_MODE" && typeof toggleDarkMode == "function") toggleDarkMode();
+				localStorage.setItem(setting, value);
+			} else {
+				$.post("/api/settings/update", { setting, value })
+					.done((d) => {
+						if (d.status != "ok") {
+							alert("That didn't work.");
+							return;
+						}
+					});
+			}
+			show(setting, value);
+		});
+
+		function show(key, value) {
+			const elem = $(`#${key}`);
+
+			if (elem.prop("tagName") == "SELECT") {
+				elem.find(`option[value='${value}']`).prop("selected", true);
+			} else {
+				elem.prop("checked", value);
+			}
+		}
+	</script>
+</html>

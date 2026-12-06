@@ -1,0 +1,521 @@
+<%
+	const mid = String((it.params && it.params.flashvars && it.params.flashvars.movieId) || "");
+	const isExport = /exporter\.swf/.test(String((it.attrs && it.attrs.data) || ""));
+%><!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<link rel="icon" href="/favicon.ico" type="image/png"/>
+		<title>Untitled</title>
+		<link rel="stylesheet" type="text/css" href="/pages/css/modern-normalize.css"/>
+		<link rel="stylesheet" type="text/css" href="/pages/css/global.css"/>
+		<link rel="stylesheet" type="text/css" href="/pages/css/flash.css"/>
+		<script src="/pages/js/jquery.js"></script>
+		<style>
+			html, body { margin: 0; padding: 0; }
+			body { min-height: 100vh; font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 13px; background: #eee; color: #555; }
+			*, *::before, *::after { box-sizing: border-box; }
+			[hidden] { display: none !important; }
+			a { color: #1a8aa5; text-decoration: none; }
+			a:hover { text-decoration: underline; }
+			.wrap { width: 100%; max-width: 1024px; margin: 0 auto; padding: 0 12px; }
+
+			/* ---------- black navigation bar ---------- */
+			.top { position: sticky; top: 0; z-index: 50; height: 41px; background: #1c1c1c; border-bottom: 1px solid #000; box-shadow: 0 1px 4px rgba(0,0,0,.45); }
+			.top .wrap { height: 40px; display: flex; align-items: center; }
+			.top .logo { display: inline-flex; align-items: center; height: 40px; }
+			.top .logo img { height: 30px; width: auto; display: block; }
+			.top nav { margin-left: auto; display: flex; align-items: center; }
+			.top nav a.link { color: #999; font-size: 14px; padding: 0 12px; line-height: 16px; border-left: 1px solid #3a3a3a; }
+			.top nav a.link:first-child { border-left: 0; }
+			.top nav a.link:hover { color: #fff; text-decoration: none; }
+			.top nav a.make { margin-left: 10px; padding: 6px 16px; font-size: 14px; font-weight: 700; line-height: 20px; color: #fff; background: linear-gradient(#f6a52a, #e8820c); border: 1px solid #d9770a; border-radius: 4px; text-shadow: 0 -1px 0 rgba(0,0,0,.2); }
+			.top nav a.make:hover { background: linear-gradient(#f8ae3d, #ee8a14); text-decoration: none; }
+
+			/* ---------- white title strip ---------- */
+			.head { background: #fff; height: 98px; box-shadow: 0 1px 4px rgba(0,0,0,.18); position: relative; z-index: 5; }
+			.head .wrap { height: 100%; display: flex; align-items: flex-start; padding-top: 26px; }
+			.head .tn { flex: 0 0 auto; width: 83px; height: 47px; background: #000; overflow: hidden; }
+			.head .tn img { display: block; width: 83px; height: 47px; object-fit: cover; color: #ddd; font-size: 12px; text-align: center; }
+			.head .bar { flex: 0 0 auto; width: 8px; height: 47px; margin-left: 2px; background: #2ba3e0; }
+			.head .info { margin-left: 9px; min-width: 0; }
+			.head .info h1 { margin: -1px 0 3px; font-size: 19px; font-weight: 600; line-height: 24px; color: #666; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 60vw; }
+			.head .info .by { font-size: 13px; color: #666; }
+			.head .views { margin-left: auto; width: 60px; text-align: center; color: #666; }
+			.head .views svg { display: block; margin: 2px auto 6px; }
+			.head .views span { font-size: 18px; line-height: 20px; display: block; }
+
+			/* ---------- grey stage with the player ---------- */
+			.stage { background: #ddd; border-bottom: 1px solid #c9c9c9; padding: 34px 24px 26px; display: flex; flex-direction: column; align-items: center; }
+			.player_box { line-height: 0; flex: 0 0 auto; }
+			.player_box main { display: block; margin: 0 auto; }
+			.player_box main > * { display: block; }
+			.actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; margin: 22px 0 0; padding: 0; line-height: 1; }
+			.actions a, .actions button { display: inline-block; margin: 0; padding: 2px 14px; border: 0; border-left: 1px solid #aaa; background: none; font: inherit; font-size: 13px; font-weight: 700; color: #333; cursor: pointer; line-height: 16px; }
+			.actions > *:first-child { border-left: 0; }
+			.actions a:last-child, .actions button:last-child { border-right: 0; }
+			.actions a:hover, .actions button:hover { color: #1a8aa5; text-decoration: none; }
+			.actions a[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+			.hint { margin: 14px 0 0; padding-top: 14px; width: 100%; max-width: 640px; border-top: 1px solid #d0d0d0; text-align: center; font-size: 12px; color: #888; }
+
+			/* ---------- lower area: tabs + more videos ---------- */
+			.below .wrap { display: flex; align-items: flex-start; gap: 34px; padding-top: 30px; padding-bottom: 60px; }
+			.main { flex: 1 1 auto; min-width: 0; }
+			.side { flex: 0 0 325px; width: 325px; }
+			.tabs { display: flex; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid #ccc; }
+			.tabs button { position: relative; top: 1px; padding: 11px 14px; margin-right: 4px; border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: none; font: inherit; font-size: 14px; color: #1a8aa5; cursor: pointer; }
+			.tabs button:hover { color: #0f6e86; }
+			.tabs button.on { background: #eee; border-color: #ccc; color: #444; padding-bottom: 12px; cursor: default; }
+			.panel { padding: 18px 11px 14px; border-bottom: 1px solid #ccc; font-size: 13px; line-height: 20px; color: #666; }
+			.panel strong { color: #555; }
+			.panel h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #555; overflow-wrap: anywhere; }
+			.panel p { margin: 0 0 8px; }
+			.panel .published { font-size: 12.5px; font-style: italic; color: #888; }
+			.panel .published .views { font-style: normal; margin-left: 8px; }
+
+			.box h3 { margin: 0; padding: 10px 11px 9px; background: #c4c4c4; color: #555; font-size: 19px; font-weight: 700; line-height: 23px; text-transform: uppercase; }
+			.box + .box { margin-top: 30px; }
+			.vlist { padding: 0 11px; }
+			.vid { display: flex; align-items: flex-start; padding: 10px 0 11px; border-bottom: 1px solid #ddd; color: #333; }
+			.vid:hover { text-decoration: none; }
+			.vid:hover .vt { color: #1a8aa5; }
+			.vid.current { background: #e4e4e4; margin: 0 -11px; padding-left: 11px; padding-right: 11px; }
+			.vid img { flex: 0 0 auto; width: 83px; height: 47px; object-fit: cover; background: #bbb; display: block; }
+			.vid .tx { margin-left: 8px; min-width: 0; line-height: 18px; }
+			.vid .vt { display: block; font-size: 14px; font-weight: 700; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 205px; }
+			.vid .by { display: block; font-size: 12px; color: #777; }
+			.vid .st { display: block; font-size: 12px; color: #777; padding-left: 10px; }
+			.vid .st i { font-style: normal; margin-right: 18px; }
+			.pager { display: flex; align-items: center; justify-content: space-between; padding: 12px 11px 0; font-size: 13px; }
+			.pager button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: none; padding: 0; font: inherit; color: #1a8aa5; cursor: pointer; }
+			.pager button[disabled] { color: #aaa; cursor: default; }
+			.pager .tri { width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+			.pager .prev .tri { border-right: 9px solid currentColor; }
+			.pager .next .tri { border-left: 9px solid currentColor; }
+			.pager .num { color: #555; min-width: 14px; text-align: center; }
+			.empty { padding: 14px 11px; font-size: 13px; color: #888; }
+			.tip { display: flex; align-items: flex-start; padding: 12px 11px; }
+			.tip .tt { flex: 1 1 auto; font-size: 13px; line-height: 20px; color: #777; }
+			.tip .tt b { display: block; font-size: 14px; color: #333; }
+			.tip .go { flex: 0 0 auto; margin-left: 10px; width: 21px; height: 34px; line-height: 34px; text-align: center; background: #ccc; color: #555; font-size: 13px; }
+			.tip .go:hover { background: #bbb; text-decoration: none; }
+
+			/* ---------- GoExport pop up ---------- */
+			.go_overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
+			.go_dialog { width: 420px; max-width: 100%; padding: 22px 24px; background: #fff; color: #333; border-radius: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+			.go_dialog h3 { margin: 0 0 10px; font-size: 20px; font-weight: 600; color: #222; }
+			.go_dialog p { margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: #333; }
+			.go_id { display: block; margin: 0 0 16px; padding: 10px 12px; font: 15px/1.3 Consolas, Menlo, monospace; color: #222; background: #f1f4f7; border: 1px solid #d5dde5; border-radius: 4px; overflow-wrap: anywhere; }
+			.go_btns { display: flex; gap: 10px; justify-content: flex-end; }
+			.go_btns button { padding: 8px 18px; font: 700 14px "Open Sans", Arial, Helvetica, sans-serif; border: 0; border-radius: 4px; cursor: pointer; }
+			.go_copy { color: #fff; background: linear-gradient(#f6a52a, #e8820c); }
+			.go_close { color: #333; background: #e3e3e3; }
+
+			/* ---------- exporter pop up: just the player, no page chrome ---------- */
+			body.export { background: #ddd; }
+			body.export .top, body.export .head, body.export .below, body.export .actions, body.export .hint { display: none !important; }
+			body.export .stage { height: 100vh; min-height: 100vh; padding: 0; justify-content: center; border: 0; }
+
+			@media (max-width: 860px) {
+				.below .wrap { flex-direction: column; gap: 24px; }
+				.side { flex: 0 0 auto; width: 100%; }
+			}
+			@media (max-width: 700px) {
+				.stage { padding: 20px 8px 20px; }
+				.head .info h1 { max-width: 48vw; font-size: 16px; }
+				.vid .vt { max-width: 60vw; }
+			}
+		</style>
+	</head>
+
+	<body class="<%= isExport ? "export" : "" %>">
+		<header class="top">
+			<div class="wrap">
+				<a class="logo" href="/" title="Your videos"><img src="/pages/img/logo.png" alt="Logo"/></a>
+				<nav>
+					<a class="link" href="/">Your Videos</a>
+					<a class="make" href="/create">Make a Video</a>
+				</nav>
+			</div>
+		</header>
+
+		<section class="head">
+			<div class="wrap">
+				<div class="tn"><img id="head_thumb" src="/file/movie/thumb/<%= encodeURIComponent(mid) %>" alt="" onerror="this.style.visibility='hidden'"/></div>
+				<div class="bar"></div>
+				<div class="info">
+					<h1 id="movie_title">Untitled</h1>
+					<div class="by">By <a href="/" id="author_name"><%= (it.env && it.env.username) || "test" %></a></div>
+				</div>
+				<div class="views" title="Views">
+					<svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 9C4.5 4.2 8.5 2 13 2s8.5 2.2 11.5 7c-3 4.8-7 7-11.5 7S4.5 13.8 1.5 9z"/><circle cx="13" cy="9" r="3.6" fill="#666"/></svg>
+					<span id="views_count">0</span>
+				</div>
+			</div>
+		</section>
+
+		<div class="stage">
+			<div class="player_box">
+				<main>
+					<%~ it.object(it.attrs, it.params) %>
+				</main>
+			</div>
+
+			<div class="actions">
+				<a id="edit_link" href="/go_full?movieId=<%= encodeURIComponent(mid) %>">Edit</a>
+				<a id="export_btn" href="/exporter?movieId=<%= encodeURIComponent(mid) %>" target="_blank" rel="noopener">Export</a>
+				<button type="button" id="goexport_btn">GoExport</button>
+				<button type="button" id="share_btn">Copy share link</button>
+				<a id="download_link" href="/file/movie/file/<%= encodeURIComponent(mid) %>" download>Download</a>
+			</div>
+			<p class="hint">Press the <b>space bar</b> to pause or resume the video.</p>
+		</div>
+
+		<div class="below">
+			<div class="wrap">
+				<div class="main">
+					<div class="tabs" role="tablist">
+						<button type="button" class="tab on" data-tab="t_comments" role="tab">Comments (0)</button>
+						<button type="button" class="tab" data-tab="t_favs" role="tab">Favorites (0)</button>
+						<button type="button" class="tab" data-tab="t_info" role="tab">More Info</button>
+					</div>
+					<div class="panel" id="t_comments">
+						<strong>No comments yet.</strong><br/>
+						Comments will show up here once people start talking about this video.
+					</div>
+					<div class="panel" id="t_favs" hidden>
+						<strong>No favorites yet.</strong><br/>
+						Nobody has favorited this video.
+					</div>
+					<div class="panel" id="t_info" hidden>
+						<h2 id="details_title">Untitled</h2>
+						<p class="desc">An awesome video made by <span id="made_by"><%= (it.env && it.env.username) || "test" %></span>.</p>
+						<p class="published" id="published_line" hidden>
+							<span id="published_text"></span><span class="views" id="views_text" hidden></span>
+						</p>
+					</div>
+				</div>
+
+				<aside class="side">
+					<div class="box">
+						<h3>More Videos</h3>
+						<div class="vlist" id="thumbs"></div>
+						<div class="empty" id="thumbs_empty" hidden>No videos to show yet.</div>
+						<div class="pager">
+							<button type="button" class="prev" id="pg_prev" disabled><span class="tri"></span>Previous</button>
+							<span class="num" id="pg_num">0</span>
+							<button type="button" class="next" id="pg_next" disabled>Next<span class="tri"></span></button>
+						</div>
+					</div>
+
+					<div class="box">
+						<h3>Video Production Tips</h3>
+						<div class="tip">
+							<div class="tt"><b>Make Another Video</b>Open the editor and start your next animation.</div>
+							<a class="go" href="/go_full" aria-label="Make a video">&gt;</a>
+						</div>
+					</div>
+				</aside>
+			</div>
+		</div>
+
+		<div class="go_overlay" id="go_overlay" hidden role="dialog" aria-modal="true" aria-labelledby="go_title">
+			<div class="go_dialog">
+				<h3 id="go_title">GoExport</h3>
+				<p>Use GoExport for this type of exporting.</p>
+				<p style="margin-bottom:6px">Movie ID:</p>
+				<code class="go_id" id="go_id"></code>
+				<div class="go_btns">
+					<button type="button" class="go_copy" id="go_copy">Copy ID</button>
+					<button type="button" class="go_close" id="go_close">Close</button>
+				</div>
+			</div>
+		</div>
+	</body>
+
+	<script>
+		const id = <%~ JSON.stringify(mid).replace(/</g, "\\u003c") %>;
+		const player = document.getElementById("obj");
+		const mspf = 1000 / 24;
+		let currentFrame = 1;
+		function myNameIsClevelandBrown() {
+			let isPlaying = true;
+
+			document.addEventListener("keydown", (event) => {
+				if (event.keyCode !== 32) {
+					return;
+				}
+				if (isPlaying) {
+					player.pause();
+					isPlaying = false;
+				} else {
+					player.play();
+					isPlaying = true;
+				}
+			});
+		}
+
+		function nextFrame() {
+			player.seekFrame(currentFrame++);
+		}
+
+		function playAndPause() {
+			player.play();
+			setTimeout(() => player.pause(), 100)
+		}
+
+		function notifyMovieEnded() {
+			sendFramesToServer();
+		}
+
+		function sendFramesToServer() {
+			/* cut out duplicate frames */
+			/** @type {{
+			 * 	duration: number
+				guid: string
+				startFrom: number
+			 * }[]}
+			 */
+			const scenes = player.getSceneInfoArray();
+			/** @type {string[]} */
+			const frames = player.getPhotoArray();
+			for (const scene of scenes) {
+				frames.splice(scene.startFrom, 1);
+			}
+			$.ajax({
+				url: "/api/export/video_complete",
+				method: "POST",
+				data: JSON.stringify({
+					frames: frames,
+					id: id
+				}),
+				dataType: "json",
+				contentType: "application/json"
+			}).done((d) => {
+				console.log(d);
+			}).catch((e) => {
+				console.error("Failure to send frames to the server. Error:", e);
+			});
+		}
+
+	</script>
+
+	<script>
+		/* ---------- page extras: tabs, export, share, title, author, more videos ---------- */
+		(function () {
+			var PER_PAGE = 6;
+			var videos = [];
+			var page = 0;
+
+			var exportBtn = document.getElementById("export_btn");
+			var titleEl = document.getElementById("movie_title");
+			var thumbsEl = document.getElementById("thumbs");
+			var emptyEl = document.getElementById("thumbs_empty");
+			var prevBtn = document.getElementById("pg_prev");
+			var nextBtn = document.getElementById("pg_next");
+			var numEl = document.getElementById("pg_num");
+			var shareBtn = document.getElementById("share_btn");
+
+			/* ----- tabs under the player ----- */
+			var tabBtns = document.querySelectorAll(".tab");
+			Array.prototype.forEach.call(tabBtns, function (b) {
+				b.addEventListener("click", function () {
+					Array.prototype.forEach.call(tabBtns, function (o) {
+						var on = o === b;
+						o.classList.toggle("on", on);
+						document.getElementById(o.getAttribute("data-tab")).hidden = !on;
+					});
+				});
+			});
+
+			/* ----- no video id: disable what needs one ----- */
+			if (!id) {
+				["edit_link", "export_btn", "download_link"].forEach(function (n) {
+					document.getElementById(n).setAttribute("aria-disabled", "true");
+				});
+			} else {
+				/* Export: opens the exporter for the video being watched */
+				exportBtn.addEventListener("click", function (e) {
+					e.preventDefault();
+					window.open("/exporter?movieId=" + encodeURIComponent(id), "MsgWindow",
+						"width=400,height=400,left=" + Math.max(0, screen.width / 2 - 200) + ",top=" + Math.max(0, screen.height / 2 - 200));
+				});
+			}
+
+			/* Share: copies the link to this video */
+			shareBtn.addEventListener("click", function () {
+				var url = location.href;
+				function done(ok) {
+					shareBtn.textContent = ok ? "Link copied!" : "Copy: " + url;
+					setTimeout(function () { shareBtn.textContent = "Copy share link"; }, 2500);
+				}
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); });
+				} else {
+					done(false);
+				}
+			});
+
+			/* Player size: real pixel sizes (16:9) so the video fills the box */
+			var isExportPage = document.body.classList.contains("export");
+			var playerMain = document.querySelector(".player_box main");
+			function fitPlayer() {
+				if (!playerMain) return;
+				var stage = document.querySelector(".stage");
+				var availW = stage.clientWidth - (isExportPage ? 0 : 48);
+				/* nav (41) + title strip (98) + stage padding and the buttons row underneath (~130) */
+				var availH = window.innerHeight - (isExportPage ? 0 : 41 + 98 + 130);
+				var w = Math.max(320, Math.min(availW, 960, Math.floor(availH * 16 / 9)));
+				var h = Math.round(w * 9 / 16);
+				playerMain.style.width = w + "px";
+				playerMain.style.height = h + "px";
+				var kids = playerMain.children;
+				for (var i = 0; i < kids.length; i++) {
+					kids[i].style.setProperty("width", w + "px", "important");
+					kids[i].style.setProperty("height", h + "px", "important");
+				}
+			}
+			fitPlayer();
+			window.addEventListener("resize", fitPlayer);
+			window.addEventListener("load", fitPlayer);
+			setTimeout(fitPlayer, 500);
+			setTimeout(fitPlayer, 1500);
+			if (window.MutationObserver && playerMain) {
+				/* the player may replace its own element while loading */
+				new MutationObserver(fitPlayer).observe(playerMain, { childList: true });
+			}
+
+			/* GoExport pop up: shows the id of the video being watched */
+			var goOverlay = document.getElementById("go_overlay");
+			var goCopy = document.getElementById("go_copy");
+			function closeGo() { goOverlay.hidden = true; }
+			document.getElementById("goexport_btn").addEventListener("click", function () {
+				document.getElementById("go_id").textContent = id || "No video is loaded.";
+				goCopy.hidden = !id;
+				goCopy.textContent = "Copy ID";
+				goOverlay.hidden = false;
+			});
+			document.getElementById("go_close").addEventListener("click", closeGo);
+			goOverlay.addEventListener("click", function (e) { if (e.target === goOverlay) closeGo(); });
+			document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !goOverlay.hidden) closeGo(); });
+			goCopy.addEventListener("click", function () {
+				function done(ok) {
+					goCopy.textContent = ok ? "Copied!" : "Select and copy it";
+					setTimeout(function () { goCopy.textContent = "Copy ID"; }, 2000);
+				}
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(id).then(function () { done(true); }, function () { done(false); });
+				} else {
+					done(false);
+				}
+			});
+
+			/* Author: the name saved on the Videos page */
+			try {
+				var p = JSON.parse(localStorage.getItem("ft_profile") || "null");
+				if (p && typeof p === "object" && typeof p.name === "string" && p.name) {
+					document.getElementById("author_name").textContent = p.name;
+					document.getElementById("made_by").textContent = p.name;
+				}
+			} catch (e) {}
+
+			function fmtDate(s) {
+				var d = new Date(s);
+				if (!s || isNaN(d.getTime())) return "";
+				return d.getDate() + " " + ["January", "February", "March", "April", "May", "June", "July",
+					"August", "September", "October", "November", "December"][d.getMonth()] + " " + d.getFullYear();
+			}
+
+			function thumb(v) {
+				var a = document.createElement("a");
+				a.className = "vid" + (String(v.id) === String(id) ? " current" : "");
+				a.href = "/player?movieId=" + encodeURIComponent(v.id);
+				a.title = v.title || "Untitled";
+				var im = document.createElement("img");
+				im.src = "/file/movie/thumb/" + encodeURIComponent(v.id);
+				im.alt = "";
+				im.loading = "lazy";
+				a.appendChild(im);
+
+				var tx = document.createElement("span");
+				tx.className = "tx";
+				var t = document.createElement("span");
+				t.className = "vt";
+				t.textContent = v.title || "Untitled";
+				tx.appendChild(t);
+				var by = document.createElement("span");
+				by.className = "by";
+				by.textContent = "by " + document.getElementById("author_name").textContent;
+				tx.appendChild(by);
+				var bits = [];
+				if (v.duration) bits.push(v.duration);
+				if (v.views != null && isFinite(Number(v.views))) bits.push(Number(v.views).toLocaleString());
+				if (bits.length) {
+					var st = document.createElement("span");
+					st.className = "st";
+					bits.forEach(function (b) {
+						var i = document.createElement("i");
+						i.textContent = b;
+						st.appendChild(i);
+					});
+					tx.appendChild(st);
+				}
+				a.appendChild(tx);
+				return a;
+			}
+
+			function renderThumbs() {
+				var pages = Math.max(1, Math.ceil(videos.length / PER_PAGE));
+				if (page > pages - 1) page = pages - 1;
+				if (page < 0) page = 0;
+				thumbsEl.innerHTML = "";
+				videos.slice(page * PER_PAGE, page * PER_PAGE + PER_PAGE).forEach(function (v) {
+					thumbsEl.appendChild(thumb(v));
+				});
+				emptyEl.hidden = videos.length > 0;
+				numEl.textContent = page;
+				prevBtn.disabled = page <= 0;
+				nextBtn.disabled = page >= pages - 1;
+			}
+
+			prevBtn.addEventListener("click", function () { page--; renderThumbs(); });
+			nextBtn.addEventListener("click", function () { page++; renderThumbs(); });
+
+			$.get("/api/movie/list?type=movie")
+				.done(function (data) {
+					videos = Array.isArray(data) ? data.slice() : [];
+					videos.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+
+					var cur = videos.filter(function (v) { return String(v.id) === String(id); })[0];
+					if (cur) {
+						if (cur.title) {
+							titleEl.textContent = cur.title;
+							document.getElementById("details_title").textContent = cur.title;
+							document.getElementById("head_thumb").alt = cur.title;
+							document.title = cur.title;
+						}
+						var shown = false;
+						var when = fmtDate(cur.date);
+						if (when) {
+							document.getElementById("published_text").textContent = "Published: " + when;
+							shown = true;
+						}
+						if (cur.views != null && isFinite(Number(cur.views))) {
+							var vt = document.getElementById("views_text");
+							vt.textContent = Number(cur.views).toLocaleString() + " views";
+							vt.hidden = false;
+							document.getElementById("views_count").textContent = Number(cur.views).toLocaleString();
+							shown = true;
+						}
+						if (shown) document.getElementById("published_line").hidden = false;
+					}
+					renderThumbs();
+				})
+				.fail(function () {
+					videos = [];
+					renderThumbs();
+				});
+		})();
+	</script>
+</html>

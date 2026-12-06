@@ -1,0 +1,22 @@
+<footer>
+  <nav id="foot-left">
+    <ul>
+
+      <li><a href="https://readloud.net">readloud.net</a></li>
+      <li><a href="https://goanimate-legacy-studio.taliabridgejump.chatgpt.site">FanAnimate</a></li>
+      <li><a href="https://www.youtube.com/@LimeAniamations">Youtube Channel</a></li>
+    </ul>
+  </nav>
+  
+  <div class="foot-center">
+    <p>&copy; 2026 Wrapper Studios All rights reserved.</p>
+  </div>
+
+  <nav id="foot-right">
+    <ul>
+      <li><a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/caillou.html" target="_blank" rel="noopener noreferrer">Caillou</a></li>
+      <li><a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/deadchat.html" target="_blank" rel="noopener noreferrer">D E D S E D</a></li>
+      <li><a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/looly.html" target="_blank" rel="noopener noreferrer">Looly</a></li>
+    </ul>
+  </nav>
+</footer>

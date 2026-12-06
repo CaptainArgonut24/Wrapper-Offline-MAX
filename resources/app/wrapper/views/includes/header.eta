@@ -1,0 +1,40 @@
+<header>
+	<a href="/">
+		<h1 style="margin:0"><img id="logo" src="/pages/img/logo.png" alt=""/></h1>
+		<script>
+			/* apply the logo chosen in Settings (stored in this browser) */
+			(function () {
+				try {
+					var v = localStorage.getItem("ft_logo");
+					if (v && (/^\/pages\/img\/[^"'<>?#\\]+\.(png|jpe?g|svg)$/i.test(v) || /^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v) || /^https:\/\/[^\s"'<>\\]+$/i.test(v))) document.getElementById("logo").src = v;
+				} catch (e) {}
+			})();
+		</script>
+	</a>
+	<nav id="headbuttons">
+		<div class="dropdown_contain btn">
+			<div class="dropdown_button upload_button">UPLOAD STUFF</div>
+			<nav class="dropdown_menu">
+				<!-- Movie targets the .zip file input -->
+				<a onclick="document.getElementById('is-starter').checked = false; document.getElementById('file').click()">Upload a Video</a>
+				<!-- Character now correctly targets the character file input -->
+				<a onclick="document.getElementById('char-file').click()">Upload a Character</a>
+			</nav>
+		</div>	
+		<a href="https://grapemen.github.io/wrappershopremastered.html" class="btn">SHOP FOR MODS</a>
+<a href="/settings" class="btn btn_primary">SETTINGS</a>
+		<a href="/create" class="btn btn_primary">CREATE</a>
+
+	</nav>
+</header>
+
+<!-- Separated Movie Form (Accepts .zip) -->
+<form id="movie-form" class="hide" enctype="multipart/form-data" action="#" method="post">
+	<input id="file" type="file" name="import" accept=".zip" />
+	<input id="is-starter" type="checkbox" value="false" />
+</form>
+
+<!-- Separated Character Form (Accepts .xml and submits automatically) -->
+<form id="char-form" class="hide" enctype="multipart/form-data" action="/api/char/upload" method="post">
+	<input id="char-file" type="file" name="import" accept=".xml" onchange="this.form.submit()" />
+</form>

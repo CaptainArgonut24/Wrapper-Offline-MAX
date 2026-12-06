@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="light dark">
+	<title><%= it.title %></title>
+
+	<% if (!it.isExternal) { %>
+	<link rel="icon" href="/favicon.ico" type="image/png">
+	<link rel="stylesheet" href="/pages/css/modern-normalize.css">
+	<link rel="stylesheet" href="/pages/css/global.css">
+	<link rel="stylesheet" href="/pages/css/flash.css">
+	<% } %>
+
+	<style>
+		:root {
+			--page-bg: #eee;
+		}
+
+		@media (prefers-color-scheme: dark) {
+			:root {
+				--page-bg: #1b1b1b;
+			}
+		}
+
+		body {
+			<% if (it.isExternal) { %>
+			margin: 0;
+			<% } else { %>
+			background: var(--page-bg);
+			<% } %>
+		}
+
+		<% if (!it.isExternal) { %>
+		/* Only the top bar and footer are styled here. The editor sits in a plain
+		   <main> exactly as in the original template, so global.css / flash.css
+		   keep control of its size and position. */
+		.cc_top { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; height: 54px; margin: 0; padding: 0 26px 0 30px; box-sizing: border-box; background: #1c1c1c; box-shadow: 0 2px 4px rgba(0,0,0,.35); }
+		.cc_top a.cc_logo { display: inline-flex; align-items: center; height: 54px; }
+		.cc_top a.cc_logo img { height: 32px; width: auto; display: block; }
+		.cc_top a.cc_make { display: inline-block; height: 40px; padding: 0 32px; line-height: 40px; background: #de5f27; color: #fff; font-size: 13px; letter-spacing: 1.4px; text-transform: uppercase; text-decoration: none; white-space: nowrap; border-radius: 2px; }
+		.cc_top a.cc_make:hover { background: #c75220; }
+		.cc_foot { width: 100%; margin: 0; padding: 14px 20px; box-sizing: border-box; background: #1c1c1c; color: #eee; text-align: center; font-size: 14px; }
+		.cc_foot a { color: #5da9ff; }
+		@media (max-width: 700px) {
+			.cc_top { padding: 0 12px; }
+			.cc_top a.cc_make { padding: 0 14px; }
+		}
+		<% } %>
+	</style>
+
+	<script>
+		// Called by the character editor once a character has been saved.
+		// Embedded (iframe) mode notifies the host page; standalone mode returns home.
+		function characterSaved(id) {
+			<% if (it.isExternal) { %>
+			parent.characterSaved(id);
+			<% } else { %>
+			window.location.assign("/");
+			<% } %>
+		}
+	</script>
+</head>
+
+<body<% if (it.isExternal) { %> class="external"<% } %>>
+	<% if (it.isExternal) { %>
+		<%~ it.object(it.attrs, it.params) %>
+	<% } else { %>
+		<div class="cc_top">
+			<a class="cc_logo" href="/" title="Home"><img src="/pages/img/logo.png" alt="Logo"/></a>
+			<a class="cc_make" href="/go_full">Make a video</a>
+		</div>
+
+		<main>
+			<%~ it.object(it.attrs, it.params) %>
+		</main>
+
+		<div class="cc_foot">
+			GoAniVault &middot; <a href="/videos">Your Videos</a> | <a href="/go_full">Make a Video</a>
+		</div>
+	<% } %>
+</body>
+</html>

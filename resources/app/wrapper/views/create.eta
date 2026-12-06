@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+        <link rel="dns-prefetch" href="http://localhost:4343/">
+
+		<title>Video Maker and Character Creator</title>
+
+		<link href="/pages/css/fonts.css"
+		rel="stylesheet">
+
+        <link href="http://localhost:4343/static/ad44370a650793d9/go/css/bootstrap/bootstrap.min.css"
+        rel="stylesheet" type="text/css" />
+
+        <link href="http://localhost:4343/static/ad44370a650793d9/go/css/style.css"
+        rel="stylesheet" type="text/css" />
+
+        <link href="http://localhost:4343/static/ad44370a650793d9/go/css/site.css"
+        rel="stylesheet" type="text/css" />
+
+        <link href="http://localhost:4343/static/ad44370a650793d9/go/css/videomaker.css"
+        rel="stylesheet" type="text/css" />
+
+        <script src="http://localhost:4343/static/ad44370a650793d9/go/js/jquery/jquery-1.8.3.min.js">
+        </script>
+
+        <script src="http://localhost:4343/static/ad44370a650793d9/go/js/bootstrap/bootstrap.min.js">
+        </script>
+    </head>
+    
+    <body class="en_US">
+        <div class="page-container">
+            <div class="site-header">
+                <div class="site-header-bg">
+                </div>
+                <div class="container site-header-inside">
+                    <a class="site-logo" href="http://localhost:4343"
+                    title="GoAniVault">
+                        <img id="logo" alt="Make a Video Offline " src="http://localhost:4343/pages/img/logo.png"
+                        />
+                    </a>
+                    <script>
+                        /* use the logo chosen in Settings (saved in this browser) */
+                        (function () {
+                            try {
+                                var v = localStorage.getItem("ft_logo");
+                                if (v && (/^\/pages\/img\/[^"'<>?#\\]+\.(png|jpe?g|svg)$/i.test(v) || /^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v) || /^https:\/\/[^\s"'<>\\]+$/i.test(v))) document.getElementById("logo").src = v;
+                            } catch (e) {}
+                        })();
+                    </script>
+                    <div class="pull-right">
+                        <ul id="top-nav" class="top-nav">
+                            <li>
+                                <a href="http://localhost:4343/">
+                                    Your Videos
+                                </a>
+                            </li>
+                            <li class="divider">
+                            </li>
+                        </ul>
+                        <div class="top-nav-vm-btn">
+                            <a class="btn btn-orange pull-left" href="http://localhost:4343/create">
+                                Create
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="vm-bf-wrapper">
+                <div class="vm-bf" id="topbanner-bf">
+                    <div class="container">
+                        <h1>
+                            Create Any Animated Video.
+                        </h1>
+                        <p class="subtitle">
+                            <strong>
+                                Everything you need in a wide range of styles
+                            </strong>
+                        </p>
+                        <div class="vm-bf-content">
+                            <p>
+                                Our themes are carefully produced sets of matching assets, such as characters,
+                                actions, backgrounds, props and scene starters - each with a unique visual
+                                style. Our flagship theme, Business Friendly, offers the widest selection,
+                                providing hundreds of actions across numerous occupations and activities.
+                            </p>
+                            <div class="actions">
+                                <a href="http://localhost:4343/go_full?tray=custom">
+                                    <button class="btn-flat btn-flat-orange btn-flat-banner" type="button"
+                                    data-theme="Start From Scratch" data-app-type="Video Maker"
+                                    data-button-text="Video Maker"
+                                    title="Video Maker">
+                                        Make a Video
+                                        <small>
+                                            Start From Scratch
+                                        </small>
+                                    </button>
+                                </a>
+                                <a href="http://localhost:4343/cc_browser?themeId=family">
+                                    <button class="btn-flat vm-bf-cc" type="button"
+                                    data-theme="Comedy World" data-app-type="Character Creator" data-button-text="Character Creator"
+                                    title="Character Creator">
+                                        <i class="i-cc-large">
+                                        </i>
+                                    </button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container themes-section">
+                <div class="header">
+                    <div class="header-content">
+                        <h2>
+                            Select A Theme
+                        </h2>
+                        Select a theme based on its visual style, or use the filter to choose
+                        based on features.
+                    </div>
+                    <div class="filter-dropdown-container">
+                        <div class="filter-dropdown dropdown">
+                            <a class="filter-dropdown-toggle" data-toggle="dropdown" href="#">
+                                Filter Themes
+                                <span class="caret">
+                                </span>
+                            </a>
+                            <ul class="dropdown-menu pull-right" role="menu" aria-labelledby="dLabel">
+                                <li>
+                                    <a class="filter-item" href="#" data-filter="lipsync">
+                                        <div class="filter-icon">
+                                            <img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/filter_lip.png"
+                                            alt="">
+                                        </div>
+                                        <div class="filter-body">
+                                            <div class="filter-name">
+                                                <strong>
+                                                    Lip-sync
+                                                </strong>
+                                            </div>
+                                            <span class="filter-desc">
+                                                Characters automatically lip-sync their dialog when lines are assigned
+                                                to them.
+                                            </span>
+                                        </div>
+                                        <div class="filter-checkbox-container">
+                                            <span class="filter-checkbox">
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="filter-item" href="#" data-filter="ext_lib">
+                                        <div class="filter-icon">
+                                            <img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/filter_library.png"
+                                            alt="">
+                                        </div>
+                                        <div class="filter-body">
+                                            <div class="filter-name">
+                                                <strong>
+                                                    Extensive Library
+                                                </strong>
+                                            </div>
+                                            <span class="filter-desc">
+                                                Collections of characters, backgrounds and props corresponding to a wide
+                                                variety of locations, occupations and industries.
+                                            </span>
+                                        </div>
+                                        <div class="filter-checkbox-container">
+                                            <span class="filter-checkbox">
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="filter-item" href="#" data-filter="starters">
+                                        <div class="filter-icon">
+                                            <img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/filter_starter.png"
+                                            alt="">
+                                        </div>
+                                        <div class="filter-body">
+                                            <div class="filter-name">
+                                                <strong>
+                                                    Scene Starters
+                                                </strong>
+                                            </div>
+                                            <span class="filter-desc">
+                                                Pre-made sequences that help you get started (or finished) quickly! You
+                                                can also save your own frequently-used sequences as starters.
+                                            </span>
+                                        </div>
+                                        <div class="filter-checkbox-container">
+                                            <span class="filter-checkbox">
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="filter-item" href="#" data-filter="qvm">
+                                        <div class="filter-icon">
+                                            <img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/filter_template.png"
+                                            alt="">
+                                        </div>
+                                        <div class="filter-body">
+                                            <div class="filter-name">
+                                                <strong>
+                                                    Template
+                                                </strong>
+                                            </div>
+                                            <span class="filter-desc">
+                                                Super-fast tool for creating simple, dialog-based videos. Be finished
+                                                in minutes!
+                                            </span>
+                                        </div>
+                                        <div class="filter-checkbox-container">
+                                            <span class="filter-checkbox">
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="filter-item" href="#" data-filter="char_creator">
+                                        <div class="filter-icon">
+                                            <img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/filter_cc.png"
+                                            alt="">
+                                        </div>
+                                        <div class="filter-body">
+                                            <div class="filter-name">
+                                                <strong>
+                                                    Character Creator
+                                                </strong>
+                                            </div>
+                                            <span class="filter-desc">
+                                                Customize your characters! Adapt existing characters to meet your needs
+                                                or build completely from scratch.
+                                            </span>
+                                        </div>
+                                        <div class="filter-checkbox-container">
+                                            <span class="filter-checkbox">
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-results" id="filter-results" style="display:none">
+                    <b class="filter-count">
+                        0
+                    </b>
+                    matching themes based on filters:
+                    <ul class="filter-crumb-list">
+                    </ul>
+                    <a class="filter-crumb-list-clear" href="#">
+                        Clear all
+                    </a>
+                </div>
+
+                <div class="themes clearfix" id="themes">
+                    <div class="theme" id="thm-business&lid=13" data-business-preview="true" data-tags="char_creator lipsync starters ext_lib qvm">
+                        <div class="theme-cell preview">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/business.png"
+                                alt="Business Friendly">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Business Friendly
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=business">
+                                        <button class="btn btn-orange" data-theme="Business Friendly"
+                                        data-app-type="Video Maker" data-button-text="Video Maker"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=business">
+                                        <button class="btn btn-icon" type="button" data-theme="Business Friendly"
+                                        data-app-type="Character Creator" data-button-text="Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            <div class="preview-notice">
+                                 Some starters may be broken.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-tag biz">
+                            Business Exclusive 
+                        </div>
+                    </div>
+
+            <div class="theme" id="thm-sticklybiz" data-business-preview="true" data-tags="starters ext_lib">
+                        <div class="theme-cell preview">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/sticklybiz.jpg"
+                                alt="Stickly Business">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Stickly Business
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=sticklybiz">
+                                        <button class="btn btn-orange" data-theme="Stickly Business"
+                                        data-app-type="Video Maker" data-button-text="Video Maker"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                
+                                   
+                                    </a>
+                                </div>
+                                <div class="preview-notice">
+                                    Some starters may be broken.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-tag biz">
+                            Business Exclusive
+                        </div>
+                    </div>
+
+  
+                    <div class="theme" id="thm-commoncraft" data-business-preview="true" data-tags="starters ext_lib">
+                        <div class="theme-cell preview">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/commoncraft.jpg"
+                                alt="Common Craft">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Common Craft
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=commoncraft">
+                                        <button class="btn btn-orange" data-theme="Common Craft"
+                                        data-app-type="Video Maker" data-button-text="Video Maker"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                
+                                 
+                                    </a>
+                                </div>
+                                <div class="preview-notice">
+                                    Some starters may be broken.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-tag biz">
+                            Business Exclusive
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-custom" data-tags="lipsync qvm char_creator">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/custom.png"
+                                alt="Comedy World">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Comedy World
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=custom">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=family">
+                                        <button class="btn btn-icon" type="button"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                       </button>
+                                    </a>
+                                </div>
+                                </div>
+                           <div class="theme-tag">Now with Custom Assets</div>
+                        </div>
+                    </div>
+
+
+                    <div class="theme" id="thm-action" data-tags="lipsync qvm char_creator">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/action.jpg"
+                                alt="Lil' Peepz">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Lil&#039; Peepz
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=action">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=cc2">
+                                        <button class="btn btn-icon" type="button" data-hook="character"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-politics2" data-tags="lipsync qvm">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/politics2.jpg"
+                                alt="US Election 2012">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    US Election 2012
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=politics2">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                      </a>
+                                </div>
+                                </div>
+                           <div class="theme-tag">Top Theme</div>
+                        </div>
+                    </div>
+   <div class="theme" id="thm-whiteboard" data-business-preview="true" data-tags="starters ext_lib">
+                        <div class="theme-cell preview">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/whiteboard.jpg"
+                                alt="Whiteboard Animation">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                Whiteboard Animation
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=whiteboard">
+                                        <button class="btn btn-orange" data-theme="Whiteboard Animation"
+                                        data-app-type="Video Maker" data-button-text="Video Maker"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                
+                                   
+                                    </a>
+                                </div>
+                                <div class="preview-notice">
+                                    Some starters may be broken.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-tag biz">
+                            Business Exclusive
+                        </div>
+                    </div>
+<div class="theme" id="thm-bizmodels" data-business-preview="true" data-tags="starters ext_lib">
+                        <div class="theme-cell preview">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/bizmodels.jpg"
+                                alt="Business Models">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Business Models
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=bizmodels">
+                                        <button class="btn btn-orange" data-theme="Business Models"
+                                        data-app-type="Video Maker" data-button-text="Video Maker"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                
+                                </div>
+                                <div class="preview-notice">
+                                    Some starters may be broken.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-tag biz">
+                            Business Exclusive
+                        </div>
+                    </div>
+               
+                    <div class="theme" id="thm-infographics" data-business-preview="true" data-tags="starters ext_lib">
+                        <div class="theme-cell preview">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/businessAsVisual.jpg"
+                                alt="Business as Visual">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Business as Visual
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=infographics">
+                                        <button class="btn btn-orange" data-theme="Business as Visual"
+                                        data-app-type="Video Maker" data-button-text="Video Maker"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                
+                                 
+                                    </a>
+                                </div>
+                                <div class="preview-notice">
+                                    Some starters may be broken.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="theme-tag biz">
+                            Business Exclusive
+                        </div>
+                    </div>
+                    <div class="theme" id="thm-retro" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/retro.jpg"
+                                alt="Cartoon Classics">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Cartoon Classics
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=retro">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-anime" data-tags="char_creator lipsync qvm">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/anime.jpg"
+                                alt="Anime">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Anime
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=anime">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=anime">
+                                        <button class="btn btn-icon" type="button" data-hook="character"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-ninjaanime" data-tags="char_creator lipsync">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/ninjaanime.jpg"
+                                alt="Ninja Anime">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Ninja Anime
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=ninjaanime">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=ninjaanime">
+                                        <button class="btn btn-icon" type="button" data-hook="character"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-spacecitizen" data-tags="char_creator lipsync">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/spacecitizen.jpg"
+                                alt="Space Citizens">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Space Citizens
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=spacecitizen">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                     </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=spacecitizen">
+                                        <button class="btn btn-icon" type="button" data-hook="character"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-chibi" data-tags="lipsync qvm char_creator">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/chibi.jpg"
+                                alt="Chibi Peepz">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Chibi Peepz
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=chibi">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=chibi">
+                                        <button class="btn btn-icon" type="button" data-hook="character"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-ninja" data-tags="lipsync qvm char_creator">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/ninja.jpg"
+                                alt="Chibi Ninjas">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Chibi Ninjas
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=ninja">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    <a href="http://localhost:4343/cc_browser?themeId=ninja">
+                                        <button class="btn btn-icon" type="button" data-hook="character"
+                                        data-hook-button-text="Preview Character Creator"
+                                        title="Character Creator">
+                                            <i class="i-cc">
+                                            </i>
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-space" data-tags="char_creator lipsync qvm">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/space.jpg"
+                                alt="Space Peepz">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Space Peepz
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=space">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-animal" data-tags="char_creator lipsync qvm">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/animal.jpg"
+                                alt="Lil' Petz World">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Lil&#039; Petz World
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=animal">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+               <div class="theme" id="thm-vietnam" data-tags="lipsync qvm char_creator">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/vietnam.png"
+                                alt="Jungle Warfare">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                   Jungle Warfare
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=vietnam">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="theme" id="thm-stick" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/stick.jpg"
+                                alt="Stick Figure">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Stick Figure
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=stick">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-fullenergy" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/fullenergy.png"
+                                alt="Full Energy">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Full Energy
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=fullenergy">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-politic" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/politic.png"
+                                alt="Politics & Celebrity">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Politics & Celebrity
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=politic">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-christmas" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/christmas.png"
+                                alt="Holiday & Seasonal">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Holiday & Seasonal
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=christmas">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-monstermsh" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/monstermsh.png"
+                                alt="Monsters Mayhem">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Monsters Mayhem
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=monstermsh">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-akon" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/akon.jpg"
+                                alt="AKON&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    AKON&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=akon">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-ben10" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/ben10.png"
+                                alt="Ben 10&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Ben 10&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=ben10">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 
+                <div class="theme" id="thm-bunny" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/bunny.png"
+                                alt="It's Happy Bunny&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    It's Happy Bunny&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=bunny">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+          
+                    <div class="theme" id="thm-chowder" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/chowder.png"
+                                alt="Chowder&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Chowder&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=chowder">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-domo" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/domo.png"
+                                alt="Domo&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Domo&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=domo">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-monkeytalk" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/monkeytalk.png"
+                                alt="SuperRica & Rashy&#8482; ">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    SuperRica & Rashy&#8482; 
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=monkeytalk">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-sf" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/sf.png"
+                                alt="Street Fighter&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Street Fighter&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=sf">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="theme" id="thm-startrek" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/startrek.jpg"
+                                alt="Star Trek&#8482; Quogs">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Star Trek&#8482; Quogs
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=startrek">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                          </button>
+                                      </a>
+                                </div>
+                                </div>
+                           <div class="theme-tag">Top Theme</div>
+                        </div>
+                    </div>
+
+                                        <div class="theme" id="thm-toonadv" data-tags="lipsync qvm char_creator">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/toonadv.png"
+                                alt="The Powerpuff Girls&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    The Powerpuff Girls&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=toonadv">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                    
+              
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="theme" id="thm-underdog" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/underdog.png"
+                                alt="Underdog&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Underdog&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=underdog">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                                        <div class="theme" id="thm-willie" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/willie.jpg"
+                                alt="Willie Nelson&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Willie Nelson&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=willie">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                                <div class="theme" id="thm-street" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/street.png"
+                                alt="Street">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Street
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=street">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                          <div class="theme" id="thm-zimmertwins" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/Zimmer_Twins.jpg"
+                                alt="Zimmer Twins&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Zimmer Twins&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=zimmertwins">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                               </div>
+                           <div class="theme-tag">Lost Media</div>
+                         </div>
+                     </div> 
+
+                    
+                                        <div class="theme" id="thm-south" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/south.png"
+                                alt="South Park&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    South Park&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=south">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                                </div>
+                           <div class="theme-tag">Lost Media</div>
+                        </div>
+                    </div>
+
+                                        <div class="theme" id="thm-pizza" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/pizza.jpg"
+                                alt="Pizza Tower&#8482;">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                  Pizza Tower&#8482;
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=pizza">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                                </div>
+                           <div class="theme-tag">Lost Media</div>
+                        </div>
+                    </div>
+
+               
+                            
+    <div class="theme" id="thm-vfsx" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/vfsx.jpg"
+                                alt="Visual Effects">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                   Visual Effects
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=vfsx">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    <div class="theme" id="thm-scratch" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/scratch.png"
+                                alt="Scratch">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Scratch
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=scratch">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+<div class="theme" id="thm-community" data-tags="">
+                        <div class="theme-cell">
+                            <div class="theme-cover">
+                                <img src="/pages/img/themes/community.png"
+                                alt="Community Library">
+                            </div>
+                            <div class="theme-meat">
+                                <h3>
+                                    Community Library
+                                </h3>
+                                <div class="apps">
+                                    <a href="http://localhost:4343/go_full?tray=community">
+                                        <button class="btn btn-orange" type="button"
+                                        title="Video Maker">
+                                            Make a Video
+                                        </button>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> <!-- Closes .themes -->
+
+                <!-- Properly contained character copy section -->
+                <div id="char-copy" style="clear: both; margin: 30px 0; padding: 20px; background: #fff; border-radius: 5px;">
+                    <h2>Copy a character</h2>
+                    <p>Have a character ID? Use it here!</p>
+                    <input type="text" value="832304" name="char-id" />
+                    <a href="#" onclick="copyRedirect()">Copy</a>
+                </div>
+
+            </div> <!-- Closes .container themes-section -->
+        </div> <!-- Closes .page-container -->
+
+       
+    </body>
+
+	<script>
+		const charId = $("input[name='char-id']");
+
+		// filter the list
+		const params = new URLSearchParams(window.location.search);
+		// default to all themes
+		const filter = params.get("filter") || "vl";
+		if (filter == "cc") {
+			$(".theme").not("[data-has-cc]").hide();
+		}
+
+		function redirect(tId, ccId = false) {
+			if (filter == "cc") {
+				window.location.href = `./cc_browser?themeId=${ccId}`;
+				return;
+			}
+			window.location.href = `./go_full?tray=${tId}`;
+		}
+		function copyRedirect() {
+			const id = charId.val();
+			window.location.href = `./cc?original_asset_id=${id}`;
+		}
+
+                $(function() {
+                    $('.theme-cell').each(function() {
+                        var $button = $('.apps > .btn:first-child', this);
+                        var launch, url;
+
+                        $('.theme-cover', this).click(function(e) {
+                            e.preventDefault();
+
+                            if ($button.attr('href') != undefined) {
+                                window.location.href = $button.attr('href');
+                            } else {
+                                $button.trigger('click');
+                            }
+                        }).addClass('launch');
+                    });
+
+                    $('.vm-bf-content .btn-flat, .themes .apps > .btn').tooltip();
+                });
+
+                var tagNames = {
+                    "lipsync": "Lip-sync",
+                    "ext_lib": "Extensive Library",
+                    "starters": "Scene Starters",
+                    "qvm": "Template",
+                    "char_creator": "Character Creator"
+                };
+            </script>
+
+
+            <!-- Business-theme preview modal -->
+            <div id="biz-preview-overlay" class="biz-preview-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="biz-preview-title" style="display:none;">
+                <div class="biz-preview-dialog">
+                    <div class="modal-header">
+                        <button class="close" type="button" aria-label="Close" onclick="closeBizPreview(false)">×</button>
+                        <h3 class="modal-title" id="biz-preview-title">Preview the <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span></h3>
+                    </div>
+                    <div class="modal-body text-center">
+                        <div><br><img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/img_previewnsave.png" alt="Preview of the save-video screen"><br><br></div>
+                        <p>The <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span> paywall is just for display. <em>You can still create your own animated videos, templates, and characters.</em></p>
+                        <p>After your video is saved, <a href="http://localhost:4343">head to the video list</a><br> if you want to record your animated video.</p>
+                    </div>
+                    <div class="modal-footer"><button class="btn btn-orange btn-cta" type="button" onclick="closeBizPreview(true)">Dismiss</button></div>
+                </div>
+            </div>
+            <style>
+                .biz-preview-overlay { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.6); overflow:auto; padding:30px 12px; }
+                .biz-preview-dialog { position:relative; width: min(560px, 96%); margin:30px auto; background:#fff; color:#333; border-radius:5px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
+                .biz-preview-dialog .modal-header, .biz-preview-dialog .modal-body, .biz-preview-dialog .modal-footer { padding:15px 20px; }
+                .biz-preview-dialog .modal-header { border-bottom:1px solid #eee; }
+                .biz-preview-dialog .modal-footer { border-top:1px solid #eee; text-align:right; }
+                .biz-preview-dialog .modal-body img { max-width:100%; height:auto; }
+            </style>
+            
+            <script>
+                (function () {
+                    var pendingBusinessUrl = null;
+                    var businessThemeIds = ['thm-business&lid=13', 'thm-bizmodels', 'thm-commoncraft', 'thm-sticklybiz', 'thm-infographics', 'thm-whiteboard'];
+
+                    window.closeBizPreview = function (continueToApp) {
+                        var modal = document.getElementById('biz-preview-overlay');
+                        modal.style.display = 'none';
+                        modal.setAttribute('aria-hidden', 'true');
+                        var nextUrl = pendingBusinessUrl;
+                        pendingBusinessUrl = null;
+                        if (continueToApp && nextUrl) window.location.href = nextUrl;
+                    };
+
+                    document.addEventListener('click', function (event) {
+                        var control = event.target.closest('.theme[data-business-preview="true"] .apps a, .theme[data-business-preview="true"] .apps button');
+                        if (!control) return;
+                        var theme = control.closest('.theme');
+                        if (!theme || businessThemeIds.indexOf(theme.id) === -1) return;
+
+                        var link = control.closest('a') || (control.tagName === 'A' ? control : null);
+                        var url = link ? link.href : control.getAttribute('href');
+                        if (!url) return;
+
+                        event.preventDefault();
+                        event.stopPropagation();
+                        event.stopImmediatePropagation();
+
+                        var heading = theme.querySelector('h3');
+                        var button = control.matches('button') ? control : (link && link.querySelector('button'));
+                        var appType = button && button.getAttribute('data-app-type');
+                        if (!appType) appType = (control.getAttribute('title') || (button && button.getAttribute('title')) || '').toLowerCase().indexOf('character') !== -1 ? 'Character Creator' : 'Video Maker';
+
+                        document.querySelectorAll('#biz-preview-overlay .theme-name').forEach(function (el) { el.textContent = heading ? heading.textContent.trim() : 'Business Themes'; });
+                        document.querySelectorAll('#biz-preview-overlay .app-type').forEach(function (el) { el.textContent = appType; });
+                        pendingBusinessUrl = url;
+                        var modal = document.getElementById('biz-preview-overlay');
+                        modal.style.display = 'block';
+                        modal.setAttribute('aria-hidden', 'false');
+                    }, true);
+                })();
+            </script>
+
+            <script src="http://localhost:4343/static/ad44370a650793d9/go/js/video_maker.js">
+            </script>
+        </div>
+    <!-- GoAniVault behavior patch: add this block immediately before </body>. It leaves the original page markup and styling untouched. -->
+<style>
+#cc-upsell-overlay{display:none;position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.62);padding:24px 12px;overflow:auto;font-family:Arial,sans-serif}
+#cc-upsell-overlay.open{display:flex;align-items:center;justify-content:center}
+#cc-upsell-modal{position:relative;width:min(760px,100%);background:#fff;color:#333;border-radius:5px;box-shadow:0 12px 42px rgba(0,0,0,.4);overflow:hidden}
+#cc-upsell-modal .ccu-header{padding:18px 22px;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between}
+#cc-upsell-modal h3{margin:0;font-size:22px;font-weight:400}
+#cc-upsell-modal .ccu-close{border:0;background:none;font-size:30px;line-height:1;color:#777;cursor:pointer}
+#cc-upsell-modal .ccu-body{padding:24px 22px}
+#cc-upsell-modal .ccu-feature{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
+#cc-upsell-modal .ccu-icon{width:90px;height:90px;object-fit:contain;flex:none}
+#cc-upsell-modal .ccu-copy h2{margin:0 0 7px;font-size:25px;color:#333}
+#cc-upsell-modal .ccu-unlock{color:#e87922;font-weight:bold;margin-bottom:8px}
+#cc-upsell-modal .ccu-copy p{margin:0;line-height:1.5}
+#cc-upsell-modal .ccu-comparison{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #ddd;border-radius:4px;overflow:hidden}
+#cc-upsell-modal .ccu-plan{text-align:center;padding:12px 7px;border-right:1px solid #ddd;font-size:13px;line-height:1.35}
+#cc-upsell-modal .ccu-plan:last-child{border-right:0}
+#cc-upsell-modal .ccu-plan.dim{background:#f2f2f2;color:#888}
+#cc-upsell-modal .ccu-plan strong{display:block;font-size:14px;margin-bottom:7px;color:#444}
+#cc-upsell-modal .ccu-plan.dim strong{color:#888}
+#cc-upsell-modal .ccu-full{display:block;text-align:right;margin:0 0 8px;color:#1674a5;text-decoration:none}
+#cc-upsell-modal .ccu-footer{padding:15px 22px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+#cc-upsell-modal .ccu-btn{display:inline-block;padding:10px 16px;border-radius:3px;text-decoration:none;border:0;cursor:pointer;font-size:14px}
+#cc-upsell-modal .ccu-preview{background:#e9e9e9;color:#333}
+#cc-upsell-modal .ccu-subscribe{background:#f58220;color:#fff}
+@media(max-width:560px){#cc-upsell-modal .ccu-feature{gap:12px}#cc-upsell-modal .ccu-icon{width:58px;height:58px}#cc-upsell-modal .ccu-copy h2{font-size:20px}#cc-upsell-modal .ccu-plan{font-size:11px;padding:9px 3px}#cc-upsell-modal .ccu-plan strong{font-size:11px}}
+</style>
+
+<div id="cc-upsell-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ccu-title">
+  <div id="cc-upsell-modal">
+    <div class="ccu-header">
+      <h3 id="ccu-title">Upgrade to unlock more features</h3>
+      <button class="ccu-close" type="button" aria-label="Close">&times;</button>
+    </div>
+    <div class="ccu-body">
+      <div class="ccu-feature">
+        <img class="ccu-icon" src="/static/ad44370a650793d9/go/img/videomaker/slide1_cc_icon.png" alt="Character Creator">
+        <div class="ccu-copy">
+          <h2>Huge Cast of Characters</h2>
+          <div class="ccu-unlock">This paywall is just for display</div>
+          <p>Use any of our library characters, or customize at will with our character creators. Click <strong>Dismiss</strong> below to go to the Character Creator.</p>
+        </div>
+      </div>
+      <a class="ccu-full" href="/business/videoplans">Full comparison &gt;</a>
+      <div class="ccu-comparison">
+        <div class="ccu-plan dim"><strong>Free<br>Plan</strong>N/A</div>
+        <div class="ccu-plan dim"><strong>GoPlus<br>Plan</strong>Limited</div>
+        <div class="ccu-plan"><strong>GoPublish<br>Plan</strong>Unlimited</div>
+        <div class="ccu-plan"><strong>GoPro<br>Plan</strong>Unlimited</div>
+        <div class="ccu-plan"><strong>GoPremium<br>Plan</strong>Unlimited</div>
+      </div>
+    </div>
+    <div class="ccu-footer">
+      <button class="ccu-btn ccu-preview" type="button">Dismiss</button>
+    
+    </div>
+  </div>
+</div>
+	
+
+	</script>
+
+<script>
+(function () {
+  var overlay = document.getElementById('cc-upsell-overlay');
+  if (!overlay) return;
+  var previewButton = overlay.querySelector('.ccu-preview');
+  var closeButton = overlay.querySelector('.ccu-close');
+  var pendingCharacterCreatorUrl = null;
+
+  // ONLY these six themes trigger the Character Creator upsell popup.
+  // All other themes open directly without showing this upsell.
+  var upsellThemeIds = new Set([
+    'cc2',          // Lil' Peepz
+    'family',       // Comedy World
+    'spacecitizen', // Space Citizens
+    'ninja',        // Chibi Ninjas
+    'chibi',        // Chibi Peepz
+    'vietnam'       // Jungle Warfare
+  ]);
+
+  function closeModal() {
+    overlay.classList.remove('open');
+    overlay.setAttribute('aria-hidden', 'true');
+    pendingCharacterCreatorUrl = null;
+  }
+  function openModal(url) {
+    pendingCharacterCreatorUrl = url;
+    overlay.classList.add('open');
+    overlay.setAttribute('aria-hidden', 'false');
+    closeButton.focus();
+  }
+
+  // Only intercept Character Creator links matching upsellThemeIds.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('.theme .apps a[href*="cc_browser"]');
+    if (!link) return;
+    var themeCard = link.closest('.theme');
+    if (!themeCard) return;
+
+    // Business-exclusive cards keep their original business preview behavior.
+    if (themeCard.getAttribute('data-business-preview') === 'true' ||
+        themeCard.querySelector('.theme-tag.biz')) return;
+
+    var url;
+    try { url = new URL(link.href, window.location.href); }
+    catch (e) { return; }
+    var themeId = url.searchParams.get('themeId');
+    if (!themeId) return;
+
+    themeId = themeId.toLowerCase();
+
+    // Only show the upsell popup if themeId is in upsellThemeIds.
+    if (!upsellThemeIds.has(themeId)) return;
+
+    event.preventDefault();
+    event.stopPropagation();
+    openModal(url.pathname + url.search + url.hash);
+  }, true);
+
+  previewButton.addEventListener('click', function () {
+    if (pendingCharacterCreatorUrl) window.location.href = pendingCharacterCreatorUrl;
+  });
+  closeButton.addEventListener('click', closeModal);
+  overlay.addEventListener('click', function (event) {
+    if (event.target === overlay) closeModal();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+  });
+})();
+</script>
+    </body>
+</html>
