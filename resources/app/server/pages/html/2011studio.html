@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Video Maker and Character Creator</title>
+
+		<link href="/pages/css/fonts.css" rel="stylesheet">
+
+		<style>
+			html, body { margin: 0; padding: 0; }
+			body { min-height: 100vh; background: #cbcbcb; color: #222; font: 12px/1.35 "Trebuchet MS", Verdana, Tahoma, Arial, sans-serif; }
+			*, *::before, *::after { box-sizing: border-box; }
+			[hidden] { display: none !important; }
+			a { color: inherit; text-decoration: none; }
+			img { border: 0; }
+
+			.wrap { width: 100%; max-width: 744px; margin: 0 auto; padding: 0 12px 70px; }
+
+			/* ---------- top: logo on the left, black nav bar on the right ---------- */
+			.top { display: flex; justify-content: space-between; align-items: flex-start; height: 62px; }
+			.top .logo { display: inline-block; margin-top: 10px; margin-left: 4px; }
+			.top .logo img { display: block; height: 34px; width: auto; }
+			.navbar { display: flex; align-items: center; gap: 12px; height: 30px; padding: 0 10px; background: #1b1b1b; border-radius: 0 0 4px 4px; box-shadow: 0 1px 2px rgba(0,0,0,.4); color: #fff; font-size: 11px; font-weight: bold; }
+			.navbar a { color: #eee; white-space: nowrap; }
+			.navbar a:hover { color: #fff; text-decoration: underline; }
+			.navbar .sep { width: 1px; height: 14px; background: #555; }
+			.navbar input { width: 84px; height: 20px; padding: 0 6px; border: 1px solid #444; border-radius: 3px; background: #333; color: #fff; font: 11px "Trebuchet MS", Verdana, sans-serif; outline: 0; }
+			.navbar input::placeholder { color: #999; }
+			.navbar input:focus { border-color: #888; background: #3b3b3b; }
+
+			/* ---------- section headers ---------- */
+			.sect { margin-top: 18px; }
+			.sect_head { position: relative; height: 50px; margin: 0 0 14px 0; }
+			.sect_head .badge { position: absolute; left: 0; top: 0; z-index: 2; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at 35% 28%, #5a5a5a, #1a1a1a 70%); border: 2px solid #ececec; box-shadow: 0 0 0 1px #777, 0 1px 3px rgba(0,0,0,.4); color: #fff; font: italic bold 10px/11px "Trebuchet MS", Verdana, sans-serif; }
+			.sect_head h2 { position: absolute; left: 56px; bottom: 9px; margin: 0; font-size: 16px; line-height: 20px; font-weight: normal; color: #222; }
+			.sect_head .line { position: absolute; left: 58px; right: 0; bottom: 3px; border-bottom: 2px solid #aaa; }
+
+			/* ---------- theme grid ---------- */
+			.grid { display: grid; grid-template-columns: repeat(auto-fill, 240px); justify-content: space-between; column-gap: 0; row-gap: 40px; padding-left: 0; }
+			@media (max-width: 760px) { .grid { justify-content: center; column-gap: 12px; } }
+			.theme { width: 232px; }
+			.theme-title { margin: 0 0 4px; font-size: 12px; line-height: 15px; font-weight: bold; color: #222; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+			.cover { position: relative; display: block; width: 232px; height: 117px; border: 3px solid #fff; outline: 1px solid #9a9a9a; outline-offset: 0; background: #8a8a8a; overflow: hidden; line-height: 0; }
+			.cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+			.cover .lab { position: absolute; left: 0; bottom: 0; padding: 2px 14px 3px 8px; background: rgba(64,168,205,.8); color: #eaf7fc; font: italic 13px/17px "Trebuchet MS", Verdana, sans-serif; }
+			.cover .burst { position: absolute; right: 3px; top: 3px; width: 40px; height: 40px; background: #f26a1f; clip-path: polygon(50.0% 0.0%, 59.1% 10.0%, 71.7% 5.0%, 75.6% 17.9%, 89.1% 18.8%, 86.9% 32.2%, 98.7% 38.9%, 91.0% 50.0%, 98.7% 61.1%, 86.9% 67.8%, 89.1% 81.2%, 75.6% 82.1%, 71.7% 95.0%, 59.1% 90.0%, 50.0% 100.0%, 40.9% 90.0%, 28.3% 95.0%, 24.4% 82.1%, 10.9% 81.2%, 13.1% 67.8%, 1.3% 61.1%, 9.0% 50.0%, 1.3% 38.9%, 13.1% 32.2%, 10.9% 18.8%, 24.4% 17.9%, 28.3% 5.0%, 40.9% 10.0%); color: #fff; font: italic bold 12px/40px "Trebuchet MS", Verdana, sans-serif; text-align: center; transform: rotate(12deg); }
+			.apps { display: flex; justify-content: flex-end; gap: 4px; margin-top: 5px; min-height: 24px; }
+			.note { margin-top: 3px; text-align: right; font: italic bold 10px/12px "Trebuchet MS", Verdana, sans-serif; color: #888; }
+
+			.gbtn { display: inline-block; height: 23px; padding: 0 9px; line-height: 21px; border-bottom: 2px solid transparent; border-radius: 2px; color: #fff; font: italic 11px/21px "Trebuchet MS", Verdana, sans-serif; text-shadow: 0 -1px 0 rgba(0,0,0,.3); box-shadow: 0 1px 2px rgba(0,0,0,.35); white-space: nowrap; cursor: pointer; }
+			.gbtn:hover { color: #fff; filter: brightness(1.08); }
+			.gbtn.blue { background: linear-gradient(#35a5ea, #1583d0); border-bottom-color: #0c5f9f; }
+			.gbtn.pink { background: linear-gradient(#e63b7c, #c81c5c); border-bottom-color: #96103f; }
+			.gbtn.green { background: linear-gradient(#85c231, #5f9a1a); border-bottom-color: #44720f; }
+			button.gbtn { border-top: 0; border-left: 0; border-right: 0; }
+
+			#no_results { padding: 30px 0; text-align: center; font-size: 14px; color: #666; }
+
+			/* ---------- copy a character ---------- */
+			.copy_row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-left: 2px; }
+			.copy_row p { margin: 0 8px 0 0; font-size: 12px; color: #444; }
+			.copy_row select { height: 26px; padding: 0 6px; border: 1px solid #999; border-radius: 3px; background: #fff; font: 12px "Trebuchet MS", Verdana, sans-serif; color: #222; }
+			.copy_row input { width: 150px; height: 26px; padding: 0 8px; border: 1px solid #999; border-radius: 3px; background: #fff; font: 12px "Trebuchet MS", Verdana, sans-serif; color: #222; }
+
+			/* ---------- business-theme preview modal ---------- */
+			.biz-preview-overlay { position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,.6); overflow: auto; padding: 30px 12px; }
+			.biz-preview-dialog { position: relative; width: min(560px, 96%); margin: 30px auto; background: #fff; color: #333; border-radius: 5px; box-shadow: 0 8px 30px rgba(0,0,0,.35); font-size: 14px; line-height: 1.5; }
+			.biz-preview-dialog .modal-header, .biz-preview-dialog .modal-body, .biz-preview-dialog .modal-footer { padding: 15px 20px; }
+			.biz-preview-dialog .modal-header { border-bottom: 1px solid #eee; }
+			.biz-preview-dialog .modal-header h3 { margin: 0; font-size: 20px; font-weight: normal; }
+			.biz-preview-dialog .close { float: right; border: 0; background: none; font-size: 26px; line-height: 1; color: #777; cursor: pointer; }
+			.biz-preview-dialog .modal-footer { border-top: 1px solid #eee; text-align: right; }
+			.biz-preview-dialog .modal-body { text-align: center; }
+			.biz-preview-dialog .modal-body img { max-width: 100%; height: auto; }
+			.biz-preview-dialog .modal-body a { color: #1674a5; }
+			.biz-preview-dialog .btn-cta { padding: 9px 18px; border: 0; border-radius: 3px; background: #f58220; color: #fff; font-size: 14px; cursor: pointer; }
+		</style>
+	</head>
+
+	<body class="en_US">
+		<div class="wrap">
+			<div class="top">
+				<a class="logo" href="/" title="GoAniVault"><img id="logo" alt="GoAniVault" src="/pages/img/logo.png"/></a>
+				<script>
+					/* use the logo chosen in Settings (saved in this browser) */
+					(function () {
+						try {
+							var v = localStorage.getItem("ft_logo");
+							if (v && (/^\/pages\/img\/[^"'<>?#\\]+\.(png|jpe?g|svg)$/i.test(v) || /^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v) || /^https:\/\/[^\s"'<>\\]+$/i.test(v))) document.getElementById("logo").src = v;
+						} catch (e) {}
+					})();
+				</script>
+				<div class="navbar">
+					<a href="/">Your Videos</a>
+					<span class="sep"></span>
+					<a href="/create">Create</a>
+					<span class="sep"></span>
+					<input type="text" id="theme_search" placeholder="Search themes" autocomplete="off" aria-label="Search themes"/>
+				</div>
+			</div>
+
+			<div class="sect">
+				<div class="sect_head">
+					<span class="badge">100%<br/>You</span>
+					<h2>Make a Video from Scratch</h2>
+					<span class="line"></span>
+				</div>
+
+				<div class="grid" id="themes">
+				<div class="theme" id="thm-business&amp;lid=13" data-tags="char_creator lipsync starters ext_lib qvm" data-business-preview="true">
+					<h3 class="theme-title">Business Friendly</h3>
+					<a class="cover" href="/go_full?tray=business" data-app="vm" title="Video Maker"><img src="/pages/img/themes/business.png" alt="Business Friendly" loading="lazy"/><span class="lab">Business Exclusive</span></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=business" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=business" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+					<div class="note">Some starters may be broken.</div>
+				</div>
+				<div class="theme" id="thm-sticklybiz" data-tags="starters ext_lib" data-business-preview="true">
+					<h3 class="theme-title">Stickly Business</h3>
+					<a class="cover" href="/go_full?tray=sticklybiz" data-app="vm" title="Video Maker"><img src="/pages/img/themes/sticklybiz.jpg" alt="Stickly Business" loading="lazy"/><span class="lab">Business Exclusive</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=sticklybiz" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+					<div class="note">Some starters may be broken.</div>
+				</div>
+				<div class="theme" id="thm-commoncraft" data-tags="starters ext_lib" data-business-preview="true">
+					<h3 class="theme-title">Common Craft</h3>
+					<a class="cover" href="/go_full?tray=commoncraft" data-app="vm" title="Video Maker"><img src="/pages/img/themes/commoncraft.jpg" alt="Common Craft" loading="lazy"/><span class="lab">Business Exclusive</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=commoncraft" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+					<div class="note">Some starters may be broken.</div>
+				</div>
+				<div class="theme" id="thm-custom" data-tags="lipsync qvm char_creator">
+					<h3 class="theme-title">Comedy World</h3>
+					<a class="cover" href="/go_full?tray=custom" data-app="vm" title="Video Maker"><img src="/pages/img/themes/custom.png" alt="Comedy World" loading="lazy"/><span class="burst" title="Now with Custom Assets">New</span></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=family" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=custom" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-action" data-tags="lipsync qvm char_creator">
+					<h3 class="theme-title">Lil&#039; Peepz</h3>
+					<a class="cover" href="/go_full?tray=action" data-app="vm" title="Video Maker"><img src="/pages/img/themes/action.jpg" alt="Lil' Peepz" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=cc2" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=action" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-politics2" data-tags="lipsync qvm">
+					<h3 class="theme-title">US Election 2012</h3>
+					<a class="cover" href="/go_full?tray=politics2" data-app="vm" title="Video Maker"><img src="/pages/img/themes/politics2.jpg" alt="US Election 2012" loading="lazy"/><span class="lab">Top Theme</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=politics2" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-whiteboard" data-tags="starters ext_lib" data-business-preview="true">
+					<h3 class="theme-title">Whiteboard Animation</h3>
+					<a class="cover" href="/go_full?tray=whiteboard" data-app="vm" title="Video Maker"><img src="/pages/img/themes/whiteboard.jpg" alt="Whiteboard Animation" loading="lazy"/><span class="lab">Business Exclusive</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=whiteboard" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+					<div class="note">Some starters may be broken.</div>
+				</div>
+				<div class="theme" id="thm-bizmodels" data-tags="starters ext_lib" data-business-preview="true">
+					<h3 class="theme-title">Business Models</h3>
+					<a class="cover" href="/go_full?tray=bizmodels" data-app="vm" title="Video Maker"><img src="/pages/img/themes/bizmodels.jpg" alt="Business Models" loading="lazy"/><span class="lab">Business Exclusive</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=bizmodels" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+					<div class="note">Some starters may be broken.</div>
+				</div>
+				<div class="theme" id="thm-infographics" data-tags="starters ext_lib" data-business-preview="true">
+					<h3 class="theme-title">Business as Visual</h3>
+					<a class="cover" href="/go_full?tray=infographics" data-app="vm" title="Video Maker"><img src="/pages/img/themes/businessAsVisual.jpg" alt="Business as Visual" loading="lazy"/><span class="lab">Business Exclusive</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=infographics" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+					<div class="note">Some starters may be broken.</div>
+				</div>
+				<div class="theme" id="thm-retro" data-tags="">
+					<h3 class="theme-title">Cartoon Classics</h3>
+					<a class="cover" href="/go_full?tray=retro" data-app="vm" title="Video Maker"><img src="/pages/img/themes/retro.jpg" alt="Cartoon Classics" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=retro" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-anime" data-tags="char_creator lipsync qvm">
+					<h3 class="theme-title">Anime</h3>
+					<a class="cover" href="/go_full?tray=anime" data-app="vm" title="Video Maker"><img src="/pages/img/themes/anime.jpg" alt="Anime" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=anime" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=anime" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-ninjaanime" data-tags="char_creator lipsync">
+					<h3 class="theme-title">Ninja Anime</h3>
+					<a class="cover" href="/go_full?tray=ninjaanime" data-app="vm" title="Video Maker"><img src="/pages/img/themes/ninjaanime.jpg" alt="Ninja Anime" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=ninjaanime" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=ninjaanime" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-spacecitizen" data-tags="char_creator lipsync">
+					<h3 class="theme-title">Space Citizens</h3>
+					<a class="cover" href="/go_full?tray=spacecitizen" data-app="vm" title="Video Maker"><img src="/pages/img/themes/spacecitizen.jpg" alt="Space Citizens" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=spacecitizen" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=spacecitizen" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-chibi" data-tags="lipsync qvm char_creator">
+					<h3 class="theme-title">Chibi Peepz</h3>
+					<a class="cover" href="/go_full?tray=chibi" data-app="vm" title="Video Maker"><img src="/pages/img/themes/chibi.jpg" alt="Chibi Peepz" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=chibi" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=chibi" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-ninja" data-tags="lipsync qvm char_creator">
+					<h3 class="theme-title">Chibi Ninjas</h3>
+					<a class="cover" href="/go_full?tray=ninja" data-app="vm" title="Video Maker"><img src="/pages/img/themes/ninja.jpg" alt="Chibi Ninjas" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn pink" href="/cc_browser?themeId=ninja" data-app="cc" title="Character Creator">Create a Character</a><a class="gbtn blue" href="/go_full?tray=ninja" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-space" data-tags="char_creator lipsync qvm">
+					<h3 class="theme-title">Space Peepz</h3>
+					<a class="cover" href="/go_full?tray=space" data-app="vm" title="Video Maker"><img src="/pages/img/themes/space.jpg" alt="Space Peepz" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=space" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-animal" data-tags="char_creator lipsync qvm">
+					<h3 class="theme-title">Lil&#039; Petz World</h3>
+					<a class="cover" href="/go_full?tray=animal" data-app="vm" title="Video Maker"><img src="/pages/img/themes/animal.jpg" alt="Lil' Petz World" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=animal" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-vietnam" data-tags="lipsync qvm char_creator">
+					<h3 class="theme-title">Jungle Warfare</h3>
+					<a class="cover" href="/go_full?tray=vietnam" data-app="vm" title="Video Maker"><img src="/pages/img/themes/vietnam.png" alt="Jungle Warfare" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=vietnam" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-stick" data-tags="">
+					<h3 class="theme-title">Stick Figure</h3>
+					<a class="cover" href="/go_full?tray=stick" data-app="vm" title="Video Maker"><img src="/pages/img/themes/stick.jpg" alt="Stick Figure" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=stick" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-fullenergy" data-tags="">
+					<h3 class="theme-title">Full Energy</h3>
+					<a class="cover" href="/go_full?tray=fullenergy" data-app="vm" title="Video Maker"><img src="/pages/img/themes/fullenergy.png" alt="Full Energy" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=fullenergy" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-politic" data-tags="">
+					<h3 class="theme-title">Politics &amp; Celebrity</h3>
+					<a class="cover" href="/go_full?tray=politic" data-app="vm" title="Video Maker"><img src="/pages/img/themes/politic.png" alt="Politics &amp; Celebrity" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=politic" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-christmas" data-tags="">
+					<h3 class="theme-title">Holiday &amp; Seasonal</h3>
+					<a class="cover" href="/go_full?tray=christmas" data-app="vm" title="Video Maker"><img src="/pages/img/themes/christmas.png" alt="Holiday &amp; Seasonal" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=christmas" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-monstermsh" data-tags="">
+					<h3 class="theme-title">Monsters Mayhem</h3>
+					<a class="cover" href="/go_full?tray=monstermsh" data-app="vm" title="Video Maker"><img src="/pages/img/themes/monstermsh.png" alt="Monsters Mayhem" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=monstermsh" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-akon" data-tags="">
+					<h3 class="theme-title">AKON&#8482;</h3>
+					<a class="cover" href="/go_full?tray=akon" data-app="vm" title="Video Maker"><img src="/pages/img/themes/akon.jpg" alt="AKON&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=akon" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-ben10" data-tags="">
+					<h3 class="theme-title">Ben 10&#8482;</h3>
+					<a class="cover" href="/go_full?tray=ben10" data-app="vm" title="Video Maker"><img src="/pages/img/themes/ben10.png" alt="Ben 10&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=ben10" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-bunny" data-tags="">
+					<h3 class="theme-title">It's Happy Bunny&#8482;</h3>
+					<a class="cover" href="/go_full?tray=bunny" data-app="vm" title="Video Maker"><img src="/pages/img/themes/bunny.png" alt="It's Happy Bunny&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=bunny" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-chowder" data-tags="">
+					<h3 class="theme-title">Chowder&#8482;</h3>
+					<a class="cover" href="/go_full?tray=chowder" data-app="vm" title="Video Maker"><img src="/pages/img/themes/chowder.png" alt="Chowder&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=chowder" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-domo" data-tags="">
+					<h3 class="theme-title">Domo&#8482;</h3>
+					<a class="cover" href="/go_full?tray=domo" data-app="vm" title="Video Maker"><img src="/pages/img/themes/domo.png" alt="Domo&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=domo" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-monkeytalk" data-tags="">
+					<h3 class="theme-title">SuperRica &amp; Rashy&#8482;</h3>
+					<a class="cover" href="/go_full?tray=monkeytalk" data-app="vm" title="Video Maker"><img src="/pages/img/themes/monkeytalk.png" alt="SuperRica &amp; Rashy&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=monkeytalk" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-sf" data-tags="">
+					<h3 class="theme-title">Street Fighter&#8482;</h3>
+					<a class="cover" href="/go_full?tray=sf" data-app="vm" title="Video Maker"><img src="/pages/img/themes/sf.png" alt="Street Fighter&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=sf" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-startrek" data-tags="">
+					<h3 class="theme-title">Star Trek&#8482; Quogs</h3>
+					<a class="cover" href="/go_full?tray=startrek" data-app="vm" title="Video Maker"><img src="/pages/img/themes/startrek.jpg" alt="Star Trek&#8482; Quogs" loading="lazy"/><span class="lab">Top Theme</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=startrek" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-toonadv" data-tags="lipsync qvm char_creator">
+					<h3 class="theme-title">The Powerpuff Girls&#8482;</h3>
+					<a class="cover" href="/go_full?tray=toonadv" data-app="vm" title="Video Maker"><img src="/pages/img/themes/toonadv.png" alt="The Powerpuff Girls&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=toonadv" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-underdog" data-tags="">
+					<h3 class="theme-title">Underdog&#8482;</h3>
+					<a class="cover" href="/go_full?tray=underdog" data-app="vm" title="Video Maker"><img src="/pages/img/themes/underdog.png" alt="Underdog&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=underdog" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-willie" data-tags="">
+					<h3 class="theme-title">Willie Nelson&#8482;</h3>
+					<a class="cover" href="/go_full?tray=willie" data-app="vm" title="Video Maker"><img src="/pages/img/themes/willie.jpg" alt="Willie Nelson&#8482;" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=willie" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-street" data-tags="">
+					<h3 class="theme-title">Street</h3>
+					<a class="cover" href="/go_full?tray=street" data-app="vm" title="Video Maker"><img src="/pages/img/themes/street.png" alt="Street" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=street" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-zimmertwins" data-tags="">
+					<h3 class="theme-title">Zimmer Twins&#8482;</h3>
+					<a class="cover" href="/go_full?tray=zimmertwins" data-app="vm" title="Video Maker"><img src="/pages/img/themes/Zimmer_Twins.jpg" alt="Zimmer Twins&#8482;" loading="lazy"/><span class="lab">Lost Media</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=zimmertwins" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-south" data-tags="">
+					<h3 class="theme-title">South Park&#8482;</h3>
+					<a class="cover" href="/go_full?tray=south" data-app="vm" title="Video Maker"><img src="/pages/img/themes/south.png" alt="South Park&#8482;" loading="lazy"/><span class="lab">Lost Media</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=south" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-pizza" data-tags="">
+					<h3 class="theme-title">Pizza Tower&#8482;</h3>
+					<a class="cover" href="/go_full?tray=pizza" data-app="vm" title="Video Maker"><img src="/pages/img/themes/pizza.jpg" alt="Pizza Tower&#8482;" loading="lazy"/><span class="lab">Lost Media</span></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=pizza" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+
+				<div class="theme" id="thm-vfsx" data-tags="">
+					<h3 class="theme-title">Visual Effects</h3>
+					<a class="cover" href="/go_full?tray=vfsx" data-app="vm" title="Video Maker"><img src="/pages/img/themes/vfsx.jpg" alt="Visual Effects" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=vfsx" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-scratch" data-tags="">
+					<h3 class="theme-title">Scratch</h3>
+					<a class="cover" href="/go_full?tray=scratch" data-app="vm" title="Video Maker"><img src="/pages/img/themes/scratch.png" alt="Scratch" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=scratch" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				<div class="theme" id="thm-community" data-tags="">
+					<h3 class="theme-title">Community Library</h3>
+					<a class="cover" href="/go_full?tray=community" data-app="vm" title="Video Maker"><img src="/pages/img/themes/community.png" alt="Community Library" loading="lazy"/></a>
+					<div class="apps">
+						<a class="gbtn blue" href="/go_full?tray=community" data-app="vm" title="Video Maker">Make a Video</a>
+					</div>
+				</div>
+				</div>
+				<div id="no_results" hidden>No themes match your search.</div>
+			</div>
+
+			<div class="sect" id="char-copy">
+				<div class="sect_head">
+					<span class="badge">Copy<br/>Char</span>
+					<h2>Copy a Character</h2>
+					<span class="line"></span>
+				</div>
+				<div class="copy_row">
+					<p>Have a character ID? Use it here!</p>
+					<input type="text" value="832304" name="char-id" aria-label="Character ID"/>
+					<select name="char-theme" id="char-theme" aria-label="Character theme">
+
+					</select>
+					<a class="gbtn blue" href="#" onclick="copyRedirect(); return false;">Copy</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Business-theme preview modal -->
+		<div id="biz-preview-overlay" class="biz-preview-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="biz-preview-title" style="display:none;">
+			<div class="biz-preview-dialog">
+				<div class="modal-header">
+					<button class="close" type="button" aria-label="Close" onclick="closeBizPreview(false)">&times;</button>
+					<h3 class="modal-title" id="biz-preview-title">Preview the <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span></h3>
+				</div>
+				<div class="modal-body text-center">
+					<div><br><img src="/static/ad44370a650793d9/go/img/videomaker/img_previewnsave.png" alt="Preview of the save-video screen"><br><br></div>
+					<p>The <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span> paywall is just for display. <em>You can still create your own animated videos, templates, and characters.</em></p>
+					<p>After your video is saved, <a href="/">head to the video list</a><br> if you want to record your animated video.</p>
+				</div>
+				<div class="modal-footer"><button class="btn btn-orange btn-cta" type="button" onclick="closeBizPreview(true)">Dismiss</button></div>
+			</div>
+		</div>
+
+		<!-- Character Creator upsell modal -->
+		<style>
+			#cc-upsell-overlay{display:none;position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.62);padding:24px 12px;overflow:auto;font-family:Arial,sans-serif}
+			#cc-upsell-overlay.open{display:flex;align-items:center;justify-content:center}
+			#cc-upsell-modal{position:relative;width:min(760px,100%);background:#fff;color:#333;border-radius:5px;box-shadow:0 12px 42px rgba(0,0,0,.4);overflow:hidden;font-size:14px}
+			#cc-upsell-modal .ccu-header{padding:18px 22px;border-bottom:1px solid #ddd;display:flex;align-items:center;justify-content:space-between}
+			#cc-upsell-modal h3{margin:0;font-size:22px;font-weight:400}
+			#cc-upsell-modal .ccu-close{border:0;background:none;font-size:30px;line-height:1;color:#777;cursor:pointer}
+			#cc-upsell-modal .ccu-body{padding:24px 22px}
+			#cc-upsell-modal .ccu-feature{display:flex;gap:20px;align-items:flex-start;margin-bottom:22px}
+			#cc-upsell-modal .ccu-icon{width:90px;height:90px;object-fit:contain;flex:none}
+			#cc-upsell-modal .ccu-copy h2{margin:0 0 7px;font-size:25px;color:#333}
+			#cc-upsell-modal .ccu-unlock{color:#e87922;font-weight:bold;margin-bottom:8px}
+			#cc-upsell-modal .ccu-copy p{margin:0;line-height:1.5}
+			#cc-upsell-modal .ccu-comparison{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid #ddd;border-radius:4px;overflow:hidden}
+			#cc-upsell-modal .ccu-plan{text-align:center;padding:12px 7px;border-right:1px solid #ddd;font-size:13px;line-height:1.35}
+			#cc-upsell-modal .ccu-plan:last-child{border-right:0}
+			#cc-upsell-modal .ccu-plan.dim{background:#f2f2f2;color:#888}
+			#cc-upsell-modal .ccu-plan strong{display:block;font-size:14px;margin-bottom:7px;color:#444}
+			#cc-upsell-modal .ccu-plan.dim strong{color:#888}
+			#cc-upsell-modal .ccu-full{display:block;text-align:right;margin:0 0 8px;color:#1674a5;text-decoration:none}
+			#cc-upsell-modal .ccu-footer{padding:15px 22px;border-top:1px solid #ddd;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+			#cc-upsell-modal .ccu-btn{display:inline-block;padding:10px 16px;border-radius:3px;text-decoration:none;border:0;cursor:pointer;font-size:14px}
+			#cc-upsell-modal .ccu-preview{background:#e9e9e9;color:#333}
+			@media(max-width:560px){#cc-upsell-modal .ccu-feature{gap:12px}#cc-upsell-modal .ccu-icon{width:58px;height:58px}#cc-upsell-modal .ccu-copy h2{font-size:20px}#cc-upsell-modal .ccu-plan{font-size:11px;padding:9px 3px}#cc-upsell-modal .ccu-plan strong{font-size:11px}}
+		</style>
+
+		<div id="cc-upsell-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ccu-title">
+			<div id="cc-upsell-modal">
+				<div class="ccu-header">
+					<h3 id="ccu-title">Upgrade to unlock more features</h3>
+					<button class="ccu-close" type="button" aria-label="Close">&times;</button>
+				</div>
+				<div class="ccu-body">
+					<div class="ccu-feature">
+						<img class="ccu-icon" src="/static/ad44370a650793d9/go/img/videomaker/slide1_cc_icon.png" alt="Character Creator">
+						<div class="ccu-copy">
+							<h2>Huge Cast of Characters</h2>
+							<div class="ccu-unlock">This paywall is just for display</div>
+							<p>Use any of our library characters, or customize at will with our character creators. Click <strong>Dismiss</strong> below to go to the Character Creator.</p>
+						</div>
+					</div>
+					<a class="ccu-full" href="/business/videoplans">Full comparison &gt;</a>
+					<div class="ccu-comparison">
+						<div class="ccu-plan dim"><strong>Free<br>Plan</strong>N/A</div>
+						<div class="ccu-plan dim"><strong>GoPlus<br>Plan</strong>Limited</div>
+						<div class="ccu-plan"><strong>GoPublish<br>Plan</strong>Unlimited</div>
+						<div class="ccu-plan"><strong>GoPro<br>Plan</strong>Unlimited</div>
+						<div class="ccu-plan"><strong>GoPremium<br>Plan</strong>Unlimited</div>
+					</div>
+				</div>
+				<div class="ccu-footer">
+					<button class="ccu-btn ccu-preview" type="button">Dismiss</button>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			/* ---------- helpers kept from the original page ---------- */
+			var charId = document.querySelector("input[name='char-id']");
+
+			// filter the list: ?filter=cc shows only themes that have a Character Creator
+			var params = new URLSearchParams(window.location.search);
+			// default to all themes
+			var filter = params.get("filter") || "vl";
+
+			function redirect(tId, ccId) {
+				if (filter == "cc") {
+					window.location.href = "./cc_browser?themeId=" + encodeURIComponent(ccId);
+					return;
+				}
+				window.location.href = "./go_full?tray=" + encodeURIComponent(tId);
+			}
+			function copyRedirect() {
+				var id = (charId.value || "").trim();
+				if (!id) { charId.focus(); return; }
+				var theme = document.getElementById("char-theme").value;
+				window.location.href = "/cc?themeId=" + encodeURIComponent(theme) + "&original_asset_id=" + encodeURIComponent(id);
+			}
+
+			/* ---------- theme filtering (?filter=cc and the search box) ---------- */
+			(function () {
+				var themes = Array.prototype.slice.call(document.querySelectorAll(".theme"));
+				var search = document.getElementById("theme_search");
+				var none = document.getElementById("no_results");
+
+				function apply() {
+					var q = (search.value || "").trim().toLowerCase();
+					var visible = 0;
+					themes.forEach(function (t) {
+						var hasCc = !!t.querySelector('a[href*="cc_browser"]');
+						var title = (t.querySelector(".theme-title").textContent || "").toLowerCase();
+						var show = (filter !== "cc" || hasCc) && (!q || title.indexOf(q) !== -1);
+						t.hidden = !show;
+						if (show) visible++;
+					});
+					none.hidden = visible > 0;
+				}
+				search.addEventListener("input", apply);
+				apply();
+			})();
+		</script>
+
+		<script>
+			/* ---------- Business-theme preview modal ---------- */
+			(function () {
+				var pendingBusinessUrl = null;
+				var businessThemeIds = ['thm-business&lid=13', 'thm-sticklybiz', 'thm-commoncraft', 'thm-whiteboard', 'thm-bizmodels', 'thm-infographics'];
+
+				window.closeBizPreview = function (continueToApp) {
+					var modal = document.getElementById('biz-preview-overlay');
+					modal.style.display = 'none';
+					modal.setAttribute('aria-hidden', 'true');
+					var nextUrl = pendingBusinessUrl;
+					pendingBusinessUrl = null;
+					if (continueToApp && nextUrl) window.location.href = nextUrl;
+				};
+
+				document.addEventListener('click', function (event) {
+					var control = event.target.closest('.theme[data-business-preview="true"] a[data-app]');
+					if (!control) return;
+					var theme = control.closest('.theme');
+					if (!theme || businessThemeIds.indexOf(theme.id) === -1) return;
+
+					var url = control.href;
+					if (!url) return;
+
+					event.preventDefault();
+					event.stopPropagation();
+					event.stopImmediatePropagation();
+
+					var heading = theme.querySelector('.theme-title');
+					var appType = control.getAttribute('data-app') === 'cc' ? 'Character Creator' : 'Video Maker';
+
+					document.querySelectorAll('#biz-preview-overlay .theme-name').forEach(function (el) { el.textContent = heading ? heading.textContent.trim() : 'Business Themes'; });
+					document.querySelectorAll('#biz-preview-overlay .app-type').forEach(function (el) { el.textContent = appType; });
+					pendingBusinessUrl = url;
+					var modal = document.getElementById('biz-preview-overlay');
+					modal.style.display = 'block';
+					modal.setAttribute('aria-hidden', 'false');
+				}, true);
+
+				document.addEventListener('keydown', function (e) {
+					var modal = document.getElementById('biz-preview-overlay');
+					if (e.key === 'Escape' && modal.style.display === 'block') window.closeBizPreview(false);
+				});
+			})();
+		</script>
+
+		<script>
+			/* ---------- Character Creator upsell popup ---------- */
+			(function () {
+				var overlay = document.getElementById('cc-upsell-overlay');
+				if (!overlay) return;
+				var previewButton = overlay.querySelector('.ccu-preview');
+				var closeButton = overlay.querySelector('.ccu-close');
+				var pendingCharacterCreatorUrl = null;
+
+				// ONLY these six themes trigger the Character Creator upsell popup.
+				// All other themes open directly without showing this upsell.
+				var upsellThemeIds = new Set([
+					'cc2',          // Lil' Peepz
+					'family',       // Comedy World
+					'spacecitizen', // Space Citizens
+					'ninja',        // Chibi Ninjas
+					'chibi',        // Chibi Peepz
+					'vietnam'       // Jungle Warfare
+				]);
+
+				function closeModal() {
+					overlay.classList.remove('open');
+					overlay.setAttribute('aria-hidden', 'true');
+					pendingCharacterCreatorUrl = null;
+				}
+				function openModal(url) {
+					pendingCharacterCreatorUrl = url;
+					overlay.classList.add('open');
+					overlay.setAttribute('aria-hidden', 'false');
+					closeButton.focus();
+				}
+
+				// Only intercept Character Creator links matching upsellThemeIds.
+				document.addEventListener('click', function (event) {
+					var link = event.target.closest('.theme .apps a[href*="cc_browser"]');
+					if (!link) return;
+					var themeCard = link.closest('.theme');
+					if (!themeCard) return;
+
+					// Business-exclusive cards keep their business preview behavior.
+					if (themeCard.getAttribute('data-business-preview') === 'true') return;
+
+					var url;
+					try { url = new URL(link.href, window.location.href); }
+					catch (e) { return; }
+					var themeId = url.searchParams.get('themeId');
+					if (!themeId) return;
+
+					themeId = themeId.toLowerCase();
+					if (!upsellThemeIds.has(themeId)) return;
+
+					event.preventDefault();
+					event.stopPropagation();
+					openModal(url.pathname + url.search + url.hash);
+				}, true);
+
+				previewButton.addEventListener('click', function () {
+					if (pendingCharacterCreatorUrl) window.location.href = pendingCharacterCreatorUrl;
+				});
+				closeButton.addEventListener('click', closeModal);
+				overlay.addEventListener('click', function (event) {
+					if (event.target === overlay) closeModal();
+				});
+				document.addEventListener('keydown', function (event) {
+					if (event.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+				});
+			})();
+		</script>
+	</body>
+</html>
