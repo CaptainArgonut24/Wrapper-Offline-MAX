@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<theme id="birds" name="Angry Birds">
+	<char id="blue" name="Blue" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="standing_at_you.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="bomb" name="Bomb" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="bubbles" name="Bubbles" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="chuck" name="Chuck" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="standing_at_you.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="hal" name="Hal" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="kingpig" name="King Pig" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="pig" name="Pig" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="pig2" name="Pig 2 (I forget his name lol)" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="soild_pig" name="Soldier Pig" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="terence" name="Terence" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="white" name="Matilda" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="soul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<char id="red" name="Red" thumb="idle.swf" facing="left" default="idle.swf" motion="walk.swf" enable="Y" is_premium="N" aid="9001" money="0" sharing="0">
+		<action id="idle.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="talk.swf" name="Talk" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="looking_at_yoursoul.swf" name="Idle" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="walk.swf" name="Walk" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		<action id="dumb.swf" name="Dumbass" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="egg.swf" name="Egg lol" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="no_eyebrows.swf" name="No EyeBrows?" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="no_tail.swf" name="No Tail?" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		<action id="ok_this_is_cursed.swf" name="Ok this is cursed af" loop="Y" totalframe="1" enable="Y" aid="90036"/>
+		<action id="the_rock_eyebrow.swf" name="The Rock Eyebrow Meme!!!11!!!" loop="Y" totalframe="24" enable="Y" aid="90036"/>
+		</char>
+	<background id="template_background.swf" name="Template Background" enable="Y" is_premium="N" aid="9999" money="0" sharing="0" />
+	<prop id="template_prop.swf" name="Template Prop" holdable="0" wearable="0" placeable="1" facing="left" thumb="" aid="9004" enable="Y" is_premium="N" money="0" sharing="0" />
+    <sound id="template_sound.mp3" name="Vine Boom" subtype="soundeffect" duration="2990" downloadtype="progressive" aid="24304" enable="Y" is_premium="N" money="0" sharing="0" />
+	</theme>
