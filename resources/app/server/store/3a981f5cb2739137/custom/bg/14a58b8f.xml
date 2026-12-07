@@ -1,0 +1,162 @@
+<film copyable="0" duration="2.5" published="0" pshare="0" isWide="1">
+  <meta>
+    <title><![CDATA[Living Room (BF 1)]]></title>
+    <tag><![CDATA[]]></tag>
+    <hiddenTag><![CDATA[]]></hiddenTag>
+    <desc><![CDATA[]]></desc>
+    <mver><![CDATA[4]]></mver>
+    <studio>d7446f28669693f5b7a35d41831e43c3662c48bf</studio>
+    <thumbnail index="0"/>
+    <palette>
+      <color value="333333"/>
+      <color value="999999"/>
+      <color value="fbfbfb"/>
+      <color value="669999"/>
+      <color value="55bbaa"/>
+      <color value="7fbb11"/>
+      <color value="15709b"/>
+      <color value="9a5d1"/>
+      <color value="6ab8d6"/>
+      <color value="da2021"/>
+      <color value="fecd31"/>
+      <color value="28c6c1"/>
+      <color value="37444f"/>
+      <color value="0"/>
+      <color value="dacba7"/>
+      <color value="a8ad62"/>
+      <color value="ab9072"/>
+      <color value="2851"/>
+      <color value="deded3"/>
+      <color value="6699"/>
+      <color value="537c"/>
+      <color value="b04f4f"/>
+      <color value="d1d1d1"/>
+    </palette>
+  </meta>
+  <scene id="SCENE2" adelay="60" lock="N" index="0" color="16777215" guid="8E453FF4-AC05-198F-3BAC-777A36E9EBE5">
+    <durationSetting countMinimum="1" countTransition="1" countAction="1" countBubble="1" countSpeech="1"/>
+    <bg id="cbg_bedroom_BG65" index="0">
+      <file>custom.wall10.swf</file>
+      <color r="ccColorA">11054434</color>
+      <color r="ccColorB">11243634</color>
+      <color r="ccColorC">16514043</color>
+    </bg>
+    <prop id="PROP7" index="1">
+      <file>custom.square01.swf</file>
+      <x>399.2888338</x>
+      <y>214.95</y>
+      <xscale>19.4466495</xscale>
+      <yscale>2.1578149</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">16514043</color>
+    </prop>
+    <prop id="PROP15" index="2">
+      <file>custom.square01.swf</file>
+      <x>118.2274701</x>
+      <y>214.95</y>
+      <xscale>1.9011967</xscale>
+      <yscale>1.9011967</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">13750737</color>
+    </prop>
+    <prop id="PROP17" index="3">
+      <file>custom.square01.swf</file>
+      <x>317.5774701</x>
+      <y>214.95</y>
+      <xscale>1.9011967</xscale>
+      <yscale>1.9011967</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">13750737</color>
+    </prop>
+    <prop id="PROP18" index="4">
+      <file>custom.square01.swf</file>
+      <x>516.9274701</x>
+      <y>214.95</y>
+      <xscale>1.9011967</xscale>
+      <yscale>1.9011967</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">13750737</color>
+    </prop>
+    <prop id="PROP19" index="5">
+      <file>custom.square01.swf</file>
+      <x>716.2774701</x>
+      <y>214.95</y>
+      <xscale>1.9011967</xscale>
+      <yscale>1.9011967</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">13750737</color>
+    </prop>
+    <prop id="PROP6" index="6">
+      <file>custom.msp_bookshelf.msp_bookshelf_bookshelf_full.swf</file>
+      <x>542.875</x>
+      <y>173.3784913</y>
+      <xscale>1.0698267</xscale>
+      <yscale>1.0698267</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">14606035</color>
+    </prop>
+    <prop id="PROP11" index="7">
+      <file>custom.kitchen02_table01.swf</file>
+      <x>317.6757841</x>
+      <y>252.6242159</y>
+      <xscale>0.4843185</xscale>
+      <yscale>0.4843185</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+    </prop>
+    <prop id="PROP14" index="8">
+      <file>custom.msp_cafesofa.msp_cafesofa_ncc_cafesofa_side.swf</file>
+      <x>428.65</x>
+      <y>276.05</y>
+      <xscale>0.8649123</xscale>
+      <yscale>0.8649123</yscale>
+      <face>-1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">11554639</color>
+    </prop>
+    <prop id="PROP9" index="9">
+      <file>custom.ncc_carpet01_front.swf</file>
+      <x>252.1798626</x>
+      <y>320.375</y>
+      <xscale>1</xscale>
+      <yscale>1</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">26265</color>
+      <color r="ccColorB">21372</color>
+    </prop>
+    <prop id="PROP12" index="10">
+      <file>custom.msp_cafesofa.msp_cafesofa_ncc_cafesofa_side.swf</file>
+      <x>136.8</x>
+      <y>277.675</y>
+      <xscale>0.8649123</xscale>
+      <yscale>0.8649123</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+      <color r="ccColorA">11554639</color>
+    </prop>
+    <prop id="PROP20" index="11">
+      <file>custom.msp_flat_tv.msp_flat_tv_flat_tv_front.swf</file>
+      <x>317.6</x>
+      <y>132.95</y>
+      <xscale>1</xscale>
+      <yscale>1</yscale>
+      <face>1</face>
+      <rotation>0</rotation>
+    </prop>
+    <effectAsset id="EFFECT0" themecode="common" index="12">
+      <effect x="0" y="0" w="550" h="310" rotate="0" id="cut" type="ZOOM" isCut="true" isPan="false"/>
+      <x>47</x>
+      <y>24</y>
+      <width>550</width>
+      <height>354</height>
+      <speech>0</speech>
+    </effectAsset>
+  </scene>
+</film>
