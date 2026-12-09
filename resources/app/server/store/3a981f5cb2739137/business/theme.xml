@@ -12704,7 +12704,7 @@
 	<char id="245219144" enc_asset_id="0EmvqKQhkE_tqxVOBTmUCag" name="Worker" cc_theme_id="business" thumbnail_url="stock_thumbs/245219144.png" itemRef="/go-prod/asset/245219144" copyable="Y">
 		<tags>business,_cat:Jobs and workplace,_category_girl,_tag:woman construction worker industrial manual,_sticky_filter_girl</tags>
 	</char>
-	<category key="text" type="template" theme="business" thumbnail="http://localhost:4343/static/ad44370a650793d9/go/img/category/cat_logos.png">
+	<category key="text" type="template" theme="business" thumbnail="http://localhost:4343/static/ad44370a650793d9/go/img/category/cat_text.png">
 		<display_name><![CDATA[Text]]></display_name>
 		<description><![CDATA[Title, Bullet point]]></description>
 	</category>
@@ -12803,6 +12803,10 @@
 	<category key="travel" type="template" theme="business" thumbnail="http://localhost:4343/static/ad44370a650793d9/go/img/category/cat_travel.png">
 		<display_name><![CDATA[Travel]]></display_name>
 		<description><![CDATA[Foreign place, Hotel]]></description>
+	</category>
+	<category key="starters" type="template" theme="business" thumbnail="http://localhost:4343/static/ad44370a650793d9/go/img/category/cat_WTF.png">
+		<display_name><![CDATA[Starters]]></display_name>
+		<description><![CDATA[Uncategorized Starters]]></description>
 	</category>
 	<category key="pirate" type="template" theme="business" thumbnail="http://localhost:4343/static/ad44370a650793d9/go/img/category/cat_pirate.png">
 		<display_name><![CDATA[Pirate]]></display_name>
