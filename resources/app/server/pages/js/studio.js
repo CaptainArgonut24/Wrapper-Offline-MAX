@@ -13,6 +13,58 @@ interactiveTutorial = {
 		return tutorialReload ? false : true;
 	}
 };
+/*
+search suggestions
+called by the editor through ExternalInterface; must always return an array
+*/
+window.SearchSuggestion = (function() {
+	let related = null; // term -> [related terms]
+	let words = [];
+	function add(from, to) {
+		if (!related[from]) related[from] = [];
+		if (related[from].indexOf(to) == -1) related[from].push(to);
+	}
+	function load() {
+		if (related) return;
+		related = {};
+		try {
+			const xhr = new XMLHttpRequest();
+			xhr.open("GET", STORE_URL + "/common/terms.json", false);
+			xhr.send();
+			if (xhr.status == 200) {
+				const terms = JSON.parse(xhr.responseText);
+				Object.keys(terms).forEach(function(key) {
+					const variants = Array.isArray(terms[key]) ? terms[key] : [];
+					add(key, key);
+					variants.forEach(function(v) {
+						add(key, v);
+						add(v, v);
+						add(v, key);
+					});
+				});
+				words = Object.keys(related).sort();
+			}
+		}
+		catch (e) { console.warn("Could not load search terms:", e) }
+	}
+	return {
+		suggest: function(input) {
+			load();
+			input = String(input || "").toLowerCase();
+			if (!input) return [];
+			const out = [];
+			for (let i = 0; i < words.length && out.length < 10; i++)
+				if (words[i].indexOf(input) == 0 && words[i] != input) out.push(words[i]);
+			return out;
+		},
+		getControlTerms: function(input) {
+			load();
+			input = String(input || "").toLowerCase();
+			return related[input] ? related[input].slice() : [input];
+		}
+	};
+})();
+
 function studioLoaded(arg) { console.log(arg) }
 function quitStudio() { window.location.href = "/" }
 
