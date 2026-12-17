@@ -1,5 +1,10 @@
 # Wrapper-Offline-MAX
 
+## Getting started
+
+The app opens on the home page. Select **Start** to open your video list,
+where you can manage videos or create a new one.
+
 ## Text-to-speech
 
 The voice list includes the PRO catalog alongside the existing MAX voices. When

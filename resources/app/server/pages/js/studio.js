@@ -66,7 +66,7 @@ window.SearchSuggestion = (function() {
 })();
 
 function studioLoaded(arg) { console.log(arg) }
-function quitStudio() { window.location.href = "/" }
+function quitStudio() { window.location.href = "/videos" }
 
 /*
 show and hide widgets

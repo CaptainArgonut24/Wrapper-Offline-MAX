@@ -110,7 +110,7 @@ const createWindow = () => {
 			]
 		}
 	]));
-	// load the video list
+	// load the home page
 	mainWindow.loadURL("http://localhost:" + env.SERVER_PORT);
 	mainWindow.on("closed", () => mainWindow = null);
 };

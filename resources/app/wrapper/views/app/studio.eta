@@ -273,7 +273,7 @@
 				};
 			}
 			if (typeof window.exitStudio !== "function") {
-				window.exitStudio = function () { window.location.href = "/"; };
+				window.exitStudio = function () { window.location.href = "/videos"; };
 			}
 
 			/* Save debugger: open the editor with ?debug=1 to see what the server has. */

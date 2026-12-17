@@ -132,9 +132,9 @@
 	<body class="<%= isExport ? "export" : "" %>">
 		<header class="top">
 			<div class="wrap">
-				<a class="logo" href="/" title="Your videos"><img src="/pages/img/logo.png" alt="Logo"/></a>
+				<a class="logo" href="/videos" title="Your videos"><img src="/pages/img/logo.png" alt="Logo"/></a>
 				<nav>
-					<a class="link" href="/">Your Videos</a>
+					<a class="link" href="/videos">Your Videos</a>
 					<a class="make" href="/create">Make a Video</a>
 				</nav>
 			</div>
@@ -146,7 +146,7 @@
 				<div class="bar"></div>
 				<div class="info">
 					<h1 id="movie_title">Untitled</h1>
-					<div class="by">By <a href="/" id="author_name"><%= (it.env && it.env.username) || "test" %></a></div>
+					<div class="by">By <a href="/videos" id="author_name"><%= (it.env && it.env.username) || "test" %></a></div>
 				</div>
 				<div class="views" title="Views">
 					<svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="#666" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 9C4.5 4.2 8.5 2 13 2s8.5 2.2 11.5 7c-3 4.8-7 7-11.5 7S4.5 13.8 1.5 9z"/><circle cx="13" cy="9" r="3.6" fill="#666"/></svg>

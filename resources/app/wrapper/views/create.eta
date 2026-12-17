@@ -52,7 +52,7 @@
                     <div class="pull-right">
                         <ul id="top-nav" class="top-nav">
                             <li>
-                                <a href="http://localhost:4343/">
+                                <a href="/videos">
                                     Your Videos
                                 </a>
                             </li>
@@ -1374,7 +1374,7 @@
                     <div class="modal-body text-center">
                         <div><br><img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/img_previewnsave.png" alt="Preview of the save-video screen"><br><br></div>
                         <p>The <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span> paywall is just for display. <em>You can still create your own animated videos, templates, and characters.</em></p>
-                        <p>After your video is saved, <a href="http://localhost:4343">head to the video list</a><br> if you want to record your animated video.</p>
+                        <p>After your video is saved, <a href="/videos">head to the video list</a><br> if you want to record your animated video.</p>
                     </div>
                     <div class="modal-footer"><button class="btn btn-orange btn-cta" type="button" onclick="closeBizPreview(true)">Dismiss</button></div>
                 </div>

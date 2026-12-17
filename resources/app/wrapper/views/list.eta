@@ -141,8 +141,6 @@
 			.legacy-buttons a { min-width:138px; padding:13px 18px; box-sizing:border-box; border-radius:2px; text-align:center; text-decoration:none; font-size:12px; letter-spacing:1px; }
 			.legacy-start { color:#fff; background:#df5b20; border:1px solid #df5b20; }
 			.legacy-start:hover { background:#c84b16; }
-			.legacy-whatsnew { color:#40566a; background:#fff; border:1px solid #ddd; }
-			.legacy-whatsnew:hover { background:#f1f7fa; }
 			.legacy-device { flex:0 1 360px; margin:8px 10px 0 0; padding:8px 8px 0; background:#242424; border:2px solid #111; border-radius:13px 13px 4px 4px; box-shadow:0 7px 16px rgba(0,0,0,.3); }
 			.legacy-screen { position:relative; height:164px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(135deg,#d6eef5,#829eac); }
 			.legacy-screen img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -199,7 +197,6 @@
 				</div>
 				<div class="legacy-buttons">
 					<a href="/go_full" class="legacy-start">MAKE A VIDEO WITHOUT THE THEMES</a>
-					<a href="/pages/html/2011studio.html" class="legacy-whatsnew">2011 STUDIO</a>
 				</div>
 			</div>
 			<div class="legacy-device" aria-label="Fan Evolution theme previews">

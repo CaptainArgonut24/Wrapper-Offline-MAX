@@ -15,8 +15,8 @@ group.route("*", /\/videomaker\/full\/(\w+)\/tutorial$/, (req, res) => {
 	res.redirect(`/go_full?tray=${theme}&tutorial=0`);
 });
 // video list
-group.route("GET", "/dashboard/videos", (res) => {
-	res.redirect("/");
+group.route("GET", "/dashboard/videos", (req, res) => {
+	res.redirect("/videos");
 });
 
 /*
@@ -51,8 +51,11 @@ group.route("GET", "/api/movie/get_info", (req, res) => {
 /*
 list
 */
-// list page
+// home and list pages
 group.route("*", "/", (req, res) => {
+	res.render("home", {});
+});
+group.route("*", "/videos", (req, res) => {
 	res.render("list", {});
 });
 // movies

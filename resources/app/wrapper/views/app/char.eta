@@ -52,12 +52,12 @@
 
 	<script>
 		// Called by the character editor once a character has been saved.
-		// Embedded (iframe) mode notifies the host page; standalone mode returns home.
+		// Embedded (iframe) mode notifies the host page; standalone mode returns to the list.
 		function characterSaved(id) {
 			<% if (it.isExternal) { %>
 			parent.characterSaved(id);
 			<% } else { %>
-			window.location.assign("/");
+			window.location.assign("/videos");
 			<% } %>
 		}
 	</script>
