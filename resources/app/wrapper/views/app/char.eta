@@ -66,7 +66,7 @@
 		<%~ it.object(it.attrs, it.params) %>
 	<% } else { %>
 		<div class="cc_top">
-			<a class="cc_logo" href="/" title="Home"><img src="/pages/img/logo.png" alt="Goanimate Local"/></a>
+			<a class="cc_logo" href="/" title="Home"><img data-brand-logo src="/pages/img/logo.png" alt="Goanimate Local"/></a>
 			<a class="cc_make" href="/go_full">Make a video</a>
 		</div>
 
@@ -77,4 +77,5 @@
 		<%~ includeFile("../includes/footer", { env: it.env }) %>
 	<% } %>
 </body>
+<script src="/pages/js/branding.js"></script>
 </html>

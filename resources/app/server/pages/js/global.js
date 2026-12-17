@@ -2,15 +2,14 @@
 set dark mode
 */
 if (localStorage.getItem("DARK_MODE") == "true") {
-	toggleDarkMode();
+	toggleDarkMode(true);
 }
 
+
 function toggleDarkMode() {
-	if ($("html").hasClass("dark")) {
-		$("html").removeClass("dark");
-	} else {
-		$("html").addClass("dark");
-	}
+	const root = document.documentElement;
+	const enabled = arguments.length ? Boolean(arguments[0]) : !root.classList.contains("dark");
+	root.classList.toggle("dark", enabled);
 }
 
 

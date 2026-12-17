@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1"/>
+	<title>My Library - Goanimate Local</title>
+	<link rel="icon" href="/favicon.ico"/>
+	<link rel="stylesheet" href="/pages/css/global.css"/>
+	<script src="/pages/js/jquery.js"></script>
+	<script src="/pages/js/global.js"></script>
+	<style>
+		body { overflow: auto; }
+		.library-page { max-width: 1180px; min-height: 650px; margin: 0 auto; padding: 28px 32px 60px; }
+		.library-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
+		.library-head h1 { margin: 0; color: #245b77; font-size: 34px; font-weight: 500; }
+		.library-upload { padding: 18px; background: #fff; border: 1px solid #d7dce3; border-radius: 8px; }
+		.library-upload-fields { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+		.library-upload label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: #596677; }
+		.library-upload select, .library-upload input[type=file], .library-controls input, .library-controls select {
+			padding: 8px 10px; background: #fff; border: 1px solid #b9c1cc; border-radius: 5px;
+		}
+		.library-button { padding: 9px 18px; border: 0; border-radius: 5px; color: #fff; background: #e97d3b; cursor: pointer; }
+		.library-button:hover { background: #d96826; }
+		.library-button:disabled { cursor: default; opacity: .6; }
+		#library-status { min-height: 20px; margin: 10px 0 0; font-size: 13px; color: #555; }
+		#library-status.error { color: #b93225; }
+		.library-controls { display: flex; align-items: center; gap: 10px; margin: 22px 0 14px; }
+		.library-controls input { flex: 1; min-width: 160px; }
+		.library-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+		.library-card { display: grid; grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 12px; background: #fff; border: 1px solid #d7dce3; border-radius: 8px; }
+		.library-preview-thumb { width: 82px; height: 70px; object-fit: contain; background: #f4f6f8; border-radius: 5px; }
+		.library-card h2 { margin: 0 0 5px; overflow: hidden; color: #245b77; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+		.library-card p { margin: 0; color: #777; font-size: 12px; }
+		.library-actions { display: flex; gap: 8px; margin-top: 9px; }
+		.library-actions a, .library-actions button { padding: 3px 7px; color: #245b77; background: transparent; border: 0; cursor: pointer; font: inherit; font-size: 12px; text-decoration: none; }
+		.library-actions .danger { color: #b93225; }
+		.library-empty { grid-column: 1 / -1; padding: 55px 20px; color: #777; text-align: center; border: 1px dashed #c9ced6; border-radius: 8px; }
+		html.dark .library-page { color: #eee; }
+		html.dark .library-head h1, html.dark .library-card h2 { color: #8fcbe5; }
+		html.dark .library-upload, html.dark .library-card { background: #2b2b2b; border-color: #494949; }
+		html.dark .library-upload label, html.dark .library-card p { color: #bbb; }
+		html.dark .library-empty { color: #aaa; border-color: #555; }
+		@media (max-width: 650px) {
+			.library-page { padding: 20px 14px 45px; }
+			.library-controls { align-items: stretch; flex-direction: column; }
+		}
+	</style>
+</head>
+<body>
+	<%~ includeFile("./includes/header", { env: it.env, active: "library" }) %>
+	<main class="library-page">
+		<div class="library-head"><h1>My Library</h1></div>
+		<section class="library-upload">
+			<div class="library-upload-fields">
+				<label>Import as
+					<select id="library-import-type">
+						<option value="sound:bgmusic">Music</option>
+						<option value="sound:soundeffect">Sound effect</option>
+						<option value="sound:voiceover">Voiceover</option>
+						<option value="bg:0">Background</option>
+						<option value="prop:0">Prop</option>
+						<option value="prop:video">Video prop</option>
+						<option value="watermark:0">Watermark</option>
+					</select>
+				</label>
+				<label>Files <input id="library-files" type="file" multiple accept=".mp3,.wav,.ogg,.wma,.flac,.swf,.gif,.png,.jpg,.jpeg,.webp,.mp4"/></label>
+				<button class="library-button" id="library-upload" type="button">Upload</button>
+			</div>
+			<p id="library-status" role="status"></p>
+		</section>
+		<div class="library-controls">
+			<input id="library-search" type="search" placeholder="Search your library" aria-label="Search your library"/>
+			<select id="library-filter" aria-label="Filter library">
+				<option value="all">All categories</option>
+				<option value="sound">Sounds</option>
+				<option value="bg">Backgrounds</option>
+				<option value="prop">Props</option>
+				<option value="char">Characters</option>
+				<option value="movie">Starters</option>
+				<option value="watermark">Watermarks</option>
+			</select>
+		</div>
+		<section class="library-grid" id="library-grid" aria-live="polite"></section>
+	</main>
+	<%~ includeFile("./includes/footer", { env: it.env }) %>
+	<script>
+		(function () {
+			var assets = [];
+			var grid = document.getElementById("library-grid");
+			var search = document.getElementById("library-search");
+			var filter = document.getElementById("library-filter");
+			var status = document.getElementById("library-status");
+			var uploadButton = document.getElementById("library-upload");
+			var fileInput = document.getElementById("library-files");
+
+			function escapeHtml(value) {
+				return String(value || "").replace(/[&<>"']/g, function (char) {
+					return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char];
+				});
+			}
+			function assetPath(asset) {
+				return asset.type === "movie" ? "/file/movie/file/" + encodeURIComponent(asset.id) : "/assets/" + encodeURIComponent(asset.id);
+			}
+			function thumbPath(asset) {
+				if (asset.type === "movie") return "/file/movie/thumb/" + encodeURIComponent(asset.id);
+				if (asset.type === "char") return "/assets/" + encodeURIComponent(asset.id) + ".png";
+				if (asset.type === "sound") return "/pages/img/importer/sound.png";
+				if (asset.subtype === "video") return "/assets/" + encodeURIComponent(asset.id.replace(/\.[^.]+$/, ".png"));
+				if (/\.(gif|jpe?g|png|webp)$/i.test(asset.id || "")) return assetPath(asset);
+				return "/pages/img/importer/image.png";
+			}
+			function render() {
+				var query = search.value.trim().toLowerCase();
+				var matches = assets.filter(function (asset) {
+					return (filter.value === "all" || asset.type === filter.value) &&
+						(String(asset.title || "") + " " + String(asset.id || "")).toLowerCase().includes(query);
+				});
+				if (!matches.length) {
+					grid.innerHTML = '<p class="library-empty">No library items found.</p>';
+					return;
+				}
+				grid.innerHTML = matches.map(function (asset) {
+					return '<article class="library-card" data-id="' + escapeHtml(asset.id) + '" data-type="' + escapeHtml(asset.type) + '">' +
+						'<img class="library-preview-thumb" src="' + thumbPath(asset) + '" alt=""/>' +
+						'<div><h2 title="' + escapeHtml(asset.title) + '">' + escapeHtml(asset.title || "Untitled") + '</h2>' +
+						'<p>' + escapeHtml(asset.type === "sound" ? asset.subtype : asset.type) + '</p>' +
+						'<div class="library-actions"><a href="' + assetPath(asset) + '" download>Download</a>' +
+						'<button class="danger" type="button" data-action="delete">Delete</button></div></div></article>';
+				}).join("");
+			}
+			function load() {
+				return $.getJSON("/api/assets/list").then(function (data) {
+					assets = Array.isArray(data) ? data : [];
+					render();
+				}).fail(function () {
+					grid.innerHTML = '<p class="library-empty">Unable to load My Library.</p>';
+				});
+			}
+			uploadButton.addEventListener("click", async function () {
+				var files = Array.from(fileInput.files || []);
+				if (!files.length) return;
+				var selection = document.getElementById("library-import-type").value.split(":");
+				uploadButton.disabled = true;
+				status.classList.remove("error");
+				try {
+					for (var i = 0; i < files.length; i++) {
+						status.textContent = "Uploading " + (i + 1) + " of " + files.length + "...";
+						var body = new FormData();
+						body.append("import", files[i]);
+						body.append("name", files[i].name.replace(/\.[^.]+$/, ""));
+						body.append("type", selection[0]);
+						body.append("subtype", selection[1]);
+						body.append("ptype", "placeable");
+						var response = await fetch("/api/asset/upload", { method: "POST", body: body });
+						if (!response.ok) throw new Error((await response.json()).msg || "Upload failed.");
+					}
+					fileInput.value = "";
+					status.textContent = "Upload complete.";
+					await load();
+				} catch (error) {
+					status.textContent = error.message;
+					status.classList.add("error");
+				} finally {
+					uploadButton.disabled = false;
+				}
+			});
+			grid.addEventListener("click", async function (event) {
+				var button = event.target.closest("[data-action='delete']");
+				if (!button) return;
+				var card = button.closest(".library-card");
+				if (!confirm("Delete this library item?")) return;
+				var id = card.getAttribute("data-id");
+				var response;
+				if (card.getAttribute("data-type") === "movie") response = await fetch("/api/movie/delete/" + encodeURIComponent(id));
+				else {
+					var body = new FormData();
+					body.append("id", id);
+					response = await fetch("/api_v2/asset/delete/", { method: "POST", body: body });
+				}
+				if (!response.ok) {
+					alert("Could not delete that item.");
+					return;
+				}
+				assets = assets.filter(function (asset) { return asset.id !== id; });
+				render();
+			});
+			search.addEventListener("input", render);
+			filter.addEventListener("change", render);
+			load();
+		})();
+	</script>
+</body>
+</html>

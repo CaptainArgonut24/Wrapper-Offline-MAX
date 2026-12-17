@@ -31,6 +31,5 @@
 <footer class="site-footer">
 	<p>&copy; 2026 Wrapper Studios. All rights reserved.</p>
 	<a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/caillou.html" target="_blank" rel="noopener noreferrer">Caillou</a>
-	<a class="footer-button" href="/settings">Settings</a>
-	<a class="footer-button" href="#" aria-disabled="true" title="My Library is coming soon" onclick="return false;">My Library</a>
+	<a class="footer-button" href="/library">My Library</a>
 </footer>

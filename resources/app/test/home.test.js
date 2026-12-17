@@ -31,19 +31,38 @@ describe("Home and video list", () => {
 		assert.doesNotMatch(res.text, /2011studio\.html/);
 		assert.match(res.text, /class="site-footer"/);
 		assert.match(res.text, />Caillou<\/a>/);
-		assert.match(res.text, /href="\/settings">Settings<\/a>/);
-		assert.match(res.text, /aria-disabled="true" title="My Library is coming soon"/);
+		assert.match(res.text, /href="\/library">My Library<\/a>/);
+		assert.doesNotMatch(res.text, /class="footer-button" href="\/settings">Settings/);
 		assert.match(res.text, /Wrapper Studios\. All rights reserved\./);
 		assert.doesNotMatch(res.text, /readloud\.net|FanAnimate|D E D S E D|Looly/);
 	});
 
-	it("shows the shared footer outside the video maker", async () => {
+	it("shows the shared footer outside the video maker", async function () {
+		this.timeout(10000);
 		const home = await request(server.server).get("/").expect(200);
 		const settings = await request(server.server).get("/settings").expect(200);
 		const create = await request(server.server).get("/create").expect(200);
 		assert.match(home.text, /class="site-footer"/);
+		assert.match(home.text, /branding\.js/);
 		assert.match(settings.text, /class="site-footer"/);
 		assert.doesNotMatch(create.text, /class="site-footer"/);
+		assert.match(create.text, /id="themes"/);
+		assert.match(create.text, /theme-cover/);
+	});
+
+	it("provides the My Library page and PRO-style local preferences", async () => {
+		const library = await request(server.server).get("/library").expect(200);
+		const settings = await request(server.server).get("/settings").expect(200);
+		assert.match(library.text, /<h1>My Library<\/h1>/);
+		assert.match(library.text, /id="library-files"/);
+		for (const setting of ["DEFAULT_THEME", "VIDEO_SORT_ORDER", "COMPACT_VIDEO_LIST",
+			"REMEMBER_VIDEO_FILTERS", "VIDEO_LAYOUT", "DARK_MODE"]) {
+			assert.match(settings.text, new RegExp('id="' + setting + '"'));
+		}
+		for (const logo of ["Wrapper: Offline", "FlashThemes", "Goanimate Local"]) {
+			assert.match(settings.text, new RegExp(logo.replace(":", "\\:")));
+		}
+		assert.doesNotMatch(settings.text, /\{ label: "None"/);
 	});
 
 	it("distinguishes uploaded starters from videos", async () => {

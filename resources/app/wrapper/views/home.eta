@@ -47,14 +47,16 @@
 <body>
 	<header class="top">
 		<div class="top-inner">
-			<a class="logo" href="/" aria-label="Goanimate Local home"><img src="/pages/img/logo.png" alt="Goanimate Local"/></a>
+			<a class="logo" href="/" aria-label="Goanimate Local home"><img data-brand-logo src="/pages/img/logo.png" alt="Goanimate Local"/></a>
 			<nav aria-label="Main navigation"><a class="button" href="/videos">Start</a></nav>
 		</div>
 	</header>
 	<main>
 		<section class="hero">
-			<h1>Bring your stories to life</h1>
-			<p>Create animated videos with Goanimate Local.</p>
+			<div class="hero-copy">
+				<h1>Bring your stories to life</h1>
+				<p>Create animated videos with Goanimate Local.</p>
+			</div>
 			<div class="device">
 				<div class="screen"><img src="/pages/img/themes/business.png" alt="An animated scene from Goanimate Local"/></div>
 			</div>
@@ -77,6 +79,7 @@
 			<a class="button" href="/videos">Start</a>
 		</section>
 	</main>
+	<script src="/pages/js/branding.js"></script>
 	<%~ includeFile("./includes/footer", { env: it.env }) %>
 </body>
 </html>

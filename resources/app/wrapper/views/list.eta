@@ -30,6 +30,10 @@
 			.search_bar { width: 100%; box-sizing: border-box; padding: 9px 14px; font-size: 16px; border: 1px solid #ccc; border-radius: 10px; background: #fff; }
 
 			#video_list { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 8px; }
+			#video_list.compact { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+			#video_list.compact .video { padding: 5px 8px; grid-template-columns: 58px minmax(0, 1fr); }
+			#video_list.compact .thumb { width: 58px; }
+			#video_list.rows { grid-template-columns: 1fr; }
 			.video { position: relative; display: grid; grid-template-columns: 74px minmax(0, 1fr); column-gap: 10px; row-gap: 0; padding: 8px 12px; background: #fff; border-radius: 10px; box-sizing: border-box; align-items: start; }
 			.video .thumb { position: relative; grid-column: 1; grid-row: 1 / span 2; width: 74px; height: auto; padding: 4px; box-sizing: border-box; background: #fff; border: 1px solid #ddd; overflow: visible; cursor: pointer; }
 			.video .actions { grid-column: 2; grid-row: 1; position: static; top: auto; right: auto; font-size: 11px; gap: 8px; justify-content: flex-end; }
@@ -354,11 +358,17 @@
 			var PAGE_SIZE = 69;
 			var json = [];
 			var searchTerm = "";
-			var listType = new URLSearchParams(location.search).get("type") === "starter" ? "starter" : "movie";
+			var params = new URLSearchParams(location.search);
+			var requestedType = params.get("type");
+			var rememberFilters = localStorage.getItem("REMEMBER_VIDEO_FILTERS") !== "false";
+			var savedType = rememberFilters ? localStorage.getItem("VIDEO_TYPE") : null;
+			var listType = requestedType === "starter" || (!requestedType && savedType === "starter") ? "starter" : "movie";
 			var shown = 0;
 			var requestId = 0;
 
 			var listEl = document.getElementById("video_list");
+			listEl.classList.toggle("compact", localStorage.getItem("COMPACT_VIDEO_LIST") === "true");
+			listEl.classList.toggle("rows", localStorage.getItem("VIDEO_LAYOUT") === "rows");
 			var loadMore = document.getElementById("load_more");
 			var emptyEl = document.getElementById("empty");
 			var searchBar = document.querySelector(".search_bar");
@@ -402,10 +412,22 @@
 			}
 
 			function filtered() {
-				if (!searchTerm) return json;
-				var t = searchTerm.toLowerCase();
-				return json.filter(function (v) {
-					return String(v.title || "").toLowerCase().indexOf(t) !== -1;
+				var values = json.slice();
+				if (searchTerm) {
+					var t = searchTerm.toLowerCase();
+					values = values.filter(function (v) {
+						return String(v.title || "").toLowerCase().indexOf(t) !== -1;
+					});
+				}
+				var sort = localStorage.getItem("VIDEO_SORT_ORDER") || "newest";
+				return values.sort(function (a, b) {
+					if (sort.indexOf("title") === 0) {
+						var compared = String(a.title || "").localeCompare(String(b.title || ""));
+						return sort === "title-desc" ? -compared : compared;
+					}
+					var aDate = Date.parse(a.date) || 0;
+					var bDate = Date.parse(b.date) || 0;
+					return sort === "oldest" ? aDate - bDate : bDate - aDate;
 				});
 			}
 
@@ -574,6 +596,7 @@
 
 			typeSelect.addEventListener("change", function () {
 				listType = this.value === "starter" ? "starter" : "movie";
+				if (rememberFilters) localStorage.setItem("VIDEO_TYPE", listType);
 				searchBar.value = "";
 				searchTerm = "";
 				loadList(listType);

@@ -1,0 +1,248 @@
+html.dark {
+	color-scheme: dark;
+	--dark-bg: #12161b;
+	--dark-panel: #1c2229;
+	--dark-panel-2: #252d36;
+	--dark-text: #eef2f6;
+	--dark-muted: #aeb8c4;
+	--dark-line: #343d48;
+	--dark-accent: #ff9a4d;
+}
+
+html.dark,
+html.dark body {
+	background: var(--dark-bg) !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark main,
+html.dark .library-page,
+html.dark .wrap,
+html.dark .container,
+html.dark .page-container,
+html.dark .ft_left,
+html.dark .legacy-copy,
+html.dark .below,
+html.dark .intro {
+	background-color: transparent;
+	color: var(--dark-text);
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark .page_head h1,
+html.dark .library-head h1,
+html.dark .pane_title,
+html.dark .title {
+	color: var(--dark-text) !important;
+}
+
+html.dark p,
+html.dark span,
+html.dark small,
+html.dark label,
+html.dark .s_desc,
+html.dark .s_label,
+html.dark .sec_sub,
+html.dark .link_base,
+html.dark .dur,
+html.dark .modified,
+html.dark .stats,
+html.dark .library-card p,
+html.dark .library-empty {
+	color: var(--dark-muted) !important;
+}
+
+html.dark a,
+html.dark .links_box a,
+html.dark .library-actions a {
+	color: var(--dark-accent) !important;
+}
+
+html.dark header,
+html.dark .top,
+html.dark .site-header-bg,
+html.dark .cc_top,
+html.dark .site-footer {
+	background: #0f1114 !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark .card,
+html.dark .srow,
+html.dark .video,
+html.dark .library-card,
+html.dark .library-upload,
+html.dark .modal,
+html.dark .box,
+html.dark .warn,
+html.dark .welcome,
+html.dark .desc_box,
+html.dark .theme,
+html.dark .modal-dialog,
+html.dark .well {
+	background: var(--dark-panel) !important;
+	border-color: var(--dark-line) !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select,
+html.dark option,
+html.dark .search_bar {
+	background: var(--dark-panel-2) !important;
+	border-color: var(--dark-line) !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+	color: #969eaa !important;
+}
+
+html.dark .ft_right {
+	background: #202329 !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark .legacy-strip,
+html.dark .callout {
+	background: #4a3d20 !important;
+	color: #f8e7bd !important;
+}
+
+html.dark .hero {
+	background:
+		radial-gradient(circle at 82% 18%, rgba(28, 159, 190, .14), transparent 30%),
+		linear-gradient(135deg, #171c22 0%, #12171c 100%) !important;
+}
+
+html.dark .feature-icon {
+	background: #d96826 !important;
+	color: #fff !important;
+}
+
+html.dark .layout,
+html.dark .intro,
+html.dark .library-page,
+html.dark .themes-section,
+html.dark .below {
+	background: var(--dark-bg) !important;
+}
+
+html.dark .side,
+html.dark .feature,
+html.dark .srow,
+html.dark .video,
+html.dark .ft_right .profile,
+html.dark .welcome,
+html.dark .desc_box,
+html.dark .library-upload,
+html.dark .library-card,
+html.dark .themes .theme,
+html.dark .box,
+html.dark .go_dialog {
+	background: var(--dark-panel) !important;
+	border-color: var(--dark-line) !important;
+	box-shadow: 0 5px 18px rgba(0, 0, 0, .12) !important;
+}
+
+html.dark .warn {
+	background: #3d321e !important;
+	border-color: #5d4c2b !important;
+	color: #f2dba8 !important;
+}
+
+html.dark .stab.selected {
+	background: #343943 !important;
+	color: #fff !important;
+}
+
+html.dark .search_bar,
+html.dark #type_select,
+html.dark .library-controls input,
+html.dark .library-controls select {
+	background: var(--dark-panel-2) !important;
+	border-color: var(--dark-line) !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark .legacy-strip {
+	background: #302a1d !important;
+	color: #ead8ac !important;
+}
+
+html.dark .callout {
+	background: #25221d !important;
+	color: #e8dfd1 !important;
+}
+
+html.dark .feature h3,
+html.dark .profile .name,
+html.dark .desc_box h3,
+html.dark .video .title,
+html.dark .library-card h2 {
+	color: var(--dark-text) !important;
+}
+
+html.dark .themes-section {
+	background: transparent !important;
+}
+
+html.dark .themes-section > .header {
+	border-color: var(--dark-line);
+}
+
+html.dark .themes-section .header h2,
+html.dark .themes .theme-meat h3 {
+	color: var(--dark-text);
+}
+
+html.dark .themes-section .header-content,
+html.dark .filter-dropdown-toggle {
+	color: var(--dark-muted) !important;
+}
+
+html.dark .themes .theme,
+html.dark .themes .theme-meat,
+html.dark .filter-dropdown-toggle,
+html.dark .filter-dropdown .dropdown-menu {
+	background: var(--dark-panel) !important;
+	border-color: var(--dark-line) !important;
+}
+
+html.dark .themes .theme:hover {
+	border-color: #4c5a68 !important;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, .22) !important;
+}
+
+html.dark .themes .theme-cover {
+	background: #161b20;
+}
+
+html.dark .themes .theme:hover .theme-meat h3 {
+	color: var(--dark-accent);
+}
+
+html.dark .site-footer .footer-button,
+html.dark .btn_primary,
+html.dark .button,
+html.dark .library-button {
+	background: #d96826 !important;
+	border-color: #d96826 !important;
+	color: #fff !important;
+}
+
+html.dark .site-footer p,
+html.dark .site-footer a,
+html.dark .top .button,
+html.dark .legacy-start,
+html.dark .btn,
+html.dark .button {
+	color: #fff !important;
+}
