@@ -221,32 +221,22 @@ module.exports = {
 	 * @param {Buffer} body zip containing the movie and its assets
 	 * @returns {Promise<string>}
 	 */
-	upload(body, isStarter) {
-		return new Promise(async (res, rej) => {
-			const id = stringUtil.generateId();
-			const [xml, thumb] = await Parse.unpack(body);
+	async upload(body, isStarter) {
+		const id = stringUtil.generateId();
+		const [xml, thumb] = await Parse.unpack(body);
 
-			fs.writeFileSync(path.join(folder, `${id}.xml`), xml);
-			fs.writeFileSync(path.join(folder, `${id}.png`), thumb);
-			this.extractMeta(id).then((meta) => {
-				let type;
-				const info = {
-					id,
-					duration: meta.durationString,
-					date: meta.date,
-					title: meta.title,
-					sceneCount: meta.sceneCount,
-				}
-				if (isStarter) {
-					info.type = "movie";
-					type = "assets";
-				} else {
-					type = "movies";
-				}
-
-				DB.insert(type, info);
-				res(id);
-			});
-		});
+		fs.writeFileSync(path.join(folder, `${id}.xml`), xml);
+		fs.writeFileSync(path.join(folder, `${id}.png`), thumb);
+		const meta = await this.extractMeta(id);
+		const info = {
+			id,
+			duration: meta.durationString,
+			date: meta.date,
+			title: meta.title,
+			sceneCount: meta.sceneCount,
+		};
+		if (isStarter) info.type = "movie";
+		DB.insert(isStarter ? "assets" : "movies", info);
+		return id;
 	}
 };

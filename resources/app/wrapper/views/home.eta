@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
-	<title>GoAniVault | Create animated videos</title>
+	<title>Goanimate Local | Create animated videos</title>
 	<link rel="icon" href="/favicon.ico"/>
 	<style>
 		* { box-sizing: border-box; }
@@ -11,7 +11,7 @@
 		.top { background: #202020; box-shadow: 0 2px 5px rgba(0,0,0,.3); }
 		.top-inner { max-width: 1180px; height: 58px; margin: auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
 		.logo { display: flex; align-items: center; }
-		.logo img { display: block; width: 168px; max-height: 46px; object-fit: contain; }
+		.logo img { display: block; width: 225px; max-height: 46px; object-fit: contain; }
 		.button { display: inline-block; padding: 12px 35px; border: 1px solid #bc7105; border-radius: 4px; background: linear-gradient(#ffa921, #dc8505); box-shadow: inset 0 1px rgba(255,255,255,.35), 0 1px 3px rgba(0,0,0,.2); color: #fff; font-size: 15px; font-weight: bold; text-decoration: none; text-transform: uppercase; }
 		.button:hover, .button:focus { background: #d78005; }
 		.top .button { padding: 9px 28px; }
@@ -34,7 +34,7 @@
 		.bottom p { margin: 0 0 20px; font-size: 20px; }
 		@media (max-width: 650px) {
 			.top-inner { padding: 0 16px; }
-			.logo img { width: 140px; }
+			.logo img { width: 175px; }
 			.hero { padding-top: 40px; }
 			.hero h1 { font-size: 34px; }
 			.hero p { font-size: 17px; }
@@ -47,16 +47,16 @@
 <body>
 	<header class="top">
 		<div class="top-inner">
-			<a class="logo" href="/" aria-label="GoAniVault home"><img src="/pages/img/logo.png" alt="GoAniVault"/></a>
+			<a class="logo" href="/" aria-label="Goanimate Local home"><img src="/pages/img/logo.png" alt="Goanimate Local"/></a>
 			<nav aria-label="Main navigation"><a class="button" href="/videos">Start</a></nav>
 		</div>
 	</header>
 	<main>
 		<section class="hero">
 			<h1>Bring your stories to life</h1>
-			<p>Create animated videos with GoAniVault.</p>
+			<p>Create animated videos with Goanimate Local.</p>
 			<div class="device">
-				<div class="screen"><img src="/pages/img/themes/business.png" alt="An animated scene from GoAniVault"/></div>
+				<div class="screen"><img src="/pages/img/themes/business.png" alt="An animated scene from Goanimate Local"/></div>
 			</div>
 			<div class="device-base"></div>
 		</section>
@@ -77,5 +77,6 @@
 			<a class="button" href="/videos">Start</a>
 		</section>
 	</main>
+	<%~ includeFile("./includes/footer", { env: it.env }) %>
 </body>
 </html>

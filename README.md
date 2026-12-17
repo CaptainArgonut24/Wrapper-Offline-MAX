@@ -1,9 +1,12 @@
-# Wrapper-Offline-MAX
+# Goanimate Local
 
 ## Getting started
 
 The app opens on the home page. Select **Start** to open your video list,
 where you can manage videos or create a new one.
+
+Use **Upload** to import a video or starter ZIP. Uploaded starters appear
+under **Starters** in the video list.
 
 ## Text-to-speech
 

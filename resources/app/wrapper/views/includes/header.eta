@@ -1,6 +1,6 @@
 <header>
 	<a href="/">
-		<h1 style="margin:0"><img id="logo" src="/pages/img/logo.png" alt=""/></h1>
+		<h1 style="margin:0"><img id="logo" src="/pages/img/logo.png" alt="Goanimate Local"/></h1>
 		<script>
 			/* apply the logo chosen in Settings (stored in this browser) */
 			(function () {
@@ -13,15 +13,15 @@
 	</a>
 	<nav id="headbuttons">
 		<div class="dropdown_contain btn">
-			<div class="dropdown_button upload_button">UPLOAD STUFF</div>
+			<div class="dropdown_button upload_button">UPLOAD</div>
 			<nav class="dropdown_menu">
 				<!-- Movie targets the .zip file input -->
 				<a onclick="document.getElementById('is-starter').checked = false; document.getElementById('file').click()">Upload a Video</a>
+				<a onclick="document.getElementById('is-starter').checked = true; document.getElementById('file').click()">Upload a Starter</a>
 				<!-- Character now correctly targets the character file input -->
 				<a onclick="document.getElementById('char-file').click()">Upload a Character</a>
 			</nav>
 		</div>	
-		<a href="https://grapemen.github.io/wrappershopremastered.html" class="btn">SHOP FOR MODS</a>
 <a href="/settings" class="btn btn_primary">SETTINGS</a>
 		<a href="/create" class="btn btn_primary">CREATE</a>
 

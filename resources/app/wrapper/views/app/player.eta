@@ -132,7 +132,7 @@
 	<body class="<%= isExport ? "export" : "" %>">
 		<header class="top">
 			<div class="wrap">
-				<a class="logo" href="/videos" title="Your videos"><img src="/pages/img/logo.png" alt="Logo"/></a>
+				<a class="logo" href="/videos" title="Your videos"><img src="/pages/img/logo.png" alt="Goanimate Local"/></a>
 				<nav>
 					<a class="link" href="/videos">Your Videos</a>
 					<a class="make" href="/create">Make a Video</a>
@@ -232,6 +232,7 @@
 				</div>
 			</div>
 		</div>
+		<%~ includeFile("../includes/footer", { env: it.env }) %>
 	</body>
 
 	<script>

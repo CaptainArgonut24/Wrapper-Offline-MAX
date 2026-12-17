@@ -127,7 +127,7 @@
 				.video { flex-wrap: wrap; }
 				.actions { position: static; flex-wrap: wrap; }
 			}
-			/* GoAniVault Legacy landing-page styling; existing API actions remain intact. */
+			/* Legacy landing-page styling; existing API actions remain intact. */
 			body { font-family: "Arial", "Helvetica Neue", sans-serif; color:#333; background:#fff; }
 			.legacy-strip { height:42px; display:flex; align-items:center; justify-content:center; background:#ffdf78; color:#67522a; font-size:13px; letter-spacing:.2px; }
 			.legacy-hero { min-height:248px; box-sizing:border-box; padding:25px max(6%, calc((100vw - 1120px)/2)); display:flex; align-items:center; justify-content:space-between; gap:35px; color:#fff; background:linear-gradient(120deg,#08a8cc 0%,#0799ba 55%,#007f9f 100%); overflow:hidden; }
@@ -185,7 +185,27 @@
 	<body>
 		<%~ includeFile("./includes/header", { env: it.env, active: "videos" }) %>
 
-		<section class="legacy-strip">Welcome to the GoAniVault video list!</section>
+		<section class="legacy-strip" id="welcome-message">Welcome to the Goanimate Local video list!</section>
+		<script id="welcome-script">
+			(function () {
+				var messages = [
+					"Welcome to the Goanimate Local video list!",
+					"Every great video starts with an idea.",
+					"Ready, set, animate!",
+					"Your characters are waiting for their next adventure.",
+					"Lights, camera, animation!",
+					"Make something that makes you smile.",
+					"Time to bring another story to life.",
+					"One scene at a time, anything is possible.",
+					"Welcome back to your creative corner.",
+					"What will your characters get up to today?",
+					"Your next animated adventure starts here.",
+					"Let your imagination take the lead."
+				];
+				document.getElementById("welcome-message").textContent =
+					messages[Math.floor(Math.random() * messages.length)];
+			})();
+		</script>
 		<section class="legacy-hero">
 			<div class="legacy-copy">
 				<h2>MAKE VIDEOS FASTER</h2>
@@ -255,7 +275,7 @@
 				</div>
 				<div class="links_box" id="links_box" hidden><h3>Links</h3><ul id="links_list"></ul></div>
 				<div class="welcome">
-					<p>Welcome to GoAniVault, version 1.3.5! Feel free to create any video you desire. Keep in mind that some voices may not work due to server shutdowns or website timeouts. Please note that you should not host this on EvenNode (or similar services), or you may face a DMCA takedown notice from Vyond.</p>
+					<p>Welcome to Goanimate Local, version 1.3.5! Feel free to create any video you desire. Keep in mind that some voices may not work due to server shutdowns or website timeouts. Please note that you should not host this on EvenNode (or similar services), or you may face a DMCA takedown notice from Vyond.</p>
 				</div>
 			</aside>
 		</main>
@@ -334,7 +354,7 @@
 			var PAGE_SIZE = 69;
 			var json = [];
 			var searchTerm = "";
-			var listType = "movie";
+			var listType = new URLSearchParams(location.search).get("type") === "starter" ? "starter" : "movie";
 			var shown = 0;
 			var requestId = 0;
 
@@ -343,6 +363,7 @@
 			var emptyEl = document.getElementById("empty");
 			var searchBar = document.querySelector(".search_bar");
 			var typeSelect = document.getElementById("type_select");
+			typeSelect.value = listType;
 			var titleEl = document.getElementById("page_title");
 
 			var ICON_HEART = '<svg width="34" height="30" viewBox="0 0 24 22"><path d="M12 21S1 14 1 7a5.5 5.5 0 0 1 11-1 5.5 5.5 0 0 1 11 1c0 7-11 14-11 14z" fill="#e8636b"/></svg>';

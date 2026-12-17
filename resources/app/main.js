@@ -1,5 +1,5 @@
 /*
-GoAniVault
+Goanimate Local
 License: MIT
 */
 // assign config and env.json stuff to process.env
@@ -70,7 +70,7 @@ const createWindow = () => {
 	mainWindow = new BrowserWindow({
 		width: 1200,
 		height: 700,
-		title: "GoAniVault",
+		title: "Goanimate Local",
 		icon: path.join(__dirname, "./server/favicon.ico"),
 		webPreferences: {
 			plugins: true,
