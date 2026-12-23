@@ -1,35 +1,22 @@
-<style>
-	.site-footer {
-		min-height: 46px;
-		margin-top: auto;
-		padding: 8px 16px;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		gap: 18px;
-		flex-wrap: wrap;
-		flex-shrink: 0;
-		background: #1a1a1a;
-		color: #fff;
-		font-family: Arial, Helvetica, sans-serif;
-	}
-	.site-footer p { margin: 0; font-size: 12px; }
-	.site-footer a {
-		margin: 0;
-		padding: 6px 14px;
-		color: #fff;
-		font-size: 13px;
-		font-weight: bold;
-		text-decoration: none;
-		border-radius: 4px;
-	}
-	.site-footer a:hover { text-decoration: underline; }
-	.site-footer .footer-button { border: 1px solid #e97d3b; background: #e97d3b; }
-	.site-footer .footer-button:hover { background: #dd6522; text-decoration: none; }
-	.site-footer .footer-button[aria-disabled="true"] { cursor: not-allowed; opacity: .65; }
-</style>
-<footer class="site-footer">
-	<p>&copy; 2026 Wrapper Studios. All rights reserved.</p>
-	<a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/caillou.html" target="_blank" rel="noopener noreferrer">Caillou</a>
-	<a class="footer-button" href="/library">My Library</a>
+<footer>
+  <nav id="foot-left">
+    <ul>
+
+      <li><a href="https://readloud.net">readloud.net</a></li>
+      <li><a href="https://goanimate-legacy-studio.taliabridgejump.chatgpt.site">FanAnimate</a></li>
+      <li><a href="https://www.youtube.com/@LimeAniamations">Youtube Channel</a></li>
+    </ul>
+  </nav>
+  
+  <div class="foot-center">
+    <p>&copy; 2026 Wrapper Studios All rights reserved.</p>
+  </div>
+
+  <nav id="foot-right">
+    <ul>
+      <li><a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/caillou.html" target="_blank" rel="noopener noreferrer">Caillou</a></li>
+      <li><a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/deadchat.html" target="_blank" rel="noopener noreferrer">D E D S E D</a></li>
+      <li><a href="https://zyrusplaysanimations.github.io/Wrapper-Online-Plus-Assets-Beta/vaultofsecrets/looly.html" target="_blank" rel="noopener noreferrer">Looly</a></li>
+    </ul>
+  </nav>
 </footer>

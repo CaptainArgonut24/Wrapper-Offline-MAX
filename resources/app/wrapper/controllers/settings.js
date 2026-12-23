@@ -9,9 +9,6 @@ page
 group.route("*", "/settings", (req, res) => {
 	res.render("settings", {});
 });
-group.route("GET", "/library", (req, res) => {
-	res.render("library", {});
-});
 
 /*
 list

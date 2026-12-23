@@ -40,8 +40,6 @@
 			.s_desc { font-size: 14px; color: var(--s-ink2); line-height: 1.55; }
 			.s_ctl { min-width: 60px; text-align: right; }
 			.s_ctl select { font: inherit; font-size: 14px; padding: 7px 9px; color: #2b3a4a; background: #fff; border: 1px solid #b9c1cc; border-radius: 6px; }
-			.theme_visibility { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px 18px; margin-top: 14px; }
-			.theme_visibility label { display: flex; align-items: center; gap: 8px; padding: 7px 9px; border: 1px solid var(--card-line, #dfe6ee); border-radius: 6px; }
 			.setting[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; width: 42px; height: 24px; margin: 0; background: var(--s-toggle); border-radius: 12px; cursor: pointer; transition: background .15s; vertical-align: middle; }
 			.setting[type=checkbox]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
 			.setting[type=checkbox]:checked { background: var(--s-btn); }
@@ -119,9 +117,14 @@
 					<h1 class="pane_title">Header logo</h1>
 					<section id="logo_card">
 						<h2 class="sec_title">Choose a logo</h2>
-						<p class="sec_sub">Choose Wrapper: Offline, Flash Themes, or Goanimate Local.</p>
+						<p class="sec_sub">Pick a logo for the top of every page. It is saved in this browser.</p>
 						<div id="logo_choices" class="pad" style="display:flex;flex-wrap:wrap;gap:14px"></div>
+						<h2 class="sec_title">Upload your own</h2>
+						<p class="sec_sub">PNG, JPG or SVG, max 1 MB. Any file name works. PNG and JPG must be exactly 1280 &times; 228 pixels (width &times; height); SVG just needs to be the same shape (1280:228).</p>
+						<div class="pad"><input type="file" id="logo_file" accept="image/png,image/jpeg,image/svg+xml,.png,.jpg,.jpeg,.svg"/></div>
 						<div class="actions">
+							<button type="button" class="obtn" id="btn_logo_reset">Reset to default</button>
+							<button type="button" class="opt_btn" id="btn_logo_remove">Remove my upload</button>
 							<span id="msg_logo" class="msg" role="status"></span>
 						</div>
 					</section>
@@ -144,85 +147,12 @@
 						<div class="s_desc">By default, waveforms for audio are generated in the video editor.<br/>While useful, the editor freezes while it generates, which could be too annoying or slow for some.<br/>Turning this off will simply add a repeating pre-made pattern in place of true waveforms.</div>
 						<div class="s_ctl"><input class="setting" type="checkbox" id="SHOW_WAVEFORMS"></div>
 					</div>
-
-					<h2 class="sec_title">Workspace</h2>
-					<div class="srow">
-						<div class="s_label">Default theme</div>
-						<div class="s_desc">Choose the theme opened by the Create page's default-theme button.</div>
-						<div class="s_ctl"><select class="setting" id="DEFAULT_THEME" data-local="true" data-default="custom">
-							<option value="custom">Comedy World</option>
-							<option value="action">Lil' Peepz</option>
-							<option value="business">Business Friendly</option>
-							<option value="retro">Cartoon Classics</option>
-							<option value="politics2">White Houserz</option>
-							<option value="stick">Stick Figure</option>
-							<option value="anime">Anime</option>
-							<option value="ninjaanime">Ninja Anime</option>
-							<option value="spacecitizen">Space Citizens</option>
-							<option value="chibi">Chibi Peepz</option>
-							<option value="ninja">Chibi Ninjas</option>
-							<option value="animal">Lil' Petz World</option>
-							<option value="space">Space Peepz</option>
-							<option value="fullenergy">Full Energy</option>
-							<option value="politic">Politics &amp; Celebrity</option>
-							<option value="bizmodels">Business Models</option>
-							<option value="sticklybiz">Stickly Business</option>
-							<option value="christmas">Holiday &amp; Seasonal</option>
-							<option value="monstermsh">Monsters Mayhem</option>
-							<option value="akon">AKON</option>
-							<option value="ben10">Ben 10</option>
-							<option value="botdf">Blood on the Dance Floor</option>
-							<option value="bunny">It's Happy Bunny</option>
-							<option value="chowder">Chowder</option>
-							<option value="domo">Domo</option>
-							<option value="monkeytalk">SuperRica &amp; Rashy</option>
-							<option value="sf">Street Fighter</option>
-							<option value="startrek">Star Trek Quogs</option>
-							<option value="toonadv">Toon Adventure</option>
-							<option value="underdog">Underdog</option>
-							<option value="willie">Willie Nelson</option>
-							<option value="street">Street</option>
-						</select></div>
-					</div>
-					<div class="srow">
-						<div class="s_label">Video sort order</div>
-						<div class="s_desc">Choose the default video list order.</div>
-						<div class="s_ctl"><select class="setting" id="VIDEO_SORT_ORDER" data-local="true" data-default="newest">
-							<option value="newest">Recently modified</option>
-							<option value="oldest">Oldest modified</option>
-							<option value="title-asc">Title (A-Z)</option>
-							<option value="title-desc">Title (Z-A)</option>
-						</select></div>
-					</div>
-					<div class="srow">
-						<div class="s_label">Compact video cards</div>
-						<div class="s_desc">Use smaller cards so more videos fit on screen.</div>
-						<div class="s_ctl"><input class="setting" type="checkbox" id="COMPACT_VIDEO_LIST" data-local="true" data-default="false"></div>
-					</div>
-					<div class="srow">
-						<div class="s_label">Remember video filters</div>
-						<div class="s_desc">Return to the previously selected Videos or Starters list.</div>
-						<div class="s_ctl"><input class="setting" type="checkbox" id="REMEMBER_VIDEO_FILTERS" data-local="true" data-default="true"></div>
-					</div>
-					<div class="srow">
-						<div class="s_label">Video layout</div>
-						<div class="s_desc">Choose cards in columns or full-width rows.</div>
-						<div class="s_ctl"><select class="setting" id="VIDEO_LAYOUT" data-local="true" data-default="cards">
-							<option value="cards">Cards</option>
-							<option value="rows">Rows</option>
-						</select></div>
-					</div>
 				</div>
 
 				<div class="pane" id="page_appearance" hidden>
 					<h1 class="pane_title">Appearance</h1>
 					<h2 class="sec_title">Site</h2>
 
-					<div class="srow">
-						<div class="s_label">Dark mode</div>
-						<div class="s_desc">Use a dark color scheme across all HTML pages. Flash and SWF interfaces are unchanged.</div>
-						<div class="s_ctl"><input class="setting" type="checkbox" id="DARK_MODE" data-local="true" data-default="false"></div>
-					</div>
 					<div class="srow">
 						<div class="s_label">Custom themes</div>
 						<div class="s_desc">Turn this on to pick a gradient or solid color theme, or set your own background image.<br/><i>Does not apply in the Video Maker or Character Creator.</i></div>
@@ -256,15 +186,6 @@
 								<option value="1">16:9</option>
 							</select></div>
 					</div>
-					<section class="card">
-						<h2 class="sec_title">Theme visibility</h2>
-						<p class="sec_sub">Choose which themes appear on the Create page.</p>
-						<div id="theme-visibility-options" class="theme_visibility"></div>
-						<div class="actions">
-							<button type="button" class="opt_btn" id="themes-enable-all">Enable all</button>
-							<button type="button" class="opt_btn" id="themes-disable-all">Disable all</button>
-						</div>
-					</section>
 				</div>
 
 				</div>
@@ -456,11 +377,31 @@
 		/* ---------- Header logo picker ---------- */
 		(function () {
 			var DEFAULT_LOGO = "/pages/img/logo.png";
+			var LOGO_DIR = "/pages/img/logos/";
+			/* ADD YOUR LOGOS HERE with their ORIGINAL file names (png, jpg or svg), no renaming needed:
+			   { label: "Name", src: "/pages/img/your-file.png" } */
 			var LOGOS = [
-				{ label: "Wrapper: Offline", src: "/pages/img/wrapper-offline.png" },
-				{ label: "FlashThemes", src: "/pages/img/flashthemes.webp" },
-				{ label: "Goanimate Local", src: DEFAULT_LOGO }
+				{ label: "Default", src: DEFAULT_LOGO },
+				/* Paste each logo's full image address (src) between the quotes.
+				   A site path like "/pages/img/logos/yourfile.png" or a full https:// link both work. */
+				{ label: "FanAnimate", src: "/pages/img/logo/fananimate.png" },
+				{ label: "Wrapper: Offline", src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Wrapper_Offline_logo.svg/1280px-Wrapper_Offline_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
+				{ label: "GoAnimate", src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/GoAnimate_logo_2013.svg/3840px-GoAnimate_logo_2013.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail" },
+				{ label: "FlashThemes", src: "https://upload.wikimedia.org/wikipedia/commons/b/ba/FlashThemes_logo.webp?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" },
+				{ label: "Wrapper: Offline For Schools Remastered", src: "https://github.com/Wrapper12/Wrapper-Offline-For-Schools-Remastered/blob/master/wrapper/pages/img/list_logo.png?raw=true" },
+				{ label: "GoAnimate Wrapper", src: "https://raw.githubusercontent.com/OurAnimate/GoAnimate-Wrapper-1/refs/heads/master/html/logo.png" },
+				{ label: "GoAnimate For Schools Remastered", src: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/76f627a1-ee2b-43f9-a1ad-451653142636/ddyk10t-b143cb49-f35a-42c5-a788-d01fcfbf217e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi83NmY2MjdhMS1lZTJiLTQzZjktYTFhZC00NTE2NTMxNDI2MzYvZGR5azEwdC1iMTQzY2I0OS1mMzVhLTQyYzUtYTc4OC1kMDFmY2ZiZjIxN2UucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.YfWCzAj67y2STkfiVr2MNUKFdIYbEDsFiIVEx__Pfc4" },
+				{ label: "Wrapper Online Gold", src: "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/49debd30-e41f-4e77-a3ff-980ea91e7efa/dhvm0ls-2cad809b-01a1-4bd7-a0ce-0b15263590ad.png/v1/fill/w_1280,h_253/wrapper_online_gold_logo_2021__by_codyanimate74_dhvm0ls-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MjUzIiwicGF0aCI6Ii9mLzQ5ZGViZDMwLWU0MWYtNGU3Ny1hM2ZmLTk4MGVhOTFlN2VmYS9kaHZtMGxzLTJjYWQ4MDliLTAxYTEtNGJkNy1hMGNlLTBiMTUyNjM1OTBhZC5wbmciLCJ3aWR0aCI6Ijw9MTI4MCJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19.VxpjRipYM9a4x4gBz5e-cd00oPM70hrNFzO_Q8MIX7c" },
+				{ label: "Vyond Studio", src: "https://upload.wikimedia.org/wikipedia/commons/5/50/Vyond_2018.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original" }
 			];
+			var REQ_W = 1280, REQ_H = 228, MAX_BYTES = 1048576; /* change the required size here */
+			function custom() {
+				try { return localStorage.getItem("ft_logo_custom") || ""; } catch (e) { return ""; }
+			}
+			function allLogos() {
+				var c = custom();
+				return c ? LOGOS.concat([{ label: "Your upload", src: c }]) : LOGOS;
+			}
 			var box = document.getElementById("logo_choices");
 			var msg = document.getElementById("msg_logo");
 			function current() {
@@ -472,22 +413,21 @@
 					if (src === DEFAULT_LOGO) localStorage.removeItem("ft_logo");
 					else localStorage.setItem("ft_logo", src);
 				} catch (e) { say("Couldn't save. Your browser may be blocking storage.", "err"); return; }
-				if (window.applyHeaderLogo) window.applyHeaderLogo();
+				var el = document.getElementById("logo");
+				if (el) el.src = src;
 				render();
-				say("Logo changed.", "ok");
+				say(src === DEFAULT_LOGO ? "Reset to the default logo." : "Logo changed.", "ok");
 			}
 			function render() {
 				box.innerHTML = "";
 				var cur = current();
-				LOGOS.forEach(function (l) {
+				allLogos().forEach(function (l) {
 					var b = document.createElement("button");
 					b.type = "button";
 					b.title = l.label;
 					b.style.cssText = "padding:10px;background:#fff;border-radius:10px;cursor:pointer;border:2px solid " + (l.src === cur ? "#ff8400" : "#b9c6d3");
 					var im = document.createElement("img");
-					im.src = l.src;
-					im.alt = l.label;
-					im.style.cssText = "display:block;max-height:50px;max-width:220px";
+					im.src = l.src; im.alt = l.label; im.style.cssText = "display:block;max-height:50px;max-width:220px";
 					var cap = document.createElement("div");
 					cap.textContent = l.label; cap.style.cssText = "font-size:12px;color:#555;margin-top:6px";
 					b.appendChild(im); b.appendChild(cap);
@@ -495,6 +435,60 @@
 					box.appendChild(b);
 				});
 			}
+			document.getElementById("btn_logo_reset").addEventListener("click", function () { apply(DEFAULT_LOGO); });
+
+			document.getElementById("btn_logo_remove").addEventListener("click", function () {
+				try {
+					if (localStorage.getItem("ft_logo") === custom()) localStorage.removeItem("ft_logo");
+					localStorage.removeItem("ft_logo_custom");
+				} catch (e) {}
+				var el = document.getElementById("logo");
+				if (el) el.src = current();
+				render();
+				say("Your upload was removed.", "ok");
+			});
+
+			var fileInput = document.getElementById("logo_file");
+			fileInput.addEventListener("change", function () {
+				var f = fileInput.files && fileInput.files[0];
+				fileInput.value = "";
+				if (!f) return;
+				var nm = f.name.toLowerCase();
+				var kind = (f.type === "image/svg+xml" || /\.svg$/.test(nm)) ? "svg"
+					: (f.type === "image/png" || /\.png$/.test(nm)) ? "png"
+					: (f.type === "image/jpeg" || /\.jpe?g$/.test(nm)) ? "jpg" : "";
+				if (!kind) { say("The logo must be a PNG, JPG or SVG file.", "err"); return; }
+				if (f.size > MAX_BYTES) { say("That file is too big. Max 1 MB.", "err"); return; }
+				var reader = new FileReader();
+				reader.onerror = function () { say("Couldn't read that file.", "err"); };
+				reader.onload = function () {
+					var url = String(reader.result);
+					/* browsers sometimes label files by extension only; force the right type */
+					var mime = kind === "svg" ? "image/svg+xml" : kind === "png" ? "image/png" : "image/jpeg";
+					url = "data:" + mime + ";base64," + url.slice(url.indexOf("base64,") + 7);
+					if (url.indexOf(";base64,") < 0) { say("Couldn't read that file.", "err"); return; }
+					var img = new Image();
+					img.onerror = function () { say("That isn't a valid " + kind.toUpperCase() + " image.", "err"); };
+					img.onload = function () {
+						var w = img.naturalWidth, h = img.naturalHeight;
+						if (kind === "svg") {
+							/* vector: only the shape matters, and only when the SVG declares a size */
+							if (w && h && Math.abs(w / h - REQ_W / REQ_H) > 0.02) {
+								say("Wrong shape: your SVG is " + w + " × " + h + ". It must be the same shape as " + REQ_W + " × " + REQ_H + ".", "err");
+								return;
+							}
+						} else if (w !== REQ_W || h !== REQ_H) {
+							say("Wrong size: yours is " + w + " × " + h + ". It must be " + REQ_W + " × " + REQ_H + ".", "err");
+							return;
+						}
+						try { localStorage.setItem("ft_logo_custom", url); }
+						catch (e) { say("Couldn't save. Your browser may be blocking storage.", "err"); return; }
+						apply(url);
+					};
+					img.src = url;
+				};
+				reader.readAsDataURL(f);
+			});
 			render();
 		})();
 	</script>
@@ -515,10 +509,7 @@
 			}
 			// get local settings
 			list.forEach((key) => {
-				const elem = $(`#${key}`);
-				const saved = localStorage.getItem(key);
-				const value = saved === null ? elem.attr("data-default") : saved;
-				show(key, elem.prop("tagName") == "SELECT" ? value : value == "true");
+				show(key, localStorage.getItem(key) == "true");
 			});
 		});
 
@@ -532,7 +523,7 @@
 				elem.val() : elem.prop("checked");
 
 			if (elem.attr("data-local") == "true") {
-				if (elem.attr("id") == "DARK_MODE" && typeof toggleDarkMode == "function") toggleDarkMode(value);
+				if (elem.attr("id") == "DARK_MODE" && typeof toggleDarkMode == "function") toggleDarkMode();
 				localStorage.setItem(setting, value);
 			} else {
 				$.post("/api/settings/update", { setting, value })
@@ -555,48 +546,5 @@
 				elem.prop("checked", value);
 			}
 		}
-	</script>
-	<script>
-		(function () {
-			var themes = [
-				["custom", "Comedy World"], ["action", "Lil' Peepz"], ["business", "Business Friendly"],
-				["retro", "Cartoon Classics"], ["politics2", "White Houserz"], ["stick", "Stick Figure"],
-				["anime", "Anime"], ["ninjaanime", "Ninja Anime"], ["spacecitizen", "Space Citizens"],
-				["chibi", "Chibi Peepz"], ["ninja", "Chibi Ninjas"], ["animal", "Lil' Petz World"],
-				["space", "Space Peepz"], ["fullenergy", "Full Energy"], ["politic", "Politics & Celebrity"],
-				["bizmodels", "Business Models"], ["sticklybiz", "Stickly Business"],
-				["christmas", "Holiday & Seasonal"], ["monstermsh", "Monsters Mayhem"],
-				["akon", "AKON"], ["ben10", "Ben 10"], ["botdf", "Blood on the Dance Floor"],
-				["bunny", "It's Happy Bunny"], ["chowder", "Chowder"], ["domo", "Domo"],
-				["monkeytalk", "SuperRica & Rashy"], ["sf", "Street Fighter"],
-				["startrek", "Star Trek Quogs"], ["toonadv", "Toon Adventure"],
-				["underdog", "Underdog"], ["willie", "Willie Nelson"], ["street", "Street"]
-			];
-			var visibility = {};
-			try { visibility = JSON.parse(localStorage.getItem("THEME_VISIBILITY") || "{}") || {}; } catch (e) {}
-			var container = document.getElementById("theme-visibility-options");
-			function save() {
-				localStorage.setItem("THEME_VISIBILITY", JSON.stringify(visibility));
-			}
-			themes.forEach(function (theme) {
-				var label = document.createElement("label");
-				var input = document.createElement("input");
-				input.type = "checkbox";
-				input.checked = visibility[theme[0]] !== false;
-				input.addEventListener("change", function () {
-					visibility[theme[0]] = input.checked;
-					save();
-				});
-				label.append(input, document.createTextNode(theme[1]));
-				container.appendChild(label);
-			});
-			function setAll(enabled) {
-				container.querySelectorAll("input").forEach(function (input) { input.checked = enabled; });
-				themes.forEach(function (theme) { visibility[theme[0]] = enabled; });
-				save();
-			}
-			document.getElementById("themes-enable-all").addEventListener("click", function () { setAll(true); });
-			document.getElementById("themes-disable-all").addEventListener("click", function () { setAll(false); });
-		})();
 	</script>
 </html>

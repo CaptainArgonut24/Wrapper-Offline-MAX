@@ -2,14 +2,15 @@
 set dark mode
 */
 if (localStorage.getItem("DARK_MODE") == "true") {
-	toggleDarkMode(true);
+	toggleDarkMode();
 }
 
-
 function toggleDarkMode() {
-	const root = document.documentElement;
-	const enabled = arguments.length ? Boolean(arguments[0]) : !root.classList.contains("dark");
-	root.classList.toggle("dark", enabled);
+	if ($("html").hasClass("dark")) {
+		$("html").removeClass("dark");
+	} else {
+		$("html").addClass("dark");
+	}
 }
 
 
@@ -38,12 +39,15 @@ window.addEventListener("load", () => {
 /*
 movie uploading
 */
-$(document).on("change", "#file", (event) => {
+$("#file").on("change", (event) => {
 	event.preventDefault();
 	const file = event.target.files[0];
-	if (!file) return;
-	const isStarter = document.getElementById("is-starter").checked;
-	event.target.value = "";
+	/** @type {Element} */
+	const isStarter = event.target.nextElementSibling.checked;
+	/*if (file.type !== "application/x-zip-compressed" || file.type !== "application/zip") {
+		alert("Bastard");
+		return;
+	}*/
 
 	let b = new FormData();
 	b.append("import", file);
@@ -56,10 +60,9 @@ $(document).on("change", "#file", (event) => {
 		contentType: false,
 		dataType: "json"
 	})
-		.done((res) => window.location.href = isStarter ? "/videos?type=starter" : "/go_full?movieId=" + encodeURIComponent(res.id))
-		.fail((xhr, status, error) => {
-			console.error("Upload failed:", status, error, xhr.responseText);
-			alert((isStarter ? "Starter" : "Video") + " upload failed. See the console for more details.");
+		.done((res) => window.location.href = "/go_full?movieId=" + res.id)
+		.fail(() => {
+			alert("Movie upload failed. See the console for more details.");
 		});
 });
 

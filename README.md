@@ -1,16 +1,9 @@
-# Goanimate Local
+# Wrapper-Offline-MAX
 
 ## Getting started
 
 The app opens on the home page. Select **Start** to open your video list,
 where you can manage videos or create a new one.
-
-Use **Upload** to import a video or starter ZIP. Uploaded starters appear
-under **Starters** in the video list.
-
-Open **Settings** to choose the header logo and configure video-list order,
-layout, compact cards, dark mode, default theme, and theme visibility. Open
-**My Library** to upload, download, filter, and delete local assets.
 
 ## Text-to-speech
 

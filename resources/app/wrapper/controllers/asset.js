@@ -36,25 +36,17 @@ function escapeXml(value) {
 delete
 */
 group.route("POST", "/api_v2/asset/delete/", (req, res) => {
-	const id = req.body?.data?.id || req.body?.data?.starter_id || req.body?.id;
+	const id = req.body?.data?.id || req.body?.data?.starter_id;
 	if (!id) {
 		res.statusCode = 400;
 		res.json({ status: "error" });
 		return;
 	}
 
-	const asset = DB.get("assets", id);
-	if (!asset) {
-		res.statusCode = 404;
-		res.json({ status: "error" });
-		return;
-	}
-	try {
-		Asset.delete(id);
+	if (!DB.delete("assets", id)) {
 		res.json({ status: "ok" });
-	} catch (error) {
-		console.error("Controllers.asset#delete error:", error);
-		res.statusCode = 500;
+	} else {
+		res.statusCode = 404;
 		res.json({ status: "error" });
 	}
 });

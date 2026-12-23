@@ -9,9 +9,6 @@
 
 		<link href="/pages/css/fonts.css"
 		rel="stylesheet">
-		<style>
-			.site-logo img { display: block; width: 130px; height: 40px; object-fit: contain; }
-		</style>
 
         <link href="http://localhost:4343/static/ad44370a650793d9/go/css/bootstrap/bootstrap.min.css"
         rel="stylesheet" type="text/css" />
@@ -39,11 +36,19 @@
                 </div>
                 <div class="container site-header-inside">
                     <a class="site-logo" href="http://localhost:4343"
-                    title="Goanimate Local">
-                        <img id="logo" data-brand-logo alt="Goanimate Local" src="http://localhost:4343/pages/img/logo.png"
+                    title="GoAniVault">
+                        <img id="logo" alt="Make a Video Offline " src="http://localhost:4343/pages/img/logo.png"
                         />
                     </a>
-                    <script src="/pages/js/branding.js"></script>
+                    <script>
+                        /* use the logo chosen in Settings (saved in this browser) */
+                        (function () {
+                            try {
+                                var v = localStorage.getItem("ft_logo");
+                                if (v && (/^\/pages\/img\/[^"'<>?#\\]+\.(png|jpe?g|svg)$/i.test(v) || /^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v) || /^https:\/\/[^\s"'<>\\]+$/i.test(v))) document.getElementById("logo").src = v;
+                            } catch (e) {}
+                        })();
+                    </script>
                     <div class="pull-right">
                         <ul id="top-nav" class="top-nav">
                             <li>
@@ -55,8 +60,8 @@
                             </li>
                         </ul>
                         <div class="top-nav-vm-btn">
-                            <a class="btn btn-orange pull-left" id="default-theme-start" href="/go_full?tray=custom">
-                                Start
+                            <a class="btn btn-orange pull-left" href="http://localhost:4343/create">
+                                Create
                             </a>
                         </div>
                     </div>
@@ -1314,26 +1319,6 @@
 		const params = new URLSearchParams(window.location.search);
 		// default to all themes
 		const filter = params.get("filter") || "vl";
-		var themeVisibility = {};
-		try {
-			themeVisibility = JSON.parse(localStorage.getItem("THEME_VISIBILITY") || "{}") || {};
-		} catch (e) {}
-		var themeIds = [
-			"custom", "action", "business", "retro", "politics2", "stick", "anime",
-			"ninjaanime", "spacecitizen", "chibi", "ninja", "animal", "space",
-			"fullenergy", "politic", "bizmodels", "sticklybiz", "christmas",
-			"monstermsh", "akon", "ben10", "botdf", "bunny", "chowder", "domo",
-			"monkeytalk", "sf", "startrek", "toonadv", "underdog", "willie", "street"
-		];
-		var savedDefaultTheme = localStorage.getItem("DEFAULT_THEME") || "custom";
-		if (themeIds.indexOf(savedDefaultTheme) < 0) savedDefaultTheme = "custom";
-		$("#default-theme-start").attr("href", "/go_full?tray=" + encodeURIComponent(savedDefaultTheme));
-		document.querySelectorAll(".theme").forEach(function (card) {
-			var links = card.querySelectorAll('a[href*="tray="]');
-			if (!links.length) return;
-			var match = links[0].getAttribute("href").match(/[?&]tray=([^&]+)/);
-			if (match && themeVisibility[match[1]] === false) card.hidden = true;
-		});
 		if (filter == "cc") {
 			$(".theme").not("[data-has-cc]").hide();
 		}
@@ -1449,7 +1434,7 @@
             <script src="http://localhost:4343/static/ad44370a650793d9/go/js/video_maker.js">
             </script>
         </div>
-    <!-- Behavior patch: keeps the theme chooser behavior intact while adding local preferences. -->
+    <!-- GoAniVault behavior patch: add this block immediately before </body>. It leaves the original page markup and styling untouched. -->
 <style>
 #cc-upsell-overlay{display:none;position:fixed;inset:0;z-index:20000;background:rgba(0,0,0,.62);padding:24px 12px;overflow:auto;font-family:Arial,sans-serif}
 #cc-upsell-overlay.open{display:flex;align-items:center;justify-content:center}

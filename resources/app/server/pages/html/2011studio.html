@@ -82,8 +82,16 @@
 	<body class="en_US">
 		<div class="wrap">
 			<div class="top">
-				<a class="logo" href="/" title="Goanimate Local"><img id="logo" data-brand-logo alt="Goanimate Local" src="/pages/img/logo.png"/></a>
-				<script src="/pages/js/branding.js"></script>
+				<a class="logo" href="/" title="GoAniVault"><img id="logo" alt="GoAniVault" src="/pages/img/logo.png"/></a>
+				<script>
+					/* use the logo chosen in Settings (saved in this browser) */
+					(function () {
+						try {
+							var v = localStorage.getItem("ft_logo");
+							if (v && (/^\/pages\/img\/[^"'<>?#\\]+\.(png|jpe?g|svg)$/i.test(v) || /^data:image\/(png|jpeg|svg\+xml);base64,[A-Za-z0-9+\/=]+$/.test(v) || /^https:\/\/[^\s"'<>\\]+$/i.test(v))) document.getElementById("logo").src = v;
+						} catch (e) {}
+					})();
+				</script>
 				<div class="navbar">
 					<a href="/">Your Videos</a>
 					<span class="sep"></span>

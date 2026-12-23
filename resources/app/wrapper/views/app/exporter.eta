@@ -26,8 +26,6 @@
 			</div>
 			<%~ it.object(it.attrs, it.params) %>
 		</main>
-		<%~ includeFile("../includes/footer", { env: it.env }) %>
-	<script src="/pages/js/branding.js"></script>
 	</body>
 
 	<script>

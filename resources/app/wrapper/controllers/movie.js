@@ -102,41 +102,36 @@ group.route("GET", /\/api\/movie\/delete\/([^/]+)$/, async (req, res) => {
 /*
 upload
 */
-group.route("POST", "/api/movie/upload", async (req, res) => {
+group.route("POST", "/api/movie/upload", (req, res) => {
 	const file = req.files.import;
-	const isStarter = req.body.is_starter === "true";
+	const isStarter = req.body.is_starter;
 	if (typeof file == "undefined") {
 		console.warn("Controllers.movie#upload attempted without a file.");
 		res.statusCode = 400;
 		return res.json({ msg: "No file." });
 	}
 
-	const path = file.filepath;
-	try {
-		const buffer = fs.readFileSync(path);
-		if (
-			file.mimetype !== "application/x-zip-compressed" &&
-			file.mimetype !== "application/zip" &&
-			!buffer.slice(0, 4).equals(
-				Buffer.from([0x50, 0x4b, 0x03, 0x04])
-			)
-		) {
-			console.warn("Controllers.movie#upload attempted with invalid file.");
-			res.statusCode = 400;
-			return res.json({ msg: "Movie is not a zip." });
-		}
+	const path = file.filepath, buffer = fs.readFileSync(path);
+	if (
+		file.mimetype !== "application/x-zip-compressed" &&
+		file.mimetype !== "application/zip" &&
+		!buffer.slice(0, 4).equals(
+			Buffer.from([0x50, 0x4b, 0x03, 0x04])
+		)
+	) {
+		console.warn("Controllers.movie#upload attempted with invalid file.");
+		res.statusCode = 400;
+		return res.json({ msg: "Movie is not a zip." });
+	}
 
-		const id = await Movie.upload(buffer, isStarter);
+	Movie.upload(buffer, isStarter).then((id) => {
+		fs.unlinkSync(path);
 		res.json({ id: id });
-	} catch (err) {
+	}).catch((err) => {
 		console.error("Controllers.movie#upload error:", err);
 		res.statusCode = 500;
 		res.json({ msg: null });
-	} finally {
-		fs.unlink(path, (err) => {
-			if (err) console.error("Controllers.movie#upload cleanup error:", err);
-		});
-	}
+	});
 });
 
 /*
