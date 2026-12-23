@@ -1,5 +1,5 @@
 /*
-GoAniVault
+Wrapper Offline: MAX
 License: MIT
 */
 // assign config and env.json stuff to process.env
@@ -70,7 +70,7 @@ const createWindow = () => {
 	mainWindow = new BrowserWindow({
 		width: 1200,
 		height: 700,
-		title: "GoAniVault",
+		title: "Wrapper Offline: MAX",
 		icon: path.join(__dirname, "./server/favicon.ico"),
 		webPreferences: {
 			plugins: true,

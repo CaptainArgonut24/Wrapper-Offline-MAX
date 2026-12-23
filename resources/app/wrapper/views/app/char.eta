@@ -32,6 +32,12 @@
 			<% } %>
 		}
 
+		<% if (it.dark) { %>
+		/* Character Creator dark mode (same palette as dark-mode.css) */
+		:root { --page-bg: #12161b; color-scheme: dark; }
+		html, body { background: #12161b !important; color: #eef2f6 !important; }
+		<% } %>
+
 		<% if (!it.isExternal) { %>
 		/* Only the top bar and footer are styled here. The editor sits in a plain
 		   <main> exactly as in the original template, so global.css / flash.css
@@ -43,6 +49,12 @@
 		.cc_top a.cc_make:hover { background: #c75220; }
 		.cc_foot { width: 100%; margin: 0; padding: 14px 20px; box-sizing: border-box; background: #1c1c1c; color: #eee; text-align: center; font-size: 14px; }
 		.cc_foot a { color: #5da9ff; }
+		<% if (it.dark) { %>
+		.cc_top, .cc_foot { background: #0f1114; }
+		.cc_top a.cc_make { background: #d96826; }
+		.cc_foot { color: #aeb8c4; }
+		.cc_foot a { color: #ff9a4d; }
+		<% } %>
 		@media (max-width: 700px) {
 			.cc_top { padding: 0 12px; }
 			.cc_top a.cc_make { padding: 0 14px; }
@@ -77,7 +89,7 @@
 		</main>
 
 		<div class="cc_foot">
-			GoAniVault &middot; <a href="/videos">Your Videos</a> | <a href="/go_full">Make a Video</a>
+			Wrapper Offline: MAX &middot; <a href="/videos">Your Videos</a> | <a href="/go_full">Make a Video</a>
 		</div>
 	<% } %>
 </body>

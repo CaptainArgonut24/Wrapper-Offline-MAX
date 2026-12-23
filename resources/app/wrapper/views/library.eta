@@ -4,7 +4,7 @@
 	<meta charset="UTF-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<script src="/pages/js/dark-mode.js"></script>
-	<title>My Library - Goanimate Local</title>
+	<title>My Library - Wrapper Offline: MAX</title>
 	<link rel="icon" href="/favicon.ico"/>
 	<link rel="stylesheet" href="/pages/css/global.css"/>
 	<script src="/pages/js/jquery.js"></script>

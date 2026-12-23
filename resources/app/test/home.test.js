@@ -16,7 +16,7 @@ describe("Home and video list", () => {
 
 	it("shows Start links to the video list on the home page", async () => {
 		const res = await request(server.server).get("/").expect(200);
-		assert.match(res.text, /<title>GoAniVault \| Create animated videos<\/title>/);
+		assert.match(res.text, /<title>Wrapper Offline: MAX \| Create animated videos<\/title>/);
 		assert.match(res.text, /<a class="button" href="\/videos">Start<\/a>/);
 	});
 
@@ -45,6 +45,35 @@ describe("Home and video list", () => {
 		}
 		const settings = await request(server.server).get("/settings").expect(200);
 		assert.match(settings.text, /id="DARK_MODE" data-local="true"/);
+	});
+
+	it("switches the video maker and character creator to dark separately", async () => {
+		const agent = request(server.server);
+		const settings = await agent.get("/settings").expect(200);
+		assert.match(settings.text, /type="checkbox" id="DARK_VIDEO_MAKER"/);
+		assert.match(settings.text, /type="checkbox" id="DARK_CHARACTER_CREATOR"/);
+
+		const { body: before } = await agent.get("/api/settings/list").expect(200);
+		const set = (setting, value) => agent.post("/api/settings/update").type("form").send({ setting, value }).expect(200);
+		const check = async (studioDark, charDark) => {
+			await set("DARK_VIDEO_MAKER", studioDark);
+			await set("DARK_CHARACTER_CREATOR", charDark);
+			for (const [url, name, dark] of [["/go_full", "go_full", studioDark], ["/cc", "cc", charDark], ["/cc_browser", "browser", charDark]]) {
+				const { text } = await agent.get(url).expect(200);
+				const file = `/${name}${dark ? "_DARK" : ""}.swf`;
+				assert.ok(text.includes(file), `${url} should load ${file}`);
+				assert.equal(text.includes("_DARK.swf"), dark, `${url} dark: ${dark}`);
+				assert.equal(text.includes("#12161b"), dark, `${url} page colors`);
+			}
+		};
+		try {
+			await check(false, false);
+			await check(true, false);
+			await check(false, true);
+		} finally {
+			await set("DARK_VIDEO_MAKER", before.DARK_VIDEO_MAKER);
+			await set("DARK_CHARACTER_CREATOR", before.DARK_CHARACTER_CREATOR);
+		}
 	});
 
 	it("keeps Whiteboard video creation available without its broken character creator", async () => {

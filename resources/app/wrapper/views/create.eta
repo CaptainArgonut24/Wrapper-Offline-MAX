@@ -39,8 +39,8 @@
                 </div>
                 <div class="container site-header-inside">
                     <a class="site-logo" href="http://localhost:4343"
-                    title="GoAniVault">
-                        <img id="logo" alt="Make a Video Offline " src="http://localhost:4343/pages/img/logo.png"
+                    title="Wrapper Offline: MAX">
+                        <img id="logo" alt="Wrapper Offline: MAX" src="http://localhost:4343/pages/img/logo.png"
                         />
                     </a>
                     <script>

@@ -101,7 +101,7 @@
 				main { flex-direction: column; min-height: 0; }
 				.ft_right { flex-basis: auto; }
 			}
-			/* GoAniVault Legacy landing-page styling; existing API actions remain intact. */
+			/* Wrapper Offline: MAX Legacy landing-page styling; existing API actions remain intact. */
 			body { font-family: "Arial", "Helvetica Neue", sans-serif; color:#333; background:#fff; }
 			.legacy-strip { height:42px; display:flex; align-items:center; justify-content:center; background:#ffdf78; color:#67522a; font-size:13px; letter-spacing:.2px; }
 			.legacy-hero { min-height:248px; box-sizing:border-box; padding:25px max(6%, calc((100vw - 1120px)/2)); display:flex; align-items:center; justify-content:space-between; gap:35px; color:#fff; background:linear-gradient(120deg,#08a8cc 0%,#0799ba 55%,#007f9f 100%); overflow:hidden; }
@@ -185,7 +185,7 @@
 	<body>
 		<%~ includeFile("./includes/header", { env: it.env, active: "videos" }) %>
 
-		<section class="legacy-strip" id="welcome_message">Welcome to the GoAniVault video list!</section>
+		<section class="legacy-strip" id="welcome_message">Welcome to the Wrapper Offline: MAX video list!</section>
 		<section class="legacy-hero">
 			<div class="legacy-copy">
 				<h2>MAKE VIDEOS FASTER</h2>
@@ -261,7 +261,7 @@
 				</div>
 				<div class="links_box" id="links_box" hidden><h3>Links</h3><ul id="links_list"></ul></div>
 				<div class="welcome">
-					<p>Welcome to GoAniVault, version 1.3.5! Feel free to create any video you desire. Keep in mind that some voices may not work due to server shutdowns or website timeouts. Please note that you should not host this on EvenNode (or similar services), or you may face a DMCA takedown notice from Vyond.</p>
+					<p>Welcome to Wrapper Offline: MAX, version 1.3.5! Feel free to create any video you desire. Keep in mind that some voices may not work due to server shutdowns or website timeouts. Please note that you should not host this on EvenNode (or similar services), or you may face a DMCA takedown notice from Vyond.</p>
 				</div>
 			</aside>
 		</main>
@@ -307,7 +307,7 @@
 	<script>
 		(function () {
 			var welcomeMessages = [
-				"Welcome to the GoAniVault video list!",
+				"Welcome to the Wrapper Offline: MAX video list!",
 				"Ready to bring your ideas to life?",
 				"Your next story starts here!",
 				"Lights, camera, animation!",

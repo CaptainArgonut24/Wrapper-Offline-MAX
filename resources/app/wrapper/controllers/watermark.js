@@ -67,7 +67,7 @@ group.route("POST", "/goapi/getMovieInfo/", (req, res) => {
 				(() => {
 					const defaultW = DB2.select().DEFAULT_WATERMARK;
 					return defaultW == "default" || defaultW == "wix" ?
-						// return nothing for the GoAnimate watermark
+						// return nothing for the Wrapper Offline: MAX watermark
 						"" :
 						`<watermark style="${defaultW}"/>`
 				})() :

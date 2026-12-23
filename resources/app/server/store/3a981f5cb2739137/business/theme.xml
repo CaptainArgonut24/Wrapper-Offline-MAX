@@ -113137,7 +113137,7 @@ awareness]]></text>
 			<subcat>2h</subcat>
 		</category-list>
 	</starter>
-	<starter id="0pHH-WrskRNI" numScene="1" title="Text - Default" thumbnail="/stock_thumbs/278841979.jpg" enc_asset_id="0tkTvtxum130iuQ0JDOFAuw" itemRef="/alvin-dev/asset/63122" category="text">
+	<starter id="0pHH-WrskRNI" default="Y" numScene="1" title="Text - Default" thumbnail="/stock_thumbs/278841979.jpg" enc_asset_id="0tkTvtxum130iuQ0JDOFAuw" itemRef="/alvin-dev/asset/63122" category="text">
 		<film copyable="0" duration="300.0" published="0" pshare="0" isWide="1">
 			<meta>
 				<title>Text - Default</title>

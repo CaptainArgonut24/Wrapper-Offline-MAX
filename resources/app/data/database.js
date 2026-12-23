@@ -14,6 +14,8 @@ module.exports = class GoDatabase {
 				IS_WIDE: "1", // Sets the video player to 16:9.
 				SAVE_LOG_FILES: false, // what do you think
 				HIDE_NAVBAR: true, // what do you think
+				DARK_VIDEO_MAKER: false, // Loads the dark copy of the video maker (go_full_DARK.swf).
+				DARK_CHARACTER_CREATOR: false, // Loads the dark copies of the character creator (cc_DARK.swf, browser_DARK.swf).
 				GOEXPORT_PATH: "",
 				GOEXPORT_PYTHON: "python",
 			};

@@ -1,4 +1,4 @@
-/* GoAniVault site themes
+/* Wrapper Offline: MAX site themes
    - Gradient themes, solid color themes, and an optional background image
      (https link, /pages/img path, or an uploaded file)
    - Saved in this browser (localStorage). Only active while "Custom themes" is switched on in Settings.

@@ -4,7 +4,7 @@
 	<meta charset="UTF-8"/>
 	<meta name="viewport" content="width=device-width, initial-scale=1"/>
 	<script src="/pages/js/dark-mode.js"></script>
-	<title>GoAniVault | Create animated videos</title>
+	<title>Wrapper Offline: MAX | Create animated videos</title>
 	<link rel="icon" href="/favicon.ico"/>
 	<style>
 		* { box-sizing: border-box; }
@@ -49,16 +49,16 @@
 <body>
 	<header class="top">
 		<div class="top-inner">
-			<a class="logo" href="/" aria-label="GoAniVault home"><img src="/pages/img/logo.png" alt="GoAniVault"/></a>
+			<a class="logo" href="/" aria-label="Wrapper Offline: MAX home"><img src="/pages/img/logo.png" alt="Wrapper Offline: MAX"/></a>
 			<nav aria-label="Main navigation"><a class="button" href="/videos">Start</a></nav>
 		</div>
 	</header>
 	<main>
 		<section class="hero">
 			<h1>Bring your stories to life</h1>
-			<p>Create animated videos with GoAniVault.</p>
+			<p>Create animated videos with Wrapper Offline: MAX.</p>
 			<div class="device">
-				<div class="screen"><img src="/pages/img/themes/business.png" alt="An animated scene from GoAniVault"/></div>
+				<div class="screen"><img src="/pages/img/themes/business.png" alt="An animated scene from Wrapper Offline: MAX"/></div>
 			</div>
 			<div class="device-base"></div>
 		</section>

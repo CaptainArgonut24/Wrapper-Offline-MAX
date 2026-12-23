@@ -81,6 +81,31 @@
 			body #previewer a.close-button { color: #333 !important; font-size: 30px !important; top: 14px !important; right: 24px !important; }
 			body #previewer a.close-button:hover { color: #000 !important; }
 
+			<% if (it.dark) { %>
+			/* ===== Video Maker dark mode (same palette as dark-mode.css) ===== */
+			html, body { background: #12161b !important; color: #eef2f6 !important; color-scheme: dark; }
+			body #importer { background: #1c2229 !important; color: #aeb8c4 !important; border-color: #343d48 !important; }
+			body #importer #import_head { background: #0f1114 !important; border-color: #343d48 !important; }
+			body #importer #import_head .btn_primary { background: #d96826 !important; border-color: #d96826 !important; color: #fff !important; }
+			body #importer #import_head .help-icon { background: #343d48; color: #eef2f6; }
+			body #importer #import_head .close_button { color: #aeb8c4; }
+			body #importer #import_head .close_button:hover { color: #fff; }
+			#importer-dropzone, #importer-dropzone .drag-title { color: #eef2f6; }
+			#importer-dropzone svg { opacity: .7; }
+			#importer-supported { color: #aeb8c4; border-color: #343d48; }
+			#importer-supported b, #importer-supported li::marker { color: #eef2f6; }
+			body #previewer .popup_inside, body #cc_window .popup_inside { background: #1c2229 !important; color: #eef2f6 !important; border: 1px solid #343d48 !important; }
+			body #previewer .popup_heading, body #cc_window .popup_heading { background: #0f1114 !important; color: #eef2f6 !important; border-bottom: 1px solid #343d48 !important; }
+			body #previewer .buttons { background: #1c2229 !important; border-top: 1px solid #343d48 !important; }
+			body #previewer .buttons .btn_popup { background: #252d36 !important; border: 1px solid #343d48 !important; }
+			body #previewer .buttons .btn_popup:hover { background: #343d48 !important; }
+			body #previewer .buttons .btn_primary, body #cc_window .buttons .btn_primary { background: #d96826 !important; border-color: #d96826 !important; }
+			body #previewer .buttons .btn_primary:hover, body #cc_window .buttons .btn_primary:hover { background: #e67a39 !important; }
+			body #previewer a.close-button { color: #aeb8c4 !important; }
+			body #previewer a.close-button:hover { color: #fff !important; }
+			body #cc_window #cc-iframe { background: #12161b; }
+			<% } %>
+
 		</style>
 		<script src="/pages/js/jquery.js"></script>
 		<script src="/pages/js/filesize.js"></script>

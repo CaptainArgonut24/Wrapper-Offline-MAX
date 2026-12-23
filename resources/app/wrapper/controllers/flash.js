@@ -4,6 +4,9 @@ const httpz = require("@octanuary/httpz");
 const { SWF_URL, STORE_URL, CLIENT_URL } = process.env;
 const group = new httpz.Group();
 
+/** path of an editor swf, or of its dark copy */
+const swfUrl = (name, dark) => `${SWF_URL}/${name}${dark ? "_DARK" : ""}.swf`;
+
 // themelist page
 group.route("GET", "/create", (req, res) => {
 	const { TRUNCATED_THEMELIST } = DB.select();
@@ -14,6 +17,7 @@ group.route("GET", "/pages/html/2011studio.html", (req, res) => {
 });
 // flash pages
 group.route("GET", "/cc", async (req, res) => {
+	const { DARK_CHARACTER_CREATOR: dark } = DB.select();
 	let flashvars = {
 		appCode: "go",
 		ctc: "go",
@@ -40,9 +44,10 @@ group.route("GET", "/cc", async (req, res) => {
 		delete flashvars.bs;
 	}
 	res.render("app/char", {
+		dark,
 		title: "Character Creator",
 		attrs: {
-			data: SWF_URL + "/cc.swf",
+			data: swfUrl("cc", dark),
 			type: "application/x-shockwave-flash", 
 			id: "char_creator", 
 			width: "960", 
@@ -52,13 +57,14 @@ group.route("GET", "/cc", async (req, res) => {
 		params: {
 			flashvars,
 			allowScriptAccess: "always",
-			movie: SWF_URL + "/cc.swf",
+			movie: swfUrl("cc", dark),
 		},
 		isExternal: req.query.external || false,
 		object: toObjectString
 	});
 });
 group.route("GET", "/cc_browser", async (req, res) => {
+	const { DARK_CHARACTER_CREATOR: dark } = DB.select();
 	let flashvars = {
 		appCode: "go",
 		ctc: "go",
@@ -78,9 +84,10 @@ group.route("GET", "/cc_browser", async (req, res) => {
 	};
 	Object.assign(flashvars, req.query);
 	res.render("app/char", {
+		dark,
 		title: "Character Browser",
 		attrs: {
-			data: SWF_URL + "/browser.swf",
+			data: swfUrl("browser", dark),
 			type: "application/x-shockwave-flash", 
 			id: "char_creator", 
 			width: "100%", 
@@ -90,14 +97,14 @@ group.route("GET", "/cc_browser", async (req, res) => {
 		params: {
 			flashvars,
 			allowScriptAccess: "always",
-			movie: SWF_URL + "/cc.swf",
+			movie: swfUrl("cc", dark),
 		},
 		isExternal: req.query.external || false,
 		object: toObjectString
 	});
 });
 group.route("GET", "/go_full", async (req, res) => {
-	const { IS_WIDE } = DB.select();
+	const { IS_WIDE, DARK_VIDEO_MAKER: dark } = DB.select();
 	let flashvars = {
 		appCode: "go",
 		collab: 0,
@@ -119,8 +126,9 @@ group.route("GET", "/go_full", async (req, res) => {
 	};
 	Object.assign(flashvars, req.query);
 	res.render("app/studio", {
+		dark,
 		attrs: {
-			data: SWF_URL + "/go_full.swf",
+			data: swfUrl("go_full", dark),
 			type: "application/x-shockwave-flash", width: "100%", height: "100%",
 		},
 		params: {

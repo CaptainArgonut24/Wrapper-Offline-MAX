@@ -197,6 +197,18 @@
 					</div>
 
 					<div class="srow">
+						<label class="s_label" for="DARK_VIDEO_MAKER">Video Maker dark mode</label>
+						<div class="s_desc">Use dark colors in the Video Maker.<br/><i>Applies the next time you open it.</i></div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="DARK_VIDEO_MAKER"></div>
+					</div>
+
+					<div class="srow">
+						<label class="s_label" for="DARK_CHARACTER_CREATOR">Character Creator dark mode</label>
+						<div class="s_desc">Use dark colors in the Character Creator and character browser.<br/><i>Applies the next time you open it.</i></div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="DARK_CHARACTER_CREATOR"></div>
+					</div>
+
+					<div class="srow">
 						<div class="s_label">Custom themes</div>
 						<div class="s_desc">Turn this on to pick a gradient or solid color theme, or set your own background image.<br/><i>Does not apply in the Video Maker or Character Creator.</i></div>
 						<div class="s_ctl"><input class="setting" type="checkbox" id="THEMES_ENABLED" data-local="true"></div>
@@ -211,12 +223,12 @@
 					<h2 class="sec_title">Video Maker</h2>
 
 					<div class="srow">
-						<div class="s_label">GoAnimate watermark</div>
-						<div class="s_desc">The Video Player has 4 choices for GoAnimate watermarks.</div>
+						<div class="s_label">Wrapper Offline: MAX watermark</div>
+						<div class="s_desc">The Video Player has 4 choices for Wrapper Offline: MAX watermarks.</div>
 						<div class="s_ctl"><select class="setting" id="DEFAULT_WATERMARK">
-								<option value="default">GoAnimate</option>
+								<option value="default">Wrapper Offline: MAX</option>
 								<option value="twoLines">Go Make Your Own</option>
-								<option value="g4s">GoAnimate For Schools</option>
+								<option value="g4s">Wrapper Offline: MAX For Schools</option>
 								<option value="freeTrial">Free Trial</option>
 							</select></div>
 					</div>
