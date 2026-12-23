@@ -81,19 +81,6 @@
 			body #previewer a.close-button { color: #333 !important; font-size: 30px !important; top: 14px !important; right: 24px !important; }
 			body #previewer a.close-button:hover { color: #000 !important; }
 
-			body .voice-vendor-ad { display: block !important; flex: 0 0 133px; width: 133px; height: 100%; overflow-y: auto !important; background: #262626; box-sizing: border-box; padding: 0 4px; }
-			.voice-vendor-ad .close { height: 45px; text-align: right; }
-			.voice-vendor-ad .close a { color: #888; font-size: 16px; text-decoration: none; line-height: 28px; }
-			.vv-header { height: 370px; display: flex; align-items: flex-end; justify-content: center; text-align: center;
-				background: linear-gradient(#ffa21f, #ff8a00); color: #222; font: 700 24px/1.15 Arial, sans-serif; padding-bottom: 30px; box-sizing: border-box; }
-			.vv-header small { display: block; font-size: 16px; margin-top: 8px; }
-			#studio-voice-vendor-container { background: #fff; padding: 30px 3px 12px; }
-			#studio-voice-vendor-container ul { list-style: none; margin: 0; padding: 0; }
-			#studio-voice-vendor-container li { margin-bottom: 20px; }
-			#studio-voice-vendor-container img { display: block; width: 100%; }
-			.sperator { border: 0; border-top: 1px solid #ddd; margin: 36px 0 8px; }
-			.voiceover-tips { color: #0a8fa6; font: 11px Arial, sans-serif; text-decoration: none; white-space: nowrap; }
-			.lightbulb { display: inline-block; width: 9px; height: 12px; border-radius: 50%; background: #1fb0c8; margin-right: 4px; vertical-align: middle; }
 		</style>
 		<script src="/pages/js/jquery.js"></script>
 		<script src="/pages/js/filesize.js"></script>
@@ -145,20 +132,6 @@
 			<%~ it.object(it.attrs, it.params) %>
 		</main>
 
-		<div class="voice-vendor-ad" id="voice-vendor-ad">
-			<div class="close"><a href="#" onclick="return hideVoiceAdWidget()">&times;</a></div>
-			<div class="vv-header"><span>Grab Pro Voices <small>For Your Video!</small></span></div>
-			<div id="studio-voice-vendor-container">
-				<ul>
-					<li><a id="voice-vendor-vb" target="_blank" rel="noopener" href="https://voicebunny.com/"><img src="/pages/img/voice/voicebunny.png" alt="VoiceBunny"/></a></li>
-					<li><a id="voice-vendor-iw" target="_blank" rel="noopener" href="https://www.voicearchive.com/"><img src="/pages/img/voice/voicearchive.png" alt="VoiceArchive"/></a></li>
-					<li>
-						<hr class="sperator"/>
-						<a class="voiceover-tips" target="_blank" rel="noopener" href="#"><span><i class="lightbulb"></i>Voiceover Tips &gt;</span></a>
-					</li>
-				</ul>
-			</div>
-		</div>
 		</div>
 		<div id="cc_window" style="display:none">
 			<div class="popup_inside">
@@ -247,14 +220,6 @@
 				};
 			}
 
-			/* Voice vendor banner: shows on every load; the x only hides it for this page view */
-			/* The banner CSS uses !important, so hide it with an !important inline style too */
-			window.hideVoiceAdWidget = function () {
-				var el = document.getElementById("voice-vendor-ad");
-				if (el) el.style.setProperty("display", "none", "important");
-				return false;
-			};
-
 			/* Preview popup: Esc or a click on the dark backdrop closes it */
 			document.addEventListener("keydown", function (e) {
 				var p = document.getElementById("previewer");
@@ -317,7 +282,7 @@
 						return sel + ": " + Math.round(r.width) + "x" + Math.round(r.height) + " display=" + cs.display;
 					}
 					return ["window: " + innerWidth + "x" + innerHeight,
-						dim("#studio-layout"), dim("#studio-layout > main"), dim("#voice-vendor-ad"),
+						dim("#studio-layout"), dim("#studio-layout > main"),
 						dim("#previewer"), dim("#previewer .popup_inside"), dim("#previewer .preview_stage"), dim("#preview_player"), dim("#previewer ruffle-player"),
 						dim("main object"), dim("main embed"), dim("main ruffle-player"), dim("main ruffle-object"),
 						dim("#cc_window"), dim("#cc-iframe"),
