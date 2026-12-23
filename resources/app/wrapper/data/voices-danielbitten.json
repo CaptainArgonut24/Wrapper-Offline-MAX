@@ -1,0 +1,16 @@
+{
+  "voices": {
+    "james": { "country": "US", "language": "en", "gender": "M", "source": "star", "arg": "VW James", "desc": "James" },
+    "kate": { "country": "US", "language": "en", "gender": "F", "source": "star", "arg": "VW Kate", "desc": "Kate" },
+    "heather": { "country": "GB", "language": "en", "gender": "F", "source": "star", "arg": "CereVoice Heather English Scotland", "desc": "Heather" },
+    "mairi": { "country": "GB", "language": "en", "gender": "F", "source": "star", "arg": "CereVoice Mairi English Scotland", "desc": "Mairi" },
+    "julie": { "country": "US", "language": "en", "gender": "F", "source": "ispeech2", "arg": "usenglishfemale", "desc": "Julie" },
+    "paul": { "country": "US", "language": "en", "gender": "M", "source": "ispeech2", "arg": "usenglishmale", "desc": "Paul A" },
+    "bridget": { "country": "GB", "language": "en", "gender": "F", "source": "ispeech2", "arg": "ukenglishfemale", "desc": "Bridget" },
+    "violeta": { "country": "MX", "language": "es", "gender": "F", "source": "ispeech2", "arg": "spanishfemale", "desc": "Violeta" },
+    "misaki": { "country": "JP", "language": "ja", "gender": "F", "source": "ispeech2", "arg": "jpjapanesefemale", "desc": "Misaki A" },
+    "show": { "country": "JP", "language": "ja", "gender": "M", "source": "ispeech2", "arg": "jpjapanesemale", "desc": "Show" },
+    "junwoo": { "country": "KR", "language": "ko", "gender": "M", "source": "ispeech2", "arg": "krkoreanmale", "desc": "Junwoo" },
+    "yumi": { "country": "KR", "language": "ko", "gender": "F", "source": "ispeech2", "arg": "krkoreanfemale", "desc": "Yumi" }
+  }
+}

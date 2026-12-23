@@ -11,6 +11,7 @@ const request = require("supertest");
 const xmldoc = require("xmldoc");
 const max = require("../wrapper/data/voices.json");
 const pro = require("../wrapper/data/voices-pro.json");
+const voicepack = require("../wrapper/data/voices-danielbitten.json");
 const catalog = require("../wrapper/data/voice-catalog");
 const processVoice = require("../wrapper/models/tts");
 const asset = require("../wrapper/models/asset");
@@ -21,29 +22,32 @@ server.add(require("../wrapper/controllers/tts"));
 
 describe("TTS", () => {
 	let originalGet;
+	let originalRequest;
 	let originalSave;
 	let originalDuration;
 
 	beforeEach(() => {
 		originalGet = https.get;
+		originalRequest = https.request;
 		originalSave = asset.save;
 		originalDuration = fileUtil.mp3Duration;
 	});
 
 	afterEach(() => {
 		https.get = originalGet;
+		https.request = originalRequest;
 		asset.save = originalSave;
 		fileUtil.mp3Duration = originalDuration;
 	});
 
 	it("preserves MAX voices and imports every PRO voice with unique numbered names", () => {
-		assert.strictEqual(Object.keys(catalog.voices).length, Object.keys(max.voices).length + Object.keys(pro.voices).length);
+		assert.strictEqual(Object.keys(catalog.voices).length, Object.keys(max.voices).length + Object.keys(pro.voices).length + Object.keys(voicepack.voices).length + 2);
 		for (const [id, voice] of Object.entries(max.voices)) {
 			assert.deepStrictEqual(catalog.voices[id], voice);
 		}
-		const imported = Object.values(catalog.voices).filter(voice => voice.proVoice);
+		const imported = Object.values(catalog.voices).filter(voice => voice.proVoice && voice.desc.includes("(PRO:"));
 		assert.strictEqual(imported.length, Object.keys(pro.voices).length);
-		assert(imported.some(voice => voice.desc === "Zoe 2"));
+		assert(imported.some(voice => /^Zoe \d+ \(PRO:/.test(voice.desc)));
 		assert.strictEqual(new Set(imported.map(voice => voice.desc.toLowerCase())).size, imported.length);
 		const maxNames = new Set(Object.values(max.voices).map(voice => voice.desc.toLowerCase()));
 		assert(imported.every(voice => !maxNames.has(voice.desc.toLowerCase())));
@@ -53,8 +57,98 @@ describe("TTS", () => {
 		const response = await request(server.server).post("/goapi/getTextToSpeechVoices/").send({});
 		const xml = new xmldoc.XmlDocument(response.text);
 		const english = xml.childWithAttribute("id", "en");
-		assert(english.children.some(voice => voice.attr.desc === "Zoe 2"));
+		assert(english.children.some(voice => /^Zoe \d+ \(PRO:/.test(voice.attr.desc)));
 		assert(response.text.includes("AT&amp;T"));
+	});
+
+	it("imports voice-pack entries with distinct source-labelled names", () => {
+		for (const [id, voice] of Object.entries(voicepack.voices)) {
+			const imported = catalog.voices[`danielbitten-${id}`];
+			assert.strictEqual(imported.arg, voice.arg);
+			assert(imported.desc.includes("(DanielBitten:"));
+		}
+		assert(/^James \d+ \(DanielBitten: STAR\)$/.test(catalog.voices["danielbitten-james"].desc));
+		assert(/^Eric \d+ \(PRO: ivona\)$/.test(catalog.voices.eric2.desc));
+		assert(/^Eric \d+ \(ReadLoud\) \(PRO: ivona\)$/.test(catalog.voices.eric_readloud.desc));
+	});
+
+	it("routes DanielBitten iSpeech voices through GoSpeech", async () => {
+		https.get = (options, callback) => {
+			assert.strictEqual(options.hostname, "gospeech.replit.app");
+			const url = new URL(options.path, "https://gospeech.replit.app");
+			assert.strictEqual(url.pathname, "/service/ispeech_makemp3");
+			assert.strictEqual(url.searchParams.get("voice"), "usenglishfemale");
+			assert.strictEqual(url.searchParams.get("text"), "hello & goodbye");
+			const response = Readable.from([Buffer.from("audio")]);
+			response.statusCode = 200;
+			const req = new EventEmitter();
+			req.setTimeout = () => req;
+			process.nextTick(() => callback(response));
+			return req;
+		};
+		const response = await processVoice("danielbitten-julie", "hello & goodbye");
+		response.resume();
+	});
+
+	it("generates LazyPy audio and rejects unexpected audio URLs", async () => {
+		let audioUrl = "https://lazypy.ro/tts/assets/audio/test.mp3";
+		https.request = (options, callback) => {
+			assert.strictEqual(options.hostname, "lazypy.ro");
+			const req = new EventEmitter();
+			req.setTimeout = () => req;
+			req.end = body => {
+				assert.strictEqual(new URLSearchParams(body).get("voice"), "Brian");
+				const response = Readable.from([Buffer.from(JSON.stringify({ success: true, audio_url: audioUrl }))]);
+				response.statusCode = 200;
+				process.nextTick(() => callback(response));
+			};
+			return req;
+		};
+		https.get = (url, callback) => {
+			assert.strictEqual(url.hostname, "lazypy.ro");
+			const response = Readable.from([Buffer.from("audio")]);
+			response.statusCode = 200;
+			const req = new EventEmitter();
+			req.setTimeout = () => req;
+			process.nextTick(() => callback(response));
+			return req;
+		};
+		const response = await processVoice("lazypy-brian", "hello");
+		response.resume();
+		audioUrl = "https://example.com/audio.mp3";
+		await assert.rejects(processVoice("lazypy-brian", "hello"), /unexpected audio URL/);
+	});
+
+	it("converts STAR WAV responses to MP3", async () => {
+		const wav = Buffer.alloc(44 + 16000);
+		wav.write("RIFF", 0);
+		wav.writeUInt32LE(wav.length - 8, 4);
+		wav.write("WAVEfmt ", 8);
+		wav.writeUInt32LE(16, 16);
+		wav.writeUInt16LE(1, 20);
+		wav.writeUInt16LE(1, 22);
+		wav.writeUInt32LE(8000, 24);
+		wav.writeUInt32LE(16000, 28);
+		wav.writeUInt16LE(2, 32);
+		wav.writeUInt16LE(16, 34);
+		wav.write("data", 36);
+		wav.writeUInt32LE(16000, 40);
+		https.get = (options, callback) => {
+			assert.strictEqual(options.hostname, "speech.seedy.cc");
+			const url = new URL(options.path, "https://speech.seedy.cc");
+			assert.strictEqual(url.searchParams.get("voice"), "VW James");
+			const response = Readable.from([wav]);
+			response.statusCode = 200;
+			response.headers = { "content-type": "audio/x-wav" };
+			const req = new EventEmitter();
+			req.setTimeout = () => req;
+			process.nextTick(() => callback(response));
+			return req;
+		};
+		const chunks = [];
+		const output = new Writable({ write(chunk, encoding, done) { chunks.push(chunk); done(); } });
+		await promisify(pipeline)(await processVoice("danielbitten-james", "hello"), output);
+		assert((await originalDuration(Buffer.concat(chunks))) > 0);
 	});
 
 	it("routes imported voices to the PRO provider and saves the resulting audio", async () => {
