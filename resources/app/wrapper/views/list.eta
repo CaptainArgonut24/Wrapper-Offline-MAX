@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<script src="/pages/js/dark-mode.js"></script>
 		<link rel="icon" href="/favicon.ico" type="image/png"/>
 		<title>Video List</title>
 		<meta name="description" content="Video List"/>
@@ -181,6 +182,7 @@
 			@media(max-width:520px) { .legacy-copy h2 { font-size:27px; } .legacy-features { gap:10px; } .legacy-features span { font-size:9px; } .legacy-buttons a { min-width:120px; } main { width:calc(100% - 24px); } }
 
 		</style>
+		<link rel="stylesheet" href="/pages/css/dark-mode.css"/>
 	</head>
 
 	<body>

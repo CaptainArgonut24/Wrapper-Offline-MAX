@@ -163,6 +163,14 @@ html.dark .stab.selected {
 	color: #fff !important;
 }
 
+html.dark .stab svg {
+	stroke: var(--dark-muted);
+}
+
+html.dark .setting[type="checkbox"]:checked {
+	background: #176f86 !important;
+}
+
 html.dark .search_bar,
 html.dark #type_select,
 html.dark .library-controls input,
@@ -221,6 +229,11 @@ html.dark .themes .theme:hover {
 	box-shadow: 0 10px 26px rgba(0, 0, 0, .22) !important;
 }
 
+html.dark .themes .btn {
+	background: var(--dark-panel-2) !important;
+	border-color: var(--dark-line) !important;
+}
+
 html.dark .themes .theme-cover {
 	background: #161b20;
 }
@@ -245,4 +258,25 @@ html.dark .legacy-start,
 html.dark .btn,
 html.dark .button {
 	color: #fff !important;
+}
+
+html.dark .legacy-hero,
+html.dark .vm-bf {
+	background: linear-gradient(120deg, #123f4a, #102730) !important;
+}
+
+html.dark .list-tabs button,
+html.dark .menu {
+	background: var(--dark-panel) !important;
+	border-color: var(--dark-line) !important;
+	color: var(--dark-text) !important;
+}
+
+html.dark .list-tabs button[aria-selected="true"] {
+	background: #176f86 !important;
+	color: #fff !important;
+}
+
+html.dark .menu a:hover {
+	background: var(--dark-panel-2);
 }

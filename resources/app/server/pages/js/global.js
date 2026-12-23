@@ -2,7 +2,7 @@
 set dark mode
 */
 if (localStorage.getItem("DARK_MODE") == "true") {
-	toggleDarkMode();
+	document.documentElement.classList.add("dark");
 }
 
 function toggleDarkMode() {

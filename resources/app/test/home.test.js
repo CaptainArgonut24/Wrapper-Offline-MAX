@@ -34,6 +34,23 @@ describe("Home and video list", () => {
 		await request(server.server).get("/create").expect(200);
 	});
 
+	it("loads dark mode on the main pages and exposes its setting", async () => {
+		for (const url of ["/", "/videos", "/create", "/settings"]) {
+			const res = await request(server.server).get(url).expect(200);
+			assert.match(res.text, /src="\/pages\/js\/dark-mode\.js"/);
+			assert.match(res.text, /href="\/pages\/css\/dark-mode\.css"/);
+		}
+		const settings = await request(server.server).get("/settings").expect(200);
+		assert.match(settings.text, /id="DARK_MODE" data-local="true"/);
+	});
+
+	it("keeps Whiteboard video creation available without its broken character creator", async () => {
+		const res = await request(server.server).get("/create").expect(200);
+		assert.match(res.text, /id="thm-whiteboard"[^>]*data-tags="starters ext_lib"/);
+		assert.match(res.text, /href="http:\/\/localhost:4343\/go_full\?tray=whiteboard"/);
+		assert.doesNotMatch(res.text, /href="\/cc_browser\?themeId=whiteboard"/);
+	});
+
 	it("imports videos and starters as different types", async () => {
 		const movie = require("../wrapper/models/movie");
 		const originalUpload = movie.upload;

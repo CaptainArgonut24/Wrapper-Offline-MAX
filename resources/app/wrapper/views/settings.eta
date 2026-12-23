@@ -3,6 +3,7 @@
 	<head>
 		<meta charset="UTF-8"/>
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
+		<script src="/pages/js/dark-mode.js"></script>
 		<link rel="icon" href="/favicon.ico" type="image/png"/>
 		<title>Settings</title>
 		<meta name="description" content="settings"/>
@@ -81,6 +82,7 @@
 				.s_ctl { text-align: left; }
 			}
 		</style>
+		<link rel="stylesheet" href="/pages/css/dark-mode.css"/>
 	</head>
 
 	<body>
@@ -152,6 +154,12 @@
 				<div class="pane" id="page_appearance" hidden>
 					<h1 class="pane_title">Appearance</h1>
 					<h2 class="sec_title">Site</h2>
+
+					<div class="srow">
+						<label class="s_label" for="DARK_MODE">Dark mode</label>
+						<div class="s_desc">Use dark colors on the main pages. Custom themes resume when dark mode is off.</div>
+						<div class="s_ctl"><input class="setting" type="checkbox" id="DARK_MODE" data-local="true"></div>
+					</div>
 
 					<div class="srow">
 						<div class="s_label">Custom themes</div>

@@ -88,7 +88,7 @@
 	function apply() {
 		var id = get(THEME_KEY);
 		var bg = safeBg(get(BG_KEY));
-		if (!enabled() || (!id && !bg)) {
+		if (!enabled() || root.classList.contains("dark") || (!id && !bg)) {
 			styleEl.textContent = "";
 			root.classList.remove("ft-themed");
 			return;
@@ -153,6 +153,7 @@
 		syncEnabled();
 		document.addEventListener("change", function (e) {
 			if (e.target && e.target.id === "THEMES_ENABLED") { syncEnabled(); apply(); }
+			if (e.target && e.target.id === "DARK_MODE") apply();
 		});
 
 		var gradBox = document.getElementById("th_grads");
