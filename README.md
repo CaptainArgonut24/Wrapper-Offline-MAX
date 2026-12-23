@@ -5,6 +5,20 @@
 The app opens on the home page. Select **Start** to open your video list,
 where you can manage videos or create a new one.
 
+The video list supports sorting, searching, archiving, downloading, and
+previewing videos. To export MP4s, install GoExport separately and configure
+its executable or Python entry point under **Settings > Export**. The Repair
+button is unavailable because PRO does not implement a repair endpoint.
+
+## My Library and video themes
+
+Open **My Library** from the navigation bar to upload, search, preview, download,
+or remove assets. Starters appear in their own category. Use the **Layout**
+control on My Library or the video list to choose grid or list view; each
+choice is saved in your browser.
+Under **Settings > Video Workspace**, choose the default video theme and which
+themes appear on the Create page. These choices are saved in your browser.
+
 ## Text-to-speech
 
 The voice list includes the PRO catalog and selected DanielBitten voice-pack

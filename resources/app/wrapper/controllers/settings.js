@@ -36,7 +36,7 @@ group.route("POST", "/api/settings/update", (req, res) => {
 	res.assert(setting in db, 400, { status: "error" });
 
 	db[setting] = value;
-	DB.save(db);
+	if (!DB.save(db)) return res.status(500).json({ status: "error" });
 	res.json({ status: "ok" });
 });
 

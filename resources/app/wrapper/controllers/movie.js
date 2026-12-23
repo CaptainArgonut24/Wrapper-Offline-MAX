@@ -58,6 +58,9 @@ group.route("*", "/", (req, res) => {
 group.route("*", "/videos", (req, res) => {
 	res.render("list", {});
 });
+group.route("GET", "/library", (req, res) => {
+	res.render("library", {});
+});
 // movies
 group.route("GET", "/api/movie/list", (req, res) => {
 	if (typeof req.query.type == "undefined") {
@@ -76,6 +79,19 @@ group.route("GET", "/api/movie/list", (req, res) => {
 			res.json({ msg: "Invalid type. "});
 		}
 	}
+});
+
+group.route("POST", "/api/movies/organize", (req, res) => {
+	const { id, archived } = req.body;
+	if (!id || (archived !== "true" && archived !== "false")) {
+		return res.status(400).json({ status: "error", message: "A video ID and archive state are required." });
+	}
+	const data = DB.select();
+	const movie = data.movies.find(item => item.id === id);
+	if (!movie) return res.status(404).json({ status: "error", message: "Video not found." });
+	movie.archived = archived === "true";
+	if (!DB.save(data)) return res.status(500).json({ status: "error", message: "Unable to update video organization." });
+	res.json({ status: "ok" });
 });
 
 /*

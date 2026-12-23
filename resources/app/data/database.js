@@ -14,6 +14,8 @@ module.exports = class GoDatabase {
 				IS_WIDE: "1", // Sets the video player to 16:9.
 				SAVE_LOG_FILES: false, // what do you think
 				HIDE_NAVBAR: true, // what do you think
+				GOEXPORT_PATH: "",
+				GOEXPORT_PYTHON: "python",
 			};
 		} else {
 			this.path = path.join(folder, "database.json");
@@ -31,10 +33,10 @@ module.exports = class GoDatabase {
 			}
 		}
 		this.#refresh();
-		if (Object.keys(this.json).length !== Object.keys(baseDb).length) {
+		if (Object.keys(baseDb).some(key => !(key in this.json))) {
 			const newJson = baseDb;
 			Object.assign(newJson, this.json);
-			this.save(newJson);
+			if (!this.save(newJson)) throw new Error("Unable to update the database defaults.");
 		}
 	}
 
@@ -63,8 +65,11 @@ module.exports = class GoDatabase {
 		const index = this.get(from, id)?.index;
 		if (typeof index == "undefined") return false;
 
-		this.json[from].splice(index, 1);
-		this.save(this.json);
+		const removed = this.json[from].splice(index, 1)[0];
+		if (!this.save(this.json)) {
+			this.json[from].splice(index, 0, removed);
+			throw new Error("Unable to save the database after deleting an item.");
+		}
 		return true;
 	}
 

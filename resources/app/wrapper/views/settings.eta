@@ -40,7 +40,7 @@
 			.s_label { font-size: 16px; font-weight: 500; color: var(--s-ink); line-height: 1.35; }
 			.s_desc { font-size: 14px; color: var(--s-ink2); line-height: 1.55; }
 			.s_ctl { min-width: 60px; text-align: right; }
-			.s_ctl select { font: inherit; font-size: 14px; padding: 7px 9px; color: #2b3a4a; background: #fff; border: 1px solid #b9c1cc; border-radius: 6px; }
+			.s_ctl select, .s_ctl input[type=text] { font: inherit; font-size: 14px; padding: 7px 9px; color: #2b3a4a; background: #fff; border: 1px solid #b9c1cc; border-radius: 6px; }
 			.setting[type=checkbox] { appearance: none; -webkit-appearance: none; position: relative; width: 42px; height: 24px; margin: 0; background: var(--s-toggle); border-radius: 12px; cursor: pointer; transition: background .15s; vertical-align: middle; }
 			.setting[type=checkbox]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; background: #fff; border-radius: 50%; transition: left .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
 			.setting[type=checkbox]:checked { background: var(--s-btn); }
@@ -67,6 +67,8 @@
 			.msg.err { color: #c0392b; }
 			.pad { padding: 14px 16px 0; }
 			.pad input[type=file] { font: inherit; font-size: 14px; }
+			.theme-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+			.theme-options label { display: flex; align-items: center; gap: 8px; color: var(--s-ink); }
 
 
 
@@ -94,6 +96,8 @@
 				<button type="button" class="stab selected" data-page="links"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.2c1.2-2.2 3.2-3.2 5.5-3.2s4.3 1 5.5 3.2"/></svg><span>Profile links</span></button>
 				<button type="button" class="stab" data-page="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M3.5 18l5.5-5 4 3.5 3-2.5 4.5 4"/></svg><span>Header logo</span></button>
 				<button type="button" class="stab" data-page="behavior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Behavior</span></button>
+				<button type="button" class="stab" data-page="video-workspace"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg><span>Video Workspace</span></button>
+				<button type="button" class="stab" data-page="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4l4 4 4-4M4 17v3h16v-3"/></svg><span>Export</span></button>
 				<button type="button" class="stab" data-page="appearance"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-.9 2-1.8 0-1.3-1-1.5-1-2.7 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-7.8-9-7.8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg><span>Appearance</span></button>
 			</nav>
 
@@ -134,6 +138,37 @@
 
 				<!-- ===================== ORIGINAL SETTINGS ===================== -->
 				<div id="options_card">
+				<div class="pane" id="page_export" hidden>
+					<h1 class="pane_title">Export</h1>
+					<h2 class="sec_title">GoExport</h2>
+					<p class="sec_sub">Install GoExport and its required runtime separately. Enter the absolute path to GoExport.exe or main.py. <a href="https://goexport.lexian.dev/" target="_blank" rel="noopener noreferrer">Setup guide</a></p>
+					<div class="srow">
+						<label class="s_label" for="GOEXPORT_PATH">GoExport path</label>
+						<div class="s_desc">The executable or Python entry point.</div>
+						<div class="s_ctl"><input class="setting" type="text" id="GOEXPORT_PATH" placeholder="C:\Tools\GoExport\GoExport.exe"></div>
+					</div>
+					<div class="srow">
+						<label class="s_label" for="GOEXPORT_PYTHON">Python command</label>
+						<div class="s_desc">Used for Python source installations.</div>
+						<div class="s_ctl"><input class="setting" type="text" id="GOEXPORT_PYTHON" placeholder="python"></div>
+					</div>
+				</div>
+				<div class="pane" id="page_video-workspace" hidden>
+					<h1 class="pane_title">Video Workspace</h1>
+					<div class="srow">
+						<label class="s_label" for="DEFAULT_THEME">Default video theme</label>
+						<div class="s_desc">Used by the Make a Video button on the Create page, even if the theme is hidden below.</div>
+						<div class="s_ctl"><select id="DEFAULT_THEME" disabled><option>Loading themes...</option></select></div>
+					</div>
+					<h2 class="sec_title">Visible themes</h2>
+					<p class="sec_sub">Choose which themes appear on the Create page. These settings are saved in this browser.</p>
+					<div class="actions">
+						<button type="button" class="opt_btn" id="themes-enable-all" disabled>Show all</button>
+						<button type="button" class="opt_btn" id="themes-disable-all" disabled>Hide all</button>
+					</div>
+					<section class="card theme-options" id="theme-visibility-options"></section>
+					<p class="sec_sub" id="video-theme-status" role="status">Loading themes...</p>
+				</div>
 				<div class="pane" id="page_behavior" hidden>
 					<h1 class="pane_title">Behavior</h1>
 					<h2 class="sec_title">Video Maker</h2>
@@ -527,7 +562,7 @@
 		$(".setting").on("change", (event) => {
 			const elem = $(event.target);
 			const setting = elem.attr("id");
-			const value = elem.prop("tagName") == "SELECT" ?
+			const value = elem.prop("tagName") == "SELECT" || elem.attr("type") == "text" ?
 				elem.val() : elem.prop("checked");
 
 			if (elem.attr("data-local") == "true") {
@@ -540,7 +575,7 @@
 							alert("That didn't work.");
 							return;
 						}
-					});
+					}).fail(() => alert("Unable to save that setting."));
 			}
 			show(setting, value);
 		});
@@ -548,11 +583,14 @@
 		function show(key, value) {
 			const elem = $(`#${key}`);
 
-			if (elem.prop("tagName") == "SELECT") {
+			if (elem.attr("type") == "text") {
+				elem.val(value);
+			} else if (elem.prop("tagName") == "SELECT") {
 				elem.find(`option[value='${value}']`).prop("selected", true);
 			} else {
 				elem.prop("checked", value);
 			}
 		}
 	</script>
+	<script src="/pages/js/video-themes.js"></script>
 </html>

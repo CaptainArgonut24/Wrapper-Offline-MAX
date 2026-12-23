@@ -22,7 +22,8 @@
 				<a onclick="document.getElementById('char-file').click()">Upload a Character</a>
 			</nav>
 		</div>	
-<a href="/settings" class="btn btn_primary">SETTINGS</a>
+		<a href="/library" class="btn btn_primary">MY LIBRARY</a>
+		<a href="/settings" class="btn btn_primary">SETTINGS</a>
 		<a href="/create" class="btn btn_primary">CREATE</a>
 
 	</nav>

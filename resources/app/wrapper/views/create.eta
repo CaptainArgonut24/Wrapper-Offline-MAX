@@ -23,6 +23,7 @@
         <link href="http://localhost:4343/static/ad44370a650793d9/go/css/videomaker.css"
         rel="stylesheet" type="text/css" />
         <link rel="stylesheet" href="/pages/css/dark-mode.css">
+        <style>.theme[hidden] { display: none !important; }</style>
 
         <script src="http://localhost:4343/static/ad44370a650793d9/go/js/jquery/jquery-1.8.3.min.js">
         </script>
@@ -60,6 +61,9 @@
                             </li>
                             <li class="divider">
                             </li>
+                            <li><a href="/library">My Library</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/settings">Settings</a></li>
                         </ul>
                         <div class="top-nav-vm-btn">
                             <a class="btn btn-orange pull-left" href="http://localhost:4343/create">
@@ -89,13 +93,13 @@
                                 providing hundreds of actions across numerous occupations and activities.
                             </p>
                             <div class="actions">
-                                <a href="http://localhost:4343/go_full?tray=custom">
+                                <a id="default-theme-link" href="/go_full?tray=custom">
                                     <button class="btn-flat btn-flat-orange btn-flat-banner" type="button"
                                     data-theme="Start From Scratch" data-app-type="Video Maker"
                                     data-button-text="Video Maker"
                                     title="Video Maker">
                                         Make a Video
-                                        <small>
+                                        <small id="default-theme-name">
                                             Start From Scratch
                                         </small>
                                     </button>
@@ -1365,6 +1369,7 @@
 
             <script src="http://localhost:4343/static/ad44370a650793d9/go/js/video_maker.js">
             </script>
+            <script src="/pages/js/video-themes.js"></script>
         </div>
     </body>
 </html>
