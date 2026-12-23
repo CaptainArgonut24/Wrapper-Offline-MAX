@@ -1364,73 +1364,6 @@
             </script>
 
 
-            <!-- Business-theme preview modal -->
-            <div id="biz-preview-overlay" class="biz-preview-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="biz-preview-title" style="display:none;">
-                <div class="biz-preview-dialog">
-                    <div class="modal-header">
-                        <button class="close" type="button" aria-label="Close" onclick="closeBizPreview(false)">×</button>
-                        <h3 class="modal-title" id="biz-preview-title">Preview the <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span></h3>
-                    </div>
-                    <div class="modal-body text-center">
-                        <div><br><img src="http://localhost:4343/static/ad44370a650793d9/go/img/videomaker/img_previewnsave.png" alt="Preview of the save-video screen"><br><br></div>
-                        <p>The <span class="theme-name">Business Friendly</span> <span class="app-type">Video Maker</span> paywall is just for display. <em>You can still create your own animated videos, templates, and characters.</em></p>
-                        <p>After your video is saved, <a href="/videos">head to the video list</a><br> if you want to record your animated video.</p>
-                    </div>
-                    <div class="modal-footer"><button class="btn btn-orange btn-cta" type="button" onclick="closeBizPreview(true)">Dismiss</button></div>
-                </div>
-            </div>
-            <style>
-                .biz-preview-overlay { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.6); overflow:auto; padding:30px 12px; }
-                .biz-preview-dialog { position:relative; width: min(560px, 96%); margin:30px auto; background:#fff; color:#333; border-radius:5px; box-shadow:0 8px 30px rgba(0,0,0,.35); }
-                .biz-preview-dialog .modal-header, .biz-preview-dialog .modal-body, .biz-preview-dialog .modal-footer { padding:15px 20px; }
-                .biz-preview-dialog .modal-header { border-bottom:1px solid #eee; }
-                .biz-preview-dialog .modal-footer { border-top:1px solid #eee; text-align:right; }
-                .biz-preview-dialog .modal-body img { max-width:100%; height:auto; }
-            </style>
-            
-            <script>
-                (function () {
-                    var pendingBusinessUrl = null;
-                    var businessThemeIds = ['thm-business&lid=13', 'thm-bizmodels', 'thm-commoncraft', 'thm-sticklybiz', 'thm-infographics', 'thm-whiteboard'];
-
-                    window.closeBizPreview = function (continueToApp) {
-                        var modal = document.getElementById('biz-preview-overlay');
-                        modal.style.display = 'none';
-                        modal.setAttribute('aria-hidden', 'true');
-                        var nextUrl = pendingBusinessUrl;
-                        pendingBusinessUrl = null;
-                        if (continueToApp && nextUrl) window.location.href = nextUrl;
-                    };
-
-                    document.addEventListener('click', function (event) {
-                        var control = event.target.closest('.theme[data-business-preview="true"] .apps a, .theme[data-business-preview="true"] .apps button');
-                        if (!control) return;
-                        var theme = control.closest('.theme');
-                        if (!theme || businessThemeIds.indexOf(theme.id) === -1) return;
-
-                        var link = control.closest('a') || (control.tagName === 'A' ? control : null);
-                        var url = link ? link.href : control.getAttribute('href');
-                        if (!url) return;
-
-                        event.preventDefault();
-                        event.stopPropagation();
-                        event.stopImmediatePropagation();
-
-                        var heading = theme.querySelector('h3');
-                        var button = control.matches('button') ? control : (link && link.querySelector('button'));
-                        var appType = button && button.getAttribute('data-app-type');
-                        if (!appType) appType = (control.getAttribute('title') || (button && button.getAttribute('title')) || '').toLowerCase().indexOf('character') !== -1 ? 'Character Creator' : 'Video Maker';
-
-                        document.querySelectorAll('#biz-preview-overlay .theme-name').forEach(function (el) { el.textContent = heading ? heading.textContent.trim() : 'Business Themes'; });
-                        document.querySelectorAll('#biz-preview-overlay .app-type').forEach(function (el) { el.textContent = appType; });
-                        pendingBusinessUrl = url;
-                        var modal = document.getElementById('biz-preview-overlay');
-                        modal.style.display = 'block';
-                        modal.setAttribute('aria-hidden', 'false');
-                    }, true);
-                })();
-            </script>
-
             <script src="http://localhost:4343/static/ad44370a650793d9/go/js/video_maker.js">
             </script>
         </div>
@@ -1534,7 +1467,7 @@
     var themeCard = link.closest('.theme');
     if (!themeCard) return;
 
-    // Business-exclusive cards keep their original business preview behavior.
+    // Business-exclusive cards open their character creators directly.
     if (themeCard.getAttribute('data-business-preview') === 'true' ||
         themeCard.querySelector('.theme-tag.biz')) return;
 

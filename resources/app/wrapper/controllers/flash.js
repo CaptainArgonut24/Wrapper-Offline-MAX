@@ -9,6 +9,9 @@ group.route("GET", "/create", (req, res) => {
 	const { TRUNCATED_THEMELIST } = DB.select();
 	res.render("create", { truncatedThemelist: TRUNCATED_THEMELIST });
 });
+group.route("GET", "/pages/html/2011studio.html", (req, res) => {
+	res.redirect("/create");
+});
 // flash pages
 group.route("GET", "/cc", async (req, res) => {
 	let flashvars = {

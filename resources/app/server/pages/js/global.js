@@ -39,9 +39,10 @@ window.addEventListener("load", () => {
 /*
 movie uploading
 */
-$("#file").on("change", (event) => {
+$(document).on("change", "#file", (event) => {
 	event.preventDefault();
 	const file = event.target.files[0];
+	if (!file) return;
 	/** @type {Element} */
 	const isStarter = event.target.nextElementSibling.checked;
 	/*if (file.type !== "application/x-zip-compressed" || file.type !== "application/zip") {
@@ -60,10 +61,13 @@ $("#file").on("change", (event) => {
 		contentType: false,
 		dataType: "json"
 	})
-		.done((res) => window.location.href = "/go_full?movieId=" + res.id)
-		.fail(() => {
-			alert("Movie upload failed. See the console for more details.");
-		});
+		.done((res) => {
+			window.location.href = isStarter ? "/videos?type=starter" : "/go_full?movieId=" + encodeURIComponent(res.id);
+		})
+		.fail((xhr) => {
+			alert((xhr.responseJSON && xhr.responseJSON.msg) || "Upload failed.");
+		})
+		.always(() => { event.target.value = ""; });
 });
 
 /*
