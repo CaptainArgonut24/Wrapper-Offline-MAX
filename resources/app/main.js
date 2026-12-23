@@ -7,6 +7,10 @@ const env = Object.assign(process.env, require("./env"), require("./config"));
 const { app, BrowserWindow, Menu } = require("electron");
 const fs = require("fs");
 const path = require("path");
+// show the current name in popups, but keep the existing data folder so saved browser settings are not lost
+const userData = app.getPath("userData");
+app.setName("Wrapper Offline: MAX");
+app.setPath("userData", userData);
 const requiredPaths = [
 	path.join(__dirname, env.ASSET_FOLDER),
 	path.join(__dirname, env.CACHÉ_FOLDER),
